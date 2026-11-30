@@ -69,14 +69,16 @@ In `venture/product/`:
 
 - [Step 18](../step-18-build-the-durable-worker/)
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the failure tests for the handoff before any Workflow code.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 19, and write your "Done when" sentence at the top of `step-19-workers-delegate-workflows-execute/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which job must never be left to a model. As your **developer**, it builds the workflow tests first and runs one process for real. As your **domain expert**, it maps the steps of the real process and the hand-offs between people. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 19, and write your "Done when" sentence at the top of `step-19-workers-delegate-workflows-execute/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-19-workers-delegate-workflows-execute/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-19-workers-delegate-workflows-execute/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Choose the mechanism for each job.**
@@ -99,7 +101,13 @@ Read book lesson 34.4 and Lab 34, and the Workflows docs. Build my main business
 
 **5. Run one process for real.** On the dev branch, run one full process for a made-up company, approve as the reviewer, and save the Workflow's step history as `workflow.png` in your step folder.
 
-**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-19: <what you did>`, tag it `step-19-done` in **History**, and click **Push origin**.
+**6. Talk it through with your co-founder.** Find where a customer could lose money. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Walk me through one business process from webhook to finished record, and ask me where a customer could lose money if it went wrong. For each place I name, show me the test that covers it, or say that none does. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-19: <what you did>`, tag it `step-19-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

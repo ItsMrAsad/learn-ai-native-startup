@@ -73,14 +73,16 @@ In `venture/product/`:
 
 - [Step 32](../step-32-get-paid/)
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Design each screen on paper first: what the person needs to see and decide.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 33, and write your "Done when" sentence at the top of `step-33-mcp-apps/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which screen a customer would miss if it were gone. As your **developer**, it builds and tests the MCP App screens. As your **domain expert**, it checks that each screen shows what a professional needs to decide. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 33, and write your "Done when" sentence at the top of `step-33-mcp-apps/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-33-mcp-apps/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-33-mcp-apps/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Design the screens.** Sketch each screen in `venture/product/docs/screens.md` yourself: what the person sees, what they can do, which tool each action calls, and which role it needs.
@@ -99,7 +101,13 @@ Read the MCP Apps overview and the @modelcontextprotocol/ext-apps README, and th
 
 **5. Try them in Claude and ChatGPT.** Deploy to staging, open your connector in Claude and in ChatGPT, and review a made-up company's work on the screen. Then turn off screens (or use an app without them) and do the same review by text. Save `claude.png`, `chatgpt.png` and `text.png`.
 
-**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-33: <what you did>`, tag it `step-33-done` in **History**, and click **Push origin**.
+**6. Talk it through with your co-founder.** Question every screen. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Use our MCP App screens as a busy customer would, and tell me where you would hesitate. Then ask me which decision each screen helps the customer make, and challenge any screen that is there only because it looks good. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-33: <what you did>`, tag it `step-33-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

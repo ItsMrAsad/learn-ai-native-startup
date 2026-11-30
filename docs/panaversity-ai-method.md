@@ -32,8 +32,8 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 | Step | What it means | Where you do it here |
 | --- | --- | --- |
 | **1. Understand and define the problem** | Decide what you want, why it matters and how you will know it is done. | Before you start a step, read its summary, `> 🚀 For your venture`, **What you will build** and the **Submission checklist**: they are the problem and the "done" test. Write your "Done when" sentence at the top of the step's `NOTES.md`. At the gates (steps 15, 25, 37 and 46), you define the decision yourself. |
-| **2. Set up the environment** | A safe place for the work that keeps every version, with Claude given only the access it needs. | Once, in [Step 00](../step-00-readiness-check/README.md) and [step 1](../step-01-your-founder-workspace/README.md): your fork, your local clone, a Claude project with the folder and the fork, "never commit or push" in its instructions, least access, and your company's own Anthropic Console (with a spending limit), Cloudflare, Neon and Stripe (test mode) accounts. Then a new thread for each step. |
-| **3. Write the four-part brief** | Outcome, context, format and constraints, with the checks the work must pass. | Each step's prompts under **Build it with Claude Code** are briefs written for you. Read each one before you paste it, add your venture's details, and in technical steps write the spec and failure tests yourself: they are the brief Claude Code builds to. |
+| **2. Set up the environment** | A safe place for the work that keeps every version, with Claude given only the access it needs. | Once, in [Step 00](../step-00-readiness-check/README.md) and [step 1](../step-01-your-founder-workspace/README.md): your fork, your local clone opened in Claude Code in Claude Desktop, "never commit or push" in its `CLAUDE.md`, least access, and your company's own Anthropic Console (with a spending limit), Cloudflare, Neon and Stripe (test mode) accounts. Then a new Claude Code session for each step. |
+| **3. Write the four-part brief** | Outcome, context, format and constraints, with the checks the work must pass. | Each step's prompts under **Build it with Claude Code or Codex** are briefs written for you. Read each one before you paste it, add your venture's details, and in technical steps write the spec and failure tests yourself: they are the brief Claude Code builds to. |
 | **4. Improve the work with the Dr. Gilsdorf method** | Grade and improve the work in rounds toward 9.5 out of 10, run the checks, and get an independent review from a second AI. | Before you commit each step, use the [end-of-step prompt](#a-prompt-for-the-end-of-each-step). The step's tests and checklist are the pass-or-fail checks. For milestone steps (6, 15, 22, 25, 30, 37 and 46), ask a second AI to review the work too. |
 | **5. Check and commit** | A person checks the final result, approves it and saves it as the official version. | Check the evidence and run the product for real, read the diff in GitHub Desktop (no secrets, no personal details, no customer data), then commit, tag `step-NN-done` and push it yourself. Write what you learned in the step's `NOTES.md`, and submit as [SUBMITTING.md](../SUBMITTING.md) says. |
 
@@ -42,8 +42,8 @@ One idea sits under all five steps: **AI does most of the work, and a person dec
 You don't need every part of the method on day one. In [Step 00](../step-00-readiness-check/README.md) and step 1, do just this:
 
 1. Read the step's `🚀 For your venture` line and write one "Done when" sentence for the step in `NOTES.md`.
-2. Fork and clone the repo, and add the folder and your fork to a Claude project that is told never to commit or push.
-3. In one thread, paste the step's prompts: they are your brief.
+2. Fork and clone the repo, and open the folder in Claude Code (Claude Desktop) or Codex (the Codex app), which the repo's `CLAUDE.md` and `AGENTS.md` tell never to commit or push.
+3. In one session, paste the step's prompts: they are your brief. Talk the step's main decision through with your AI co-founder.
 4. Ask Claude to run the step's tests, grade the work out of 10 and improve it twice.
 5. Read the diff in GitHub Desktop, then commit, tag and push it yourself.
 
@@ -62,7 +62,8 @@ Add the rest, such as the full grading rounds and the second AI's review, as the
 | **Tag** | A name on one commit, such as `step-07-done`, that marks a finished step for the grader |
 | **Branch** | A separate line of work, so changes don't touch the main version until they are ready |
 | **Pull request** | A request to merge the changes on one branch into another, after someone reviews them |
-| **Claude project** | A workspace in Claude with its own files, instructions and threads (separate conversations) |
+| **Claude Code** | Claude working in your local folder, in the **Code** tab of Claude Desktop: it reads and edits files, runs commands, and works as your AI co-founder, developer and domain expert |
+| **Codex** | OpenAI's coding agent, in the Codex app, which does the same work in your local folder; use either one as your main tool and the other as an independent reviewer |
 | **Check** | A pass-or-fail test the work must pass, such as "the cross-tenant tests pass" |
 | **Production** | The live version that real users or clients rely on |
 | **Evidence** | What shows a claim is true: an anonymized interview, a test result, a usage report, a redacted agreement |
@@ -96,31 +97,41 @@ Answer four questions in plain words:
 
 A good setup gives Claude everything it needs and gives you a record of every change, so nothing reaches your work unseen. The work lives in a Git repo. Locally, Claude edits the files and you commit them. In a cloud session, Claude may commit to its own separate branch. Either way, no change Claude makes becomes part of your work until you approve it: that is the human in the loop.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../assets/panaversity-ai-method-environment-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="../assets/panaversity-ai-method-environment-light.png">
-  <img src="../assets/panaversity-ai-method-environment-light.png" alt="The environment: Claude edits, you commit; in the cloud, Claude uses its own branch. The GitHub repo is the shared copy of the work. Your local folder is your clone of it: you clone and pull. The Claude Project, with its threads, edits the files in the local folder and never commits. GitHub Desktop shows the changes; you read the changed lines, then commit and push by hand to the repo. You view and edit the files in VS Code. For cloud work, the Claude Project's cloud session runs long tasks on its own branch of the repo." width="100%">
-</picture>
 
 You set it up once, in [Step 00](../step-00-readiness-check/README.md) and [step 1](../step-01-your-founder-workspace/README.md), following [How we work](../README.md#how-we-work-local-first-human-in-the-loop):
 
 1. **Fork the academy repo** on GitHub. Your fork is where all your work goes.
 2. **Clone your fork** to your computer with GitHub Desktop. This local folder is where the work happens.
-3. **Create a Claude project** and add both the local folder and your GitHub fork to it. The fork lets a cloud session run long tasks while your computer is off.
-4. **Tell Claude never to commit or push,** in the project's instructions. Claude may read, edit and create files, run the step's commands and look at Git status and diffs. The one exception is a cloud session: there Claude commits to its own branch, never to `main`, and you review that branch in Step 5.
-5. **Work in threads,** one new thread for each step. Your company's work lives in `venture/`, and each step's notes in its own folder.
+3. **Open the folder in Claude Code or Codex**: Claude Code in the **Code** tab of Claude Desktop, or Codex in the Codex app. Pick one as your main tool; every prompt in the academy works in both. For long tasks while your computer is off, start a cloud session on your GitHub fork.
+4. **Your AI never commits or pushes,** as the repo's `CLAUDE.md` and `AGENTS.md` say, and you give it least access in its permission settings. Claude may read, edit and create files, run the step's commands and look at Git status and diffs. The one exception is a cloud session: there Claude commits to its own branch, never to `main`, and you review that branch in Step 5.
+5. **Work in sessions,** one new session for each step, with Claude Code or Codex as your co-founder, developer and domain expert: discuss, decide, then build. Your company's work lives in `venture/`, and each step's notes in its own folder.
 6. **Open the same folder in VS Code** if you want to read or edit the files yourself, beside Claude.
 
 **The method outlasts the tools.** These are the tools we use as of November 2026. If one changes, keep the role and swap the tool.
 
 | Role | Our tool today |
 | --- | --- |
-| AI workspace | Claude project, with threads |
-| Standing instructions for the AI | The project's instructions (and the academy's `AGENTS.md`, which `CLAUDE.md` loads) |
+| AI workspace: co-founder, developer and domain expert | Claude Code in Claude Desktop, or Codex in the Codex app, one session per step |
+| Standing instructions for the AI | The repo's `AGENTS.md` (Claude Code loads it through `CLAUDE.md`) and your company's `venture/CLAUDE.md` (Codex reaches it through `venture/AGENTS.md`) |
 | Version control and shared copy | Git and GitHub |
 | Your review and commits | GitHub Desktop |
 | Your own editing | VS Code |
-| Independent AI reviewer | ChatGPT: Codex on the same local folder, or ChatGPT on the web with a zip |
+| Independent AI reviewer | The other tool, review only, on the same local folder: Codex if you build with Claude Code, Claude Code if you build with Codex. Or ChatGPT or Claude on the web with a zip |
+
+### If you build with Codex
+
+The book's lessons, above all Part IV (steps 16 to 46), are written for Claude Code. Every prompt in the academy works in Codex too; where a lesson names a Claude Code setting, use the Codex equivalent:
+
+| What the lesson uses | In Claude Code | In Codex |
+| --- | --- | --- |
+| Project instructions | `CLAUDE.md` | [`AGENTS.md`](https://learn.chatgpt.com/docs/agent-configuration/agents-md); the academy's `venture/AGENTS.md` and `venture/product/AGENTS.md` point to your `CLAUDE.md` files, so you keep one set of rules |
+| Skills | `.claude/skills/` | [`.agents/skills/`](https://learn.chatgpt.com/docs/build-skills) (step 4 copies your skills to both) |
+| Least access: what the AI may run without asking | Permission settings (book lesson 12.3) | [Sandbox, approvals](https://learn.chatgpt.com/docs/agent-approvals-security) and [rules](https://learn.chatgpt.com/docs/agent-configuration/rules) |
+| Settings for your tool | Claude Code settings | [Codex configuration](https://learn.chatgpt.com/docs/config-file/config-basic) |
+| Reviewing a change | A review prompt in Claude Code | [Codex code review](https://learn.chatgpt.com/docs/code-review) |
+| Long work while your computer is off | A cloud session | [Codex Cloud](https://learn.chatgpt.com/docs/cloud) |
+
+The rules don't change with the tool: your AI never commits or pushes, asks before deleting, installing or deploying, and keeps keys out of files.
 
 **Keep the work in text.** Code, your company's documents, `NOTES.md`, your own briefs and any data you add are all plain text, so every change shows line by line in GitHub Desktop and the history shows what changed and when. Keep it that way: write notes and briefs in Markdown, keep seed data as CSV or SQL, and let screenshots (such as `claude.png` and `chatgpt.png`) be the only images you add.
 
@@ -166,7 +177,7 @@ A first version is rarely the best one, and many small rounds of improvement are
 
 1. **Claude runs the checks and grades the work out of 10** in each area, with the best model your plan offers. Every grade cites its evidence: a test result, a file and line, a screenshot.
 2. **Claude improves it until each area reaches 9.5 and every check passes.** It improves a little, checks and grades again, and repeats. A grade goes up only when the code changed or new evidence came in.
-3. **A second AI reviews it independently** (for milestone steps, and whenever you want a second opinion), ChatGPT first. Open the same local folder in **Codex**, OpenAI's coding agent, and tell it to review only and change no files: it then reads your work, the step's README and the test results exactly as they are. If you can't use Codex, ask Claude to make a zip of the files the step changed (without `.env`, `.dev.vars`, `node_modules/` and `.wrangler/`) and give the zip to ChatGPT on the web. Either way, don't show it Claude's grades, so the reviewer judges the work for itself. Codex can read every file in the folder, so keep only academy test keys in `.env` and `.dev.vars`. Ask for findings, each with the problem, its evidence, how serious it is and a fix.
+3. **A second AI reviews it independently** (for milestone steps, and whenever you want a second opinion), from the other company. If you build with Claude Code, open the same local folder in **Codex**, OpenAI's coding agent; if you build with Codex, open it in **Claude Code**. Tell it to review only and change no files: it then reads your work, the step's README and the test results exactly as they are. If you can't, ask your main tool to make a zip of the files the step changed (without `.env`, `.dev.vars`, `node_modules/` and `.wrangler/`) and give the zip to the other company's chat on the web (ChatGPT or Claude). Either way, don't show it your main tool's grades, so the reviewer judges the work for itself. The reviewing tool can read every file in the folder, so keep only academy test keys in `.env` and `.dev.vars`. Ask for findings, each with the problem, its evidence, how serious it is and a fix.
 4. **Paste the review back into Claude,** which weighs each finding, fixes the ones that hold up, and says why it rejected any others.
 5. **Claude runs every check again on the final version,** because a fix can break something that passed before. Only then does the work go to Step 5.
 
@@ -190,7 +201,7 @@ AI can be confidently wrong, so the last word belongs to a person. You decide wh
 
 **As a founding pair**, each partner works on a feature branch, pushes it, and opens a pull request inside your fork; the fork's owner reviews and merges it. When your company hires, keep the same rule. Protect the `main` branch, so nothing reaches it without that review. For production software, the automated checks run on the exact version you release.
 
-**Learn from each step.** After each step, take five minutes to ask what Claude got wrong more than once, what the prompt was missing, and which check caught a real problem. Write the answers in the step's `NOTES.md`, and put lasting lessons in your Claude project's instructions, so the next step starts with them. Read those changes before you keep them, because they shape every later step. (Don't edit the academy's own files, such as `AGENTS.md` or a step's `README.md`: that causes conflicts when you sync your fork.)
+**Learn from each step.** After each step, take five minutes to ask what Claude got wrong more than once, what the prompt was missing, and which check caught a real problem. Write the answers in the step's `NOTES.md`, and put lasting lessons in your venture's `CLAUDE.md`, so the next step starts with them. Read those changes before you keep them, because they shape every later step. (Don't edit the academy's own files, such as `AGENTS.md` or a step's `README.md`: that causes conflicts when you sync your fork.)
 
 ## One academy step, start to finish
 
@@ -199,7 +210,7 @@ Here is step 18, building the durable worker, through the five steps:
 | Step | What you do |
 | --- | --- |
 | **1. Define** | Read the venture line: the worker must never post an entry twice, and must wait days for the accountant without paying for it. You write in `NOTES.md`: "Done when every failure case in my spec has a passing test, a crash right after posting never posts twice, and fifty jobs are priced against my step 13 model." |
-| **2. Set up** | Already done in Step 00 and step 1. You start a new thread for step 18 and check that Claude can't push. |
+| **2. Set up** | Already done in Step 00 and step 1. You start a new Claude Code or Codex session for step 18 and check that it can't push. |
 | **3. Brief** | You write the failing tests from your spec first and commit them. Then you paste the step's prompts: build in the steps lesson 33.3 shows, with `api.memo()` before every outside call. |
 | **4. Improve** | Claude runs the tests and grades correctness, safety and tenant isolation, and clarity, improving to 9.5. You check the five mistakes of 33.8 yourself. A failed crash test sends it back, whatever the grade. |
 | **5. Check and commit** | You run fifty jobs, read the cost report and the diff, commit, tag `step-18-done`, push to your fork, and note what you learned. |
@@ -216,18 +227,18 @@ Here is step 18, building the durable worker, through the five steps:
 
 ## A prompt for the end of each step
 
-Paste this into the step's thread when the build is done, before you commit:
+Paste this into the step's session when the build is done, before you commit:
 
 ```text
 Before I commit this step, run its tests and go through its submission checklist item by item. Then grade the work out of 10 in three areas: correctness (for code, it does what the spec says; for a document, every claim is backed by linked evidence), safety, tenant isolation and privacy (no secrets, no personal details, no customer data, no way across companies), and clarity for a reader. Give the evidence for each grade. A failed test or checklist item counts for more than any grade. Improve the work in small rounds until every test passes and each area reaches 9.5, for at most three rounds, and then list anything still open and anything you couldn't verify. Never commit or push.
 ```
 
-For a milestone step, then ask a second AI to review it: open the same folder in Codex (review only, no changes), or, if you can't, ask Claude for a zip of the files the step changed, without `.env` or `.dev.vars`, and give it to ChatGPT on the web. Ask it to review and grade the same three areas, with specific fixes and evidence. Don't show it Claude's grades. Paste its review back into the thread and ask Claude to weigh each point, fix what is right, and run the tests again.
+For a milestone step, then ask a second AI to review it: open the same folder in the other tool (Codex if you build with Claude Code, Claude Code if you build with Codex), review only, no changes; or, if you can't, ask for a zip of the files the step changed, without `.env` or `.dev.vars`, and give it to the other company's chat on the web. Ask it to review and grade the same three areas, with specific fixes and evidence. Don't show it your main tool's grades. Paste its review back into the session and ask your main tool to weigh each point, fix what is right, and run the tests again.
 
 ## Checklist before you tag a step
 
 - [ ] The step's "Done when" sentence is written at the top of `NOTES.md`.
-- [ ] You worked in a thread of your Claude project, and Claude didn't commit or push.
+- [ ] You worked in Claude Code or Codex, talked the step's main decision through with it, and it didn't commit or push.
 - [ ] No key, token, `.dev.vars`, real person's details or customer data is in the diff, and Claude had only the access the step needed.
 - [ ] Every test and checklist item passes on the final version, including the cross-tenant suite from step 28 on.
 - [ ] Each graded area reached 9.5, or you wrote down the gap in `NOTES.md`.

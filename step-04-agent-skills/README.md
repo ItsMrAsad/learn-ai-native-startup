@@ -45,7 +45,7 @@ Skills come back four times in this academy: here, inside your product's worker,
 1. **A founder skill** you will use throughout the academy: `interview-debrief` (turns anonymized interview notes into what confirmed, what challenged and what surprised, with quotes kept short) or `competitor-teardown`.
 2. **An expert skill** that writes down one piece of the work as your expert does it, written with them: for Ledger Desk, `business-or-personal`, with the rules, five worked examples and where each rule comes from.
 
-Each has a `TESTS.md`: three real inputs (anonymized), what the skill should do with each, what it did, and one request that should *not* trigger it. Add the folder to your Claude project so Claude can use the skills in later steps.
+Each has a `TESTS.md`: three real inputs (anonymized), what the skill should do with each, what it did, and one request that should *not* trigger it. Copy each skill folder into `.claude/skills/` (for Claude Code) and `.agents/skills/` (for [Codex](https://learn.chatgpt.com/docs/build-skills)) at the root of your fork as well, so your tool finds and uses the skills in every later session.
 
 ## Key concepts
 
@@ -70,14 +70,16 @@ Each has a `TESTS.md`: three real inputs (anonymized), what the skill should do 
 - [Step 3](../step-03-code-you-can-direct/)
 - An hour with your expert, booked (or, if you are the expert, an hour set aside to write down your own method)
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** A skill is a four-part brief that Claude keeps and reuses.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 4, and write your "Done when" sentence at the top of `step-04-agent-skills/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which judgment is worth turning into a skill. As your **developer**, it writes and tests both skills. As your **domain expert**, it explains your field's method step by step, so you can capture it with your expert. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 4, and write your "Done when" sentence at the top of `step-04-agent-skills/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-04-agent-skills/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-04-agent-skills/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Write the founder skill.**
@@ -97,12 +99,18 @@ Then take the draft back to your expert, and change what they correct. The exper
 **4. Test both skills.**
 
 ```text
-Help me write TESTS.md for each skill in venture/skills/: three real, anonymized inputs with what the skill should produce, and one request that looks similar but should not use the skill. Then run each input in a fresh thread and record whether you used the skill and whether the result matched. Be honest about any input where you didn't load the skill or loaded it wrongly.
+Help me write TESTS.md for each skill in venture/skills/: three real, anonymized inputs with what the skill should produce, and one request that looks similar but should not use the skill. Then run each input in a fresh AI session and record whether you used the skill and whether the result matched. Be honest about any input where you didn't load the skill or loaded it wrongly.
 ```
 
 **5. Fix the description.** For the input where the skill was missed or misused, rewrite the description, and run the tests again until all four behave.
 
-**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-04: <what you did>`, tag it `step-04-done` in **History**, and click **Push origin**.
+**6. Talk it through with your co-founder.** Draw out your expert's judgment. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Interview me (or my expert, if they are with me) about how the work is really done: what they check first, what makes them stop, and what a beginner gets wrong. Then tell me which rule in the expert skill still sounds generic, and the question that would make it specific. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-04: <what you did>`, tag it `step-04-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

@@ -70,14 +70,16 @@ And `venture/CLAUDE.md`, rewritten for the company: the vertical, the beachhead,
 - [Step 6](../step-06-measure-an-ai-worker/), or a pass on all seven toolkit tests in [Step 00](../step-00-readiness-check/)
 - The required reading above, done before you start
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write your "Done when" sentence in `NOTES.md` before the first prompt.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 7, and write your "Done when" sentence at the top of `step-07-choose-your-vertical/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it argues against your favourite vertical. As your **developer**, it has no code to write yet. As your **domain expert**, it explains how the work is done, priced and regulated in each vertical you consider. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 7, and write your "Done when" sentence at the top of `step-07-choose-your-vertical/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-07-choose-your-vertical/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-07-choose-your-vertical/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Name the work.**
@@ -110,7 +112,13 @@ Help me pick a beachhead: list three candidate groups within this vertical, and 
 Rewrite venture/CLAUDE.md as my company's instructions: the vertical, the beachhead, the business model, the rules every session follows (from step 1), and where decisions, evidence and code live. Keep it under 60 lines. Add today's decisions to venture/docs/decision-log.md.
 ```
 
-**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-07: <what you did>`, tag it `step-07-done` in **History**, and click **Push origin**.
+**7. Talk it through with your co-founder.** Argue against your own shortlist. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Be a sceptical co-founder. For each vertical on my shortlist, make the strongest case against it, then ask me the one question whose answer would change my choice. Tell me which of the eight tests my favourite is weakest on, and don't let me pick what I like over what the evidence favours. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**8. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-07: <what you did>`, tag it `step-07-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

@@ -10,7 +10,7 @@ Use it to check your own readiness: for each skill, can you point to the work in
 | --- | --- |
 | Set up a workspace where every change is reviewed and committed by a person, with least access for AI | 1 |
 | Explain models, tokens, tools, the agent loop, MCP servers and AI Workers | 2, 21 |
-| Direct Claude Code from a spec and failure tests, and review what it wrote | 3, 16 to 22 |
+| Direct Claude Code or Codex from a spec and failure tests, and review what it wrote | 3, 16 to 22 |
 | Write Agent Skills, including an expert's method, and test that Claude picks them correctly | 4, 34, 40 |
 | Deploy a Worker with a Durable Object and a Neon table under row-level security, and clean up | 5 |
 | Measure an AI Worker with a golden set and a judge, and price a call and a job | 6, 13 |

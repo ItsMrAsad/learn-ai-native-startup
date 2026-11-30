@@ -1,6 +1,6 @@
 # Step 2: How AI Workers Work
 
-Your company will sell work done by an AI Worker, so you need to know what one is under the hood. In this step you build a tiny worker for your venture, by hand, in TypeScript with Claude Code: one model call, one tool, a loop that keeps going until the job is done or a cap is reached, and a trace of every call. Its test runs from a recorded model answer, so it needs no key and costs nothing. Along the way you learn the words every later step uses: model, token, tool, agent loop, MCP server and AI Worker.
+Your company will sell work done by an AI Worker, so you need to know what one is under the hood. In this step you build a tiny worker for your venture, by hand, in TypeScript with Claude Code or Codex: one model call, one tool, a loop that keeps going until the job is done or a cap is reached, and a trace of every call. Its test runs from a recorded model answer, so it needs no key and costs nothing. Along the way you learn the words every later step uses: model, token, tool, agent loop, MCP server and AI Worker.
 
 > 🚀 **For your venture:** before you promise a customer that an AI Worker will do their work, see one do a small piece of it, and see exactly what it did and what it cost. For Ledger Desk: given a bank line, look up the business's categories with a tool and suggest one.
 
@@ -80,14 +80,16 @@ A **model** reads text and writes text, counted in **tokens** (pieces of words, 
 - [Step 1](../step-01-your-founder-workspace/)
 - An Anthropic Console account with a workspace for this academy, a monthly spending limit, and an API key
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write your "Done when" sentence in `NOTES.md` before the first prompt.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 2, and write your "Done when" sentence at the top of `step-02-how-ai-workers-work/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what you want the worker to do, and why. As your **developer**, it builds the first loop, runs it and tests it with no key. As your **domain expert**, it plays a professional in your field so the worker has a realistic task. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 2, and write your "Done when" sentence at the top of `step-02-how-ai-workers-work/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-02-how-ai-workers-work/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-02-how-ai-workers-work/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Set the key and the limit first.** In the [Console](https://platform.claude.com/), create a workspace for this academy, set its monthly spending limit, and create a key in it.
@@ -114,7 +116,13 @@ Run the worker once on this task: [for Ledger Desk: "Suggest a category for the 
 Save the model's answers from that run as a recorded fixture, and write tests that run the loop from the fixture with no key and no network: the tool is called once with the right input, the loop stops for the model's answer, and a fixture that keeps asking for the tool stops at the turn cap with a clear reason. Show me the tests failing first by breaking the cap, then passing.
 ```
 
-**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-02: <what you did>`, tag it `step-02-done` in **History**, and click **Push origin**.
+**6. Talk it through with your co-founder.** Check that you can explain your own worker. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Ask me five questions, one at a time, to check that I understand the agent loop, tools, MCP servers and AI Workers well enough to tell a customer what my venture's worker will and won't do on its own. Where my answer is shaky, explain it again with my venture as the example. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-02: <what you did>`, tag it `step-02-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

@@ -1,0 +1,44 @@
+# The One-Person Unicorn: One Human and AI
+
+The idea behind this academy is simple: **one human and AI, working together, can build a startup.** Your AI teammate, Claude Code or Codex (from Claude and ChatGPT), plays three roles, as your co-founder, your developer and your domain expert. You bring the judgment, the trust and the relationships that only a person can bring. Taken to its limit, this is the *one-person unicorn*.
+
+## What a one-person unicorn is
+
+A **one-person unicorn** is a private startup valued at $1 billion or more that is founded, built and largely run by a single entrepreneur, who uses AI tools and autonomous agents to multiply what one person can do.
+
+The idea became widely discussed in 2024, when OpenAI's CEO, Sam Altman, [said he expected AI to make a one-person billion-dollar company possible](https://fortune.com/2024/02/04/sam-altman-one-person-unicorn-silicon-valley-founder-myth/). Be clear about where things stand: as of late 2026, no solo-founder company has been confirmed at that value. But lean, AI-enabled startups already show how much one founder can create. Base44, an AI app builder that its solo founder, Maor Shlomo, started without outside funding, was [bought by Wix in June 2025 for about $80 million plus earn-out payments](https://www.nasdaq.com/press-release/wix-further-expands-vibe-coding-acquisition-base44-hyper-growth-startup-simplifies), about six months after launch, when its whole team was still under ten people.
+
+Treat the one-person unicorn as a direction, not a promise. A unicorn is rare for any company, with any number of founders. This academy grades the skills you show and reports your traction as it is ([SUBMITTING](../SUBMITTING.md#9-how-each-step-is-graded)), and it never grades a valuation. Its aim is a company that delivers valuable work to real customers and keeps running without you. That is the foundation any unicorn is built on.
+
+## One human, AI in three roles
+
+| Role | Claude Code or Codex does | You do |
+| --- | --- | --- |
+| **Co-founder** | Interviews you, challenges your assumptions with evidence, plays the sceptical customer, investor or competitor, and proposes options with their trade-offs | Decide, and talk to the real people |
+| **Developer** | Does all the development, testing and deployment: writes the code, the tests and the evals, runs them, fixes what fails, and deploys to your own accounts when you approve | Set the goal and the checks, read the results, approve each deploy, and commit |
+| **Domain expert** | Teaches you how the work is done in your field (accounting, law, a clinic), drafts rules, cases and expected answers, and plays a user from the field so you can rehearse | Have a qualified professional check and sign what customers rely on, and test it with real people |
+
+A founding pair is still welcome: two founders and AI are stronger than one. Your AI can stand in for whichever half is missing. See [the README](../README.md#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert).
+
+## How AI makes solo scale possible, and where you practise it
+
+- **Execution leverage.** AI now does routine coding, testing, customer support, writing and operations that used to need a team. Claude Code or Codex builds your product in the build steps (16 to 22), and your own AI Workers run your company's back office in step 41.
+- **Lower overhead.** Cloud infrastructure that costs nothing when idle, usage-based models and digital payments let one person launch and serve customers worldwide with small fixed costs. You deploy in step 5, know your numbers in step 31, get paid in step 32 and sell across borders with [Founding across borders](founding-across-borders.md).
+- **Founder focus.** You spend your time on product direction, decisions, trust and key relationships, not on managing headcount. Step 37 builds your founder operating system, and every step's **Talk it through with your co-founder** prompt is where you make decisions.
+
+## The risks, and how the academy answers each one
+
+| Risk | Why it matters | Where the academy answers it |
+| --- | --- | --- |
+| **The bottlenecks stay human** | Finding a high-value problem, earning customer trust and handling regulation and compliance still need human judgment and domain expertise | Real interviews and a gate before you build (steps 9 to 15); a qualified professional signs the rules (step 8); security and compliance as product work (steps 22, 29 and 42) |
+| **Generic output** | Relying on generic AI output makes a product feel like everyone else's, without human taste and oversight | Your expert's rules and skills (steps 4 and 8), the review contract (step 8), evals against a golden set (step 6) and your moat (step 40) |
+| **Burnout and isolation** | Running a high-stakes company alone is heavy work, without the built-in checks of a founding team | A human advisory circle you meet each quarter (an experienced founder, a technical reviewer, a professional in your field, cohort peers; see [the README](../README.md#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert)); your AI as the co-founder who is always available; Dr. Gilsdorf rounds and a review by the other company's AI before each commit; project defences; a founder operating system (step 37); and a company that runs on workers while you are away (step 41) |
+| **No one checks the founder** | One person can fool themselves | Stage gates passed only with real evidence (steps 15, 25, 37 and 46); "hear the case against" prompts; a decision log; honest exits pass and fabrication fails |
+
+## What stays yours
+
+AI can do most of the work, but not the things that make it a company: choosing the problem, earning a customer's trust, signing, paying and being accountable. Your AI never commits or pushes, never invents evidence, never speaks to a real customer for you, and deploys only when you approve. One human, with Claude or ChatGPT, but the human is still the founder.
+
+---
+
+[Back to the academy README](../README.md)

@@ -23,7 +23,7 @@ From step 11 on, this academy asks you to work with real people: interviewees, p
 | Model provider and cloud bills | Totals you reconcile against | The bills themselves |
 | Case study | Only after the client approves it in writing (redacted approval committed) | The approval's original |
 
-Keep the private place simple and secure: an encrypted folder or a private drive with two-factor sign-in, shared only with your partner. Never inside the repo folder, where Claude or a mistaken commit could pick it up.
+Keep the private place simple and secure: an encrypted folder or a private drive with two-factor sign-in, shared only with your partner. Never inside the repo folder, where your AI or a mistaken commit could pick it up.
 
 ## Consent
 
@@ -38,10 +38,10 @@ Follow the data-protection law where you and the people you talk to live. If you
 - Dates in Git (your commits) show when evidence arrived; targets committed before results (step 23's `metrics.md`) show you didn't move them.
 - Redacted agreements and invoices show commitments without exposing the people.
 
-## Working with Claude
+## Working with Claude Code or Codex
 
-- Paste only anonymized notes into Claude. If you paste raw notes by mistake, ask Claude to anonymize them before anything is written to a file, and check the result yourself.
-- Prompts in this academy that touch real people remind Claude of these rules. Your company's `CLAUDE.md` repeats them from step 1, so every session starts with them.
+- Paste only anonymized notes into your AI. If you paste raw notes by mistake, ask it to anonymize them before anything is written to a file, and check the result yourself.
+- Prompts in this academy that touch real people remind your AI of these rules. Your company's `CLAUDE.md` (which Codex reaches through `venture/AGENTS.md`) repeats them from step 1, so every session starts with them.
 - A second AI reviewer may see your anonymized evidence and synthetic test data. Never give it raw notes, customer data or keys.
 
 ## If something slips into Git

@@ -35,7 +35,7 @@ git remote add upstream https://github.com/panaversity/learn-ai-native-startup.g
 
 </details>
 
-Then set up your Claude project with your local folder and your fork, and tell it never to commit or push, as in [How we work](README.md#how-we-work-local-first-human-in-the-loop).
+Then open the folder in Claude Code (the **Code** tab of Claude Desktop) or Codex (the Codex app). The repo's `CLAUDE.md` and `AGENTS.md` tell it never to commit or push, as in [How we work](README.md#how-we-work-local-first-human-in-the-loop).
 
 ## 3. Keep your fork in sync
 
@@ -161,6 +161,6 @@ The capstone adds the live demo, the numbers, the moat, the week away and the ne
 
 ## Getting help
 
-- Re-read the step's README and ask Claude, in a thread of your Claude project, to explain whatever is unclear.
+- Re-read the step's README and ask Claude Code or Codex, your co-founder, to explain whatever is unclear.
 - Still stuck, or found a prompt or a link that doesn't work? [Create an issue](https://github.com/panaversity/learn-ai-native-startup/issues). Search the open issues first, name the step in the title, say what you tried, and never paste a key, a token, a connection string or anyone's personal details.
 - Issues are for questions only. Your work is submitted from your fork, once, through the submission form, never as a pull request or an issue.

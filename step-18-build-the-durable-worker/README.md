@@ -71,14 +71,18 @@ In `venture/product/`:
 
 - [Step 17](../step-17-architecture-scope-and-claude-md/)
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Build in the steps 33.3 shows, and run the tests after each.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 18, and write your "Done when" sentence at the top of `step-18-build-the-durable-worker/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what happens when the worker is wrong. As your **developer**, it builds the durable worker tests first, breaks it and prices it. As your **domain expert**, it writes the cases the approval must catch, for your expert to confirm. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+> 🔁 **Building with Codex?** This step's book lessons are written for Claude Code. [This table](../docs/panaversity-ai-method.md#if-you-build-with-codex) maps each Claude Code setting they use to its Codex equivalent.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 18, and write your "Done when" sentence at the top of `step-18-build-the-durable-worker/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-18-build-the-durable-worker/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-18-build-the-durable-worker/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Tests first.** From `spec.md`'s failure cases, write the failing tests with Claude's help, and commit them before any worker code.
@@ -107,7 +111,13 @@ Run all the hard tests. Then run fifty made-up jobs on the dev branch and write 
 
 **6. Review with the checklist yourself.** Go through the five mistakes in [33.8](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/when-claude-code-gets-it-wrong/) on your own code, by hand, and write what you found in `NOTES.md`.
 
-**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-18: <what you did>`, tag it `step-18-done` in **History**, and click **Push origin**.
+**7. Talk it through with your co-founder.** Make sure you understand what was built. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Explain the worker we built as if to a non-technical co-founder: what happens, step by step, when a customer answers three days later, and when the server crashes right after a posting. Then ask me three questions to check I understand it, and correct my answers. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**8. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-18: <what you did>`, tag it `step-18-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

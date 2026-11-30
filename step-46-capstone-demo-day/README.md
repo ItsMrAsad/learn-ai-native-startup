@@ -1,6 +1,6 @@
 # Step 46: Capstone, Demo Day
 
-This is the end of the academy and the Scale stage's exit test. You build nothing new. You present the company: a live demo of a real customer's job, the evidence trail from your first problem statement to now, your contribution statement and price, the trend of your verified autonomy rate, your moat, the result of your week away, and what you would do in the next ninety days. You record a ten-minute defence and, where possible, present at a live Demo Day.
+This is the end of the academy and the Scale stage's exit test. You build nothing new. You present the company: a live demo of a real customer's job, the evidence trail from your first problem statement to now, your contribution statement and price, the trend of your verified autonomy rate, your moat, the result of your week away, and what you would do in the next ninety days. You record a ten-minute defence and, where possible, present at a live Demo Day. Show what one human and AI built together, the path toward a [one-person unicorn](../docs/one-person-unicorn.md), honestly: the judges grade your skills and evidence, never a valuation.
 
 > 🚀 **For your venture:** you open Claude, and as a real customer (with their permission) or a sandbox copy of one, ask Ledger Desk where October's close stands. A screen shows it, the accountant approves, the reports arrive. Then you show how you got here, what it earns, and why customers would stay if someone copied it tomorrow.
 
@@ -64,14 +64,16 @@ Nothing new. In this step folder and `venture/docs/`:
 
 - [Step 45](../step-45-the-company-story/)
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** The capstone is the whole method at once: a second AI reviews the gate and the trail before you record.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 46, and write your "Done when" sentence at the top of `step-46-capstone-demo-day/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it plays the toughest judge on Demo Day. As your **developer**, it checks the trail: tags, tests and the live product. As your **domain expert**, it plays a professional in the audience who asks the hardest domain question. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 46, and write your "Done when" sentence at the top of `step-46-capstone-demo-day/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-46-capstone-demo-day/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-46-capstone-demo-day/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. The gate and the trail.**
@@ -96,7 +98,13 @@ Give `scale-gate.md` and `evidence-trail.md` to a second AI, as the [method](../
 
 **5. Record Defence 7, and present.** Record up to ten minutes (see [SUBMITTING.md, section 10](../SUBMITTING.md#10-defend-your-project)) and put the link at the top of `NOTES.md`. Present at a live Demo Day if your cohort holds one. Write the required-reading paragraph in `NOTES.md`.
 
-**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-46: <what you did>`, tag it `step-46-done` in **History**, and click **Push origin**. Make sure the defence link is at the top of `NOTES.md` before you tag.
+**6. Talk it through with your co-founder.** Rehearse Demo Day. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaversity grader, and ask the questions each would ask after my ten minutes. Then tell me which of my answers was weakest, and what evidence would make it strong. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-46: <what you did>`, tag it `step-46-done` in **History**, and click **Push origin**. Make sure the defence link is at the top of `NOTES.md` before you tag.
 
 ## Testing targets
 

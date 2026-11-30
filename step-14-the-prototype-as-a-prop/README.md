@@ -1,6 +1,6 @@
 # Step 14: The Prototype as a Prop
 
-A prototype in the Idea stage is a prop for a conversation, not proof that you have a business. In this step you build only the single interaction your solution depends on, with Claude Code and nothing more: a Claude artifact, a small page, or a script run on sample files. You show it to five people from your target profile and write down what each one did with it, not what they said about it. Then you change your solution concept based on what you saw.
+A prototype in the Idea stage is a prop for a conversation, not proof that you have a business. In this step you build only the single interaction your solution depends on, with Claude Code or Codex and nothing more: a Claude artifact, a small page, or a script run on sample files. You show it to five people from your target profile and write down what each one did with it, not what they said about it. Then you change your solution concept based on what you saw.
 
 > 🚀 **For your venture:** for Ledger Desk, the core interaction might be "the owner gets three questions about unclear transactions on their phone, answers them in a minute, and sees the month close". Watching five owners answer those questions tells you more than any survey.
 
@@ -18,12 +18,12 @@ People can't tell you whether they would use something they can't picture. A pro
 
 ## The trap to avoid
 
-Building the product. Claude Code makes it tempting to keep going: sign-in, a database, a second screen. Every hour spent there is an hour not spent learning whether the core interaction works, and code written before the evidence is in becomes debt you carry into the MVP. Build one interaction, with made-up data, and stop.
+Building the product. Claude Code or Codex makes it tempting to keep going: sign-in, a database, a second screen. Every hour spent there is an hour not spent learning whether the core interaction works, and code written before the evidence is in becomes debt you carry into the MVP. Build one interaction, with made-up data, and stop.
 
 ## What you will learn
 
 - Find the one interaction your solution depends on
-- Build it as a prop, in hours, with Claude Code
+- Build it as a prop, in hours, with Claude Code or Codex
 - Run a session where you watch instead of pitch
 - Record behaviour, not opinions
 - Change the solution concept from what you saw
@@ -54,14 +54,16 @@ Building the product. Claude Code makes it tempting to keep going: sign-in, a da
 
 - [Step 13](../step-13-price-it-before-you-build/)
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Keep the prop small: the brief's constraints are part of the work.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 14, and write your "Done when" sentence at the top of `step-14-the-prototype-as-a-prop/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what the prop must prove, and what it must not promise. As your **developer**, it builds the prop. As your **domain expert**, it plays a user from the field so you can rehearse a session before the real five. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 14, and write your "Done when" sentence at the top of `step-14-the-prototype-as-a-prop/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-14-the-prototype-as-a-prop/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-14-the-prototype-as-a-prop/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Find the core interaction.**
@@ -82,7 +84,13 @@ Build the core interaction from solution-concept.md as a prop in venture/prototy
 Here are my anonymized notes from five prototype sessions: [paste]. Write venture/evidence/prototype-sessions.md, one section per session: the task, what they did, where they hesitated or erred, and what they tried that the prop didn't support. Keep what they said apart from what they did. Then list the patterns, and suggest changes to solution-concept.md that follow from what they did.
 ```
 
-**5. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-14: <what you did>`, tag it `step-14-done` in **History**, and click **Push origin**.
+**5. Talk it through with your co-founder.** Predict, then compare. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Before my sessions, ask me what I expect each person to do with the prop, and write my predictions in this step's NOTES.md. After the sessions, compare what people did with what I predicted, and tell me what the difference says about my solution concept. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-14: <what you did>`, tag it `step-14-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

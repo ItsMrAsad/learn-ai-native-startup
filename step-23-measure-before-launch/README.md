@@ -63,14 +63,16 @@ False product-market fit, named in the playbook: sign-ups without activation, ac
 
 - [Step 22](../step-22-security-review-before-any-user/)
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Commit `metrics.md` before any user arrives: its date is part of the evidence.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 23, and write your "Done when" sentence at the top of `step-23-measure-before-launch/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which number would make you change course. As your **developer**, it builds the usage rows, the report and the survey. As your **domain expert**, it says which outcome a professional in the field would measure. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 23, and write your "Done when" sentence at the top of `step-23-measure-before-launch/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-23-measure-before-launch/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-23-measure-before-launch/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Write the targets.**
@@ -99,7 +101,13 @@ Write a query and a script for the weekly report: active companies, activation, 
 Draft venture/docs/sean-ellis-survey.md: the main question and two follow-ups (what is the main benefit, what would you use instead), when it is sent, and how answers are stored without names or contact details.
 ```
 
-**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-23: <what you did>`, tag it `step-23-done` in **History**, and click **Push origin**.
+**6. Talk it through with your co-founder.** Commit to predictions before the data arrives. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Ask me to predict our activation, retention, revenue and referral numbers for the pilot before we see any data, and write my predictions in this step's NOTES.md. Then show me what a false positive would look like for each target, so I recognise it if it happens. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-23: <what you did>`, tag it `step-23-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

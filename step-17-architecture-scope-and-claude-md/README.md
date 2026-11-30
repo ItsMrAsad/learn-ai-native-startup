@@ -1,6 +1,6 @@
 # Step 17: Architecture, Scope and CLAUDE.md
 
-Before Claude Code writes your product, you decide what it is. In this step you define the first complete slice: one professional outcome a customer pays for, covered completely, end to end. You write down the architecture decisions (patterns, dependencies to avoid, trade-offs you accept) in `venture/product/CLAUDE.md`, so every session follows them. You write a scope document that says what the MVP does, what it deliberately doesn't, and what user evidence would justify adding something. You write the one-page spec and its failure cases. And you get written permission from your pilot customers for the data the slice will touch.
+Before Claude Code or Codex writes your product, you decide what it is. In this step you define the first complete slice: one professional outcome a customer pays for, covered completely, end to end. You write down the architecture decisions (patterns, dependencies to avoid, trade-offs you accept) in `venture/product/CLAUDE.md`, so every session follows them. You write a scope document that says what the MVP does, what it deliberately doesn't, and what user evidence would justify adding something. You write the one-page spec and its failure cases. And you get written permission from your pilot customers for the data the slice will touch.
 
 > 🚀 **For your venture:** Ledger Desk's first slice is one month of books kept and closed for one small shop: transactions in, categorized, matched to the bank, exceptions chased, reports out, signed by the accountant. Not payroll, not tax returns, not a second country. Those wait for evidence.
 
@@ -16,7 +16,7 @@ Before Claude Code writes your product, you decide what it is. In this step you 
 
 ## Why this step matters
 
-Claude Code builds whatever you ask, as fast as you ask. Without written architecture, each session makes its own choices and the product drifts. Without a written scope, every good idea gets built, and the MVP never ships. A complete slice, held to a scope, is what lets you put a real product in front of real users in weeks, not months.
+Claude Code or Codex builds whatever you ask, as fast as you ask. Without written architecture, each session makes its own choices and the product drifts. Without a written scope, every good idea gets built, and the MVP never ships. A complete slice, held to a scope, is what lets you put a real product in front of real users in weeks, not months.
 
 ## The trap to avoid
 
@@ -25,7 +25,7 @@ Two traps, both named in the playbook. **Agentic technical debt**: code written 
 ## What you will learn
 
 - Choose the first complete slice: one outcome, covered completely
-- Write architecture decisions that Claude Code follows in every session
+- Write architecture decisions that Claude Code or Codex follows in every session
 - Write a scope with a rule for what gets added, and use it to say no
 - Write a one-page spec and its failure cases, Part IV's way
 - Get written permission for the data your pilot will touch
@@ -36,7 +36,7 @@ In `venture/product/`:
 
 - `CLAUDE.md`, grown from step 16: the slice; the architecture (one Durable Object per conversation, one Workflow per business process, Neon for records, the company always from the signed-in user, side effects replay-safe); dependencies to avoid; trade-offs accepted; the commands to run; and a "never" list.
 - `spec.md`, one page for the slice: the job, the inputs, the tools, the approvals, the outputs, and at least eight failure cases (for Ledger Desk: a duplicate bank line, a refund, a missing receipt, a transaction in another currency, an owner who never answers, the accountant rejecting the close, a crash after posting, two messages at once).
-- `docs/sessions/template.md` and `docs/sessions/log.md`: what each Claude Code session starts with and records.
+- `docs/sessions/template.md` and `docs/sessions/log.md`: what each AI session starts with and records.
 
 In `venture/docs/`:
 
@@ -49,7 +49,7 @@ In `venture/docs/`:
 - **Architecture decision**: A choice about how the product is built, written down with its reason.
 - **Evidence rule**: The user evidence required before something is added to the scope.
 - **Failure case**: A situation the product must handle correctly, written before the code.
-- **Session log**: A record of each Claude Code session: the goal, what changed, what was decided.
+- **Session log**: A record of each AI session: the goal, what changed, what was decided.
 
 ## Outline
 
@@ -64,14 +64,18 @@ In `venture/docs/`:
 
 - [Step 16](../step-16-choose-the-foundation/)
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** This step writes the briefs every later build step uses.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 17, and write your "Done when" sentence at the top of `step-17-architecture-scope-and-claude-md/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what you are leaving out, and why. As your **developer**, it writes the architecture, the scope and the session settings. As your **domain expert**, it checks that the slice is one real piece of work a professional would recognize. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+> 🔁 **Building with Codex?** This step's book lessons are written for Claude Code. [This table](../docs/panaversity-ai-method.md#if-you-build-with-codex) maps each Claude Code setting they use to its Codex equivalent.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 17, and write your "Done when" sentence at the top of `step-17-architecture-scope-and-claude-md/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-17-architecture-scope-and-claude-md/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-17-architecture-scope-and-claude-md/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Choose the slice.**
@@ -104,7 +108,13 @@ Review venture/product/spec.md against book lesson 33.2 and my expert-rules.md. 
 Create venture/product/docs/sessions/template.md (what each session reads first, its goal, its "done when", and what it records) and an empty log.md. Then draft venture/docs/data-permission.md: what data the slice touches, why, where it is stored, who can see it and how long it is kept, and a short permission request I can send to pilot customers. Leave space for redacted copies of their replies, and never write a customer's name.
 ```
 
-**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-17: <what you did>`, tag it `step-17-done` in **History**, and click **Push origin**.
+**7. Talk it through with your co-founder.** Defend the scope. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Act as the co-founder who wants more features. Propose three tempting additions to the MVP, and let me defend the scope against each with evidence from our interviews. List any addition I couldn't argue out, as a question for the pilot. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**8. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-17: <what you did>`, tag it `step-17-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

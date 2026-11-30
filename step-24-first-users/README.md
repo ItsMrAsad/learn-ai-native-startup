@@ -60,14 +60,16 @@ A pilot is where your product meets the mess of a real customer's work, and wher
 - [Step 23](../step-23-measure-before-launch/), with `metrics.md` committed
 - At least two customer companies from your interviews willing to pilot
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Real customers' data from here on: every prompt that touches it reminds Claude of the privacy rule.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 24, and write your "Done when" sentence at the top of `step-24-first-users/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what each pilot must prove. As your **developer**, it deploys to production with your approval and fixes what users find. As your **domain expert**, it answers users' domain questions in your onboarding material, with your expert checking it. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 24, and write your "Done when" sentence at the top of `step-24-first-users/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-24-first-users/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-24-first-users/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Deploy to production.**
@@ -96,7 +98,13 @@ Write venture/docs/onboarding.md: every step a new pilot company goes through, f
 Here is my synthesis for this week: [paste]. Read this week's feedback items and weekly report (anonymized output only). Tell me what I missed, what I overweighted, and which single change would most help the contract of success. Add the cycle to venture/evidence/pilots/iteration-log.md: what we heard, what I changed, and what happened, once I tell you.
 ```
 
-**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-24: <what you did>`, tag it `step-24-done` in **History**, and click **Push origin**.
+**6. Talk it through with your co-founder.** Hold a weekly pilot review. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Run our weekly pilot review as my co-founder, from the anonymized feedback and the metrics: what did we learn, what are we avoiding, and what one change will we make next week? Push back if the change isn't supported by the feedback. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-24: <what you did>`, tag it `step-24-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

@@ -1,6 +1,6 @@
 # Step 41: The Company Runs on Workers
 
-The Scale stage's exit test is a company that keeps working without its founder in the loop. In this step you find everything that still runs through you, hand at least two of your own operations to AI Workers on your own platform, with role contracts and escalation paths, and then test it for real: a week away (or five working days with the founder unreachable), with a log of what stalled and the fixes. Your company proves its own product by depending on it.
+The Scale stage's exit test is a company that keeps working without its founder in the loop. In this step you find everything that still runs through you, hand at least two of your own operations to AI Workers on your own platform, with role contracts and escalation paths, and then test it for real: a week away (or five working days with the founder unreachable), with a log of what stalled and the fixes. Your company proves its own product by depending on it. This is the heart of the [one-person unicorn](../docs/one-person-unicorn.md): one human, with Claude or ChatGPT and AI Workers as the workforce, running a company that doesn't stop when the human does.
 
 > 🚀 **For your venture:** Ledger Desk's support triage and its renewal tracking run as workers on the Ledger Desk platform. Support questions are answered from the docs or routed to the right person; renewals due next month get their reminders and their contracts of success reviewed. The founders take a week off, and the closes still finish by the fifth.
 
@@ -53,14 +53,16 @@ Becoming the bottleneck without noticing. Founders say yes to every approval, an
 
 - [Step 40](../step-40-your-moat/)
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Your own workers get the same tests and walls as your customers'.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 41, and write your "Done when" sentence at the top of `step-41-the-company-runs-on-workers/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks which work you still do that a worker could. As your **developer**, it builds your company's own workers. As your **domain expert**, it explains how a firm in your field runs its back office. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 41, and write your "Done when" sentence at the top of `step-41-the-company-runs-on-workers/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-41-the-company-runs-on-workers/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-41-the-company-runs-on-workers/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Map the bottlenecks.**
@@ -81,7 +83,13 @@ Read my internal-workers.md. Register my company as an internal tenant on our pl
 Read the workers' records, escalations, the weekly brief and the support and renewal logs for my week away (anonymized). Help me write venture/docs/operations/week-away.md: everything that stalled, needed a person or went wrong, with the cause and a fix for each. Tell me plainly whether the company ran without me, and what to fix before the capstone.
 ```
 
-**5. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-41: <what you did>`, tag it `step-41-done` in **History**, and click **Push origin**.
+**5. Talk it through with your co-founder.** Review the week away honestly. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Review the week-away log with me. For every stall, ask whether a worker, a rule or a person should have handled it, and help me choose the fix. Then tell me honestly whether the company ran without me or only waited for me. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-41: <what you did>`, tag it `step-41-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

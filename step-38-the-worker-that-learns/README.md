@@ -69,14 +69,16 @@ In `venture/product/`:
 
 - [Step 37](../step-37-the-founder-operating-system/), with a decision to go on to Scale
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the gate's pass bar before the first dream, and don't change it after seeing a candidate.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 38, and write your "Done when" sentence at the top of `step-38-the-worker-that-learns/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it asks what the worker should never learn on its own. As your **developer**, it builds experience, memory and the gate, tests first. As your **domain expert**, it decides which lessons are safe to learn, for your expert to approve. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 38, and write your "Done when" sentence at the top of `step-38-the-worker-that-learns/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-38-the-worker-that-learns/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-38-the-worker-that-learns/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Write the rules first.** In `venture/product/docs/learning-rules.md`, write yourself: what counts as evidence for a lesson, the minimum number of independent assignments, which sources may never become a lesson alone (customer documents, supplier text), the scopes a lesson can have, and the gate's pass bar. Date it and commit it before step 4.
@@ -99,7 +101,13 @@ Build, running the tests after each: the experience table written by the worker 
 Build the evaluation gate from book lesson 36.4 and my learning-rules.md: each candidate run on held-out cases from that company's golden set, code checks first, then a judge different from the proposer, against the pass bar. Run a dream and the gate on two made-up companies with a month of made-up experience, and show me each candidate, its evidence and its gate result.
 ```
 
-**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-38: <what you did>`, tag it `step-38-done` in **History**, and click **Push origin**.
+**6. Talk it through with your co-founder.** Judge what the worker learned. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Show me three lessons the worker proposed this week, and for each ask whether I would accept it, and why. Then tell me which one could carry one company's knowledge to another or quietly make the worker worse, and how our gate would catch it. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-38: <what you did>`, tag it `step-38-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

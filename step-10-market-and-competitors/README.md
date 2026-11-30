@@ -60,14 +60,16 @@ Two traps, both named in the playbook. **Competitor neglect**: assuming that bec
 
 - [Step 9](../step-09-a-problem-you-can-test/)
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Check every link Claude gives you yourself, before it goes in the file.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 10, and write your "Done when" sentence at the top of `step-10-market-and-competitors/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it argues each competitor's case. As your **developer**, it has no code to write yet. As your **domain expert**, it explains how buyers in the field choose, buy and switch today. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 10, and write your "Done when" sentence at the top of `step-10-market-and-competitors/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-10-market-and-competitors/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-10-market-and-competitors/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Map the competitors.**
@@ -94,7 +96,13 @@ Help me size the market bottom-up: how many buyers in my beachhead and in the wi
 From my vertical and what we found, help me write who holds the budget, who influences and who can block a purchase (section 4), and three trends (regulatory, technological, about the people we serve), each marked tailwind or headwind with a source (section 5). Then reread market.md and tell me where I'm being optimistic.
 ```
 
-**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-10: <what you did>`, tag it `step-10-done` in **History**, and click **Push origin**.
+**6. Talk it through with your co-founder.** Let the strongest competitor attack you. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Play the best-funded competitor in my map. Tell me how you would beat my venture in the next year, and what you would never bother to copy. Then step out of the role and tell me what that means for where we should start. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-10: <what you did>`, tag it `step-10-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

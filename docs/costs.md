@@ -16,7 +16,7 @@ Before the first deploy or the first model call:
 
 | Item | From step | What drives the cost | Usually |
 | --- | --- | --- | --- |
-| Claude plan with Claude Code | Step 00 | Your plan | Your existing subscription |
+| Claude plan with Claude Code, or ChatGPT plan with Codex | Step 00 | Your plan | Your existing subscription |
 | Model calls (API) | 2 | Tokens per job, the model, and how many jobs | Cents during the toolkit and the build; grows with customers, and is the line [32.3](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/the-model-is-the-biggest-bill/) calls the biggest bill |
 | Cloudflare Workers, Durable Objects, Workflows, Queues, AI Gateway | 5 | Requests, duration and storage | Free tier during the toolkit; a paid Workers plan is likely from step 24 or at launch |
 | Neon serverless Postgres | 5 | Compute time and storage, per branch | Free tier while building; a paid plan once production has real customers |

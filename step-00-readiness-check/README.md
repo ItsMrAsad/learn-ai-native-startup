@@ -1,6 +1,6 @@
 # Step 00: Are You Ready? Readiness Check
 
-This academy is a structured venture-building academy for the AI Worker economy: you will spend about a year building a real company, not following an AI course. Before you start, check two things. First, the founder checks that everyone must pass: the time real conversations need, the accounts, your venture, and your partner or committed expert. Second, seven short tests of the skills the Founder's Toolkit (steps 1 to 6) teaches. Pass all seven and you may skip the toolkit and start at step 7. Fail any, and do the toolkit, which teaches each skill from the start. This is a self-check, not a module, and it isn't graded. You finish with your fork set up and your results in `NOTES.md`.
+This academy is a structured venture-building academy for the AI Worker economy: you will spend about a year building a real company, not following an AI course, as one human working with Claude Code or Codex, which plays your co-founder, developer and domain expert (the idea behind the [one-person unicorn](../docs/one-person-unicorn.md)). Before you start, check two things. First, the founder checks that everyone must pass: the time real conversations need, the accounts, your venture, and your partner or committed expert. Second, seven short tests of the skills the Founder's Toolkit (steps 1 to 6) teaches. Pass all seven and you may skip the toolkit and start at step 7. Fail any, and do the toolkit, which teaches each skill from the start. This is a self-check, not a module, and it isn't graded. You finish with your fork set up and your results in `NOTES.md`.
 
 > 🚀 **For your venture:** a company is built by people who show up every week. Before you spend money on a cloud account or an hour on code, decide what you are building, with whom, and when you will talk to strangers about it.
 
@@ -8,14 +8,14 @@ This academy is a structured venture-building academy for the AI Worker economy:
 
 ## How it works
 
-1. **Set up.** Fork and clone this repo, and set up your Claude project ([Build it with Claude Code](#build-it-with-claude-code), instructions 1 and 2).
+1. **Set up.** Fork and clone this repo, and open it in Claude Code or Codex ([Build it with Claude Code or Codex](#build-it-with-claude-code-or-codex), instructions 1 and 2).
 2. **Pass the four founder checks.** Everyone needs these, whatever their background.
 3. **Take the seven toolkit tests,** one at a time, if you think you can skip the toolkit. If you have never written code, skip the tests and go straight to step 1.
 4. **Save your results** in `NOTES.md`, then commit, tag and push in GitHub Desktop.
 
 | Toolkit test | Taught in | Time if you don't pass |
 | --- | --- | --- |
-| [1. Direct Claude Code from a spec and failure tests](#1-direct-claude-code-from-a-spec-and-failure-tests) | Step 3 | 4 to 6 hours |
+| [1. Direct Claude Code or Codex from a spec and failure tests](#1-direct-claude-code-or-codex-from-a-spec-and-failure-tests) | Step 3 | 4 to 6 hours |
 | [2. Read a short TypeScript file](#2-read-a-short-typescript-file) | Step 3 | 3 to 5 hours |
 | [3. Branch, commit and push in GitHub Desktop](#3-branch-commit-and-push-in-github-desktop) | Step 1 | 2 hours |
 | [4. Deploy a Worker that reads a Neon table](#4-deploy-a-worker-that-reads-a-neon-table) | Step 5 | 4 to 6 hours |
@@ -35,7 +35,7 @@ Everyone passes these before step 1 (or step 7, if you test out).
 
 ### B. Accounts and money
 
-**You're ready if** you have a computer you can install software on, a Claude plan that includes Claude Code, a GitHub account, and a small monthly budget for this company that you have written down. This academy costs some money once real users arrive: a domain, model calls and, at launch, probably a paid Cloudflare plan. [docs/costs.md](../docs/costs.md) gives the usual amounts and the spending limits to set first.
+**You're ready if** you have a computer you can install software on, a Claude plan that includes Claude Code or a ChatGPT plan that includes Codex, a GitHub account, and a small monthly budget for this company that you have written down. This academy costs some money once real users arrive: a domain, model calls and, at launch, probably a paid Cloudflare plan. [docs/costs.md](../docs/costs.md) gives the usual amounts and the spending limits to set first.
 
 **Check.** Write your monthly budget in `NOTES.md`. You set the spending limits themselves in steps 2 and 5, before anything can spend.
 
@@ -53,9 +53,9 @@ Everyone passes these before step 1 (or step 7, if you test out).
 
 ## The seven toolkit tests
 
-### 1. Direct Claude Code from a spec and failure tests
+### 1. Direct Claude Code or Codex from a spec and failure tests
 
-**You're ready if** you can write a short spec and the tests that should fail until the code is right, then have Claude Code write the code until they pass, and review what it wrote.
+**You're ready if** you can write a short spec and the tests that should fail until the code is right, then have Claude Code or Codex write the code until they pass, and review what it wrote.
 
 **Test.** Write a ten-line spec for a function `daysOverdue(dueDate, today)` that returns 0 when the bill isn't due yet, and three failing tests for it, by hand. Then ask Claude to write the function until the tests pass, without changing your tests. You pass if the tests pass, you can say in one sentence why each line of the function is there, and Claude didn't edit your tests.
 
@@ -115,23 +115,23 @@ A founder's scarcest resource is attention. If you skip the toolkit without the 
 
 ## What you will build
 
-Your fork, cloned and added to a Claude project told never to commit or push, and a `NOTES.md` in this folder with your four founder checks and your result for each toolkit test you took.
+Your fork, cloned and opened in Claude Code or Codex, which never commits or pushes, and a `NOTES.md` in this folder with your four founder checks and your result for each toolkit test you took.
 
 ## Prerequisites
 
-- A computer you can install software on, a Claude plan that includes Claude Code, and a GitHub account
+- A computer you can install software on, a Claude plan that includes Claude Code or a ChatGPT plan that includes Codex, and a GitHub account
 - The [main README](../README.md), above all [How we work](../README.md#how-we-work-local-first-human-in-the-loop)
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** This step sets up the environment (its step 2) that every later step uses.
 
 **1. Fork and clone.** Fork [panaversity/learn-ai-native-startup](https://github.com/panaversity/learn-ai-native-startup), then clone your fork in [GitHub Desktop](https://desktop.github.com/download/) (**File → Clone Repository**), choosing **For my own purposes**. If you have never used GitHub Desktop, [step 1](../step-01-your-founder-workspace/) walks you through it; come back here afterwards.
 
-**2. Make your Claude project.** Create a project in the Claude app, add your local `learn-ai-native-startup` folder and your GitHub fork, and put this in its instructions: *"Work in my local clone of learn-ai-native-startup. Read AGENTS.md first. Never commit or push: I review, commit and push in GitHub Desktop. Never put a real person's name, contact details or a customer's data in any file."* Start a new thread for Step 00.
+**2. Open Claude Code or Codex, your co-founder.** Choose one as your main tool. For Claude Code, install the Claude desktop app, open its **Code** tab, and choose your local `learn-ai-native-startup` folder; it reads the repo's `CLAUDE.md`, which loads `AGENTS.md`. For Codex, install the [Codex app](https://learn.chatgpt.com/docs/app) and open the same folder; it reads [`AGENTS.md`](https://learn.chatgpt.com/docs/agent-configuration/agents-md) directly. Either way, `AGENTS.md` it says never to commit or push (you review, commit and push in GitHub Desktop) and never to put a real person's or customer's details in any file. Throughout the academy, your tool is your AI co-founder, developer and domain expert, and every prompt works in both: you will discuss every decision with it, and you decide. Start a new session for Step 00.
 
 ```text
-Read AGENTS.md and step-00-readiness-check/README.md. Then tell me which permissions you have in this thread, and check that you can't run git push. Don't change any files yet.
+Read AGENTS.md and step-00-readiness-check/README.md. Then tell me which permissions you have in this session, and check that you can't run git push. Finally, in a few lines, tell me how you will work as my co-founder in this academy, and what you will need from me. Don't change any files yet.
 ```
 
 **3. Record your results.**
@@ -146,7 +146,7 @@ Create step-00-readiness-check/NOTES.md with a heading for each of the four foun
 
 Step 00 isn't graded, but every later step builds on it.
 
-- [ ] Your fork is cloned and added to a Claude project told never to commit or push
+- [ ] Your fork is cloned and opened in Claude Code or Codex, which never commits or pushes
 - [ ] `NOTES.md` answers the four founder checks: weekly hours, monthly budget, venture, and partner or expert (roles only, no personal details)
 - [ ] `NOTES.md` records each toolkit test you took and says whether you start at step 1 or step 7
 - [ ] Tagged `step-00-done` and pushed

@@ -1,6 +1,6 @@
 # Step 3: Code You Can Direct
 
-In this academy you will not type most of your code. Claude Code will. Your job is the part that decides whether the code is right: you write a short spec and the tests that must pass, Claude Code writes the code until they do, and you review what it wrote with a checklist. This is the build method of Part IV of the book, and you use it in every technical step. Here you practise it on one small, real function your venture needs, and learn enough TypeScript to read what Claude wrote.
+In this academy you will not type most of your code. Claude Code or Codex will. Your job is the part that decides whether the code is right: you write a short spec and the tests that must pass, Claude Code or Codex writes the code until they do, and you review what it wrote with a checklist. This is the build method of Part IV of the book, and you use it in every technical step. Here you practise it on one small, real function your venture needs, and learn enough TypeScript to read what Claude wrote.
 
 > 🚀 **For your venture:** your product will be written mostly by an AI. The founder's protection is a spec and tests that only the right code passes. For Ledger Desk: match each bank line to the transaction already recorded for it, or say there is no match.
 
@@ -20,7 +20,7 @@ In this academy you will not type most of your code. Claude Code will. Your job 
 
 ## Why this step matters
 
-Claude Code is fast and usually right, and "usually" is the problem. A matching function that is right 95 percent of the time posts the wrong payment to one bank line in twenty. The founder who owns the spec and the tests owns the quality of the product, even without writing the code.
+Claude Code or Codex is fast and usually right, and "usually" is the problem. A matching function that is right 95 percent of the time posts the wrong payment to one bank line in twenty. The founder who owns the spec and the tests owns the quality of the product, even without writing the code.
 
 ## Why this technology for a startup: TypeScript and tests first
 
@@ -43,7 +43,7 @@ Claude Code is fast and usually right, and "usually" is the problem. A matching 
 
 - `SPEC.md`, one page: what the function takes and returns, the rules (same amount, date within three days, the reference if there is one), and at least six cases, including the awkward ones (two possible matches, a split payment, a refund, a currency other than the business's own).
 - `match.test.ts`, written by you before any code: one test per case, failing.
-- `match.ts`, written by Claude Code until every test passes.
+- `match.ts`, written by Claude Code or Codex until every test passes.
 - `REVIEW.md`, your review with the checklist below, and the mistake you caught.
 
 **The review checklist.** Does the code do only what the spec says? Did Claude change a test to make it pass? Is any case in the spec untested? What happens with empty input, a wrong type or a huge list? Is there anything you can't explain?
@@ -61,7 +61,7 @@ Claude Code is fast and usually right, and "usually" is the problem. A matching 
 1. Just enough TypeScript to read
 2. A spec for one real function
 3. Tests first, by hand
-4. Claude Code writes until they pass
+4. Claude Code or Codex writes until they pass
 5. Review with a checklist
 6. The mistake you caught
 
@@ -69,14 +69,16 @@ Claude Code is fast and usually right, and "usually" is the problem. A matching 
 
 - [Step 2](../step-02-how-ai-workers-work/)
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
 > 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** In this step the spec and the tests are your brief.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 3, and write your "Done when" sentence at the top of `step-03-code-you-can-direct/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it challenges whether your spec says what you mean. As your **developer**, it writes the code to your spec and tests, and runs them. As your **domain expert**, it checks that your test cases match how the work is really done. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 3, and write your "Done when" sentence at the top of `step-03-code-you-can-direct/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-03-code-you-can-direct/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-03-code-you-can-direct/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Learn to read the code first.**
@@ -93,7 +95,7 @@ Read my venture/toolkit/match-bank-line/SPEC.md. Don't write any code. List case
 
 Then write `match.test.ts` yourself, one test per case, and ask Claude to run it, so you see every test fail. Commit the spec and the failing tests in GitHub Desktop, so the history shows they came first.
 
-**4. Let Claude Code write the code.**
+**4. Let Claude Code or Codex write the code.**
 
 ```text
 Read SPEC.md and match.test.ts in venture/toolkit/match-bank-line/. Write match.ts so that every test passes. Do not change, skip or delete any test, and do not add behaviour the spec doesn't ask for. If a test seems wrong, stop and tell me why instead of changing it. Run the tests after each change and show me the result.
@@ -105,7 +107,13 @@ Read SPEC.md and match.test.ts in venture/toolkit/match-bank-line/. Write match.
 Here is my REVIEW.md. Now review match.ts yourself against SPEC.md as a strict senior engineer: anything that passes the tests but breaks the spec, any input that would crash it, and any case with no test. Don't fix anything yet; list the findings and I'll decide.
 ```
 
-**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-03: <what you did>`, tag it `step-03-done` in **History**, and click **Push origin**.
+**6. Talk it through with your co-founder.** Find the test you are missing. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Review the spec and failure tests we wrote. Which failure would hurt a customer most that we haven't tested yet? Argue for one more test, and tell me which part of your code I must be able to explain before I trust it. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-03: <what you did>`, tag it `step-03-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 

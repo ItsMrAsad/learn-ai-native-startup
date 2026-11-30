@@ -34,7 +34,7 @@ A foundation chosen by habit costs you twice: once in the bill, every month, and
 
 ## What you will learn
 
-- Do Part IV's one-time setup, with versions pinned and a `CLAUDE.md` that stops Claude Code guessing APIs
+- Do Part IV's one-time setup, with versions pinned and a `CLAUDE.md` that stops Claude Code or Codex guessing APIs
 - Build one worker on two foundations from one spec
 - Kill a worker mid-run and see what each foundation does
 - Move a worker to an economy model and score it on golden questions
@@ -44,7 +44,7 @@ A foundation chosen by habit costs you twice: once in the bill, every month, and
 
 `venture/product/`, the one codebase your company will run, starting with:
 
-- Part IV's setup: Cloudflare (with its billing notification from step 5), Wrangler, a Neon project for the company with `production` and `dev` branches, Node 24, and `venture/product/CLAUDE.md` pinning `agents` 0.34.x, `@earendil-works/pi-durable` 1.6.x and `@earendil-works/pi-ai` 1.6.x, and telling Claude Code to read the installed Pi Durable docs before using any API.
+- Part IV's setup: Cloudflare (with its billing notification from step 5), Wrangler, a Neon project for the company with `production` and `dev` branches, Node 24, and `venture/product/CLAUDE.md` pinning `agents` 0.34.x, `@earendil-works/pi-durable` 1.6.x and `@earendil-works/pi-ai` 1.6.x, and telling Claude Code or Codex to read the installed Pi Durable docs before using any API.
 - `spec.md` for one small worker for your venture with **one read-only tool** (for Ledger Desk: answer "what did this shop spend on supplies last month?" from made-up records), and its failure tests.
 - The worker built twice, in Durable Objects: on Pi Durable, and on the OpenAI Agents SDK. Each killed mid-run in a test, with what happened recorded.
 - The Pi worker moved to an economy model through its model setting, scored on five golden questions from step 6's method.
@@ -72,22 +72,26 @@ A foundation chosen by habit costs you twice: once in the bill, every month, and
 
 - [Step 15](../step-15-the-idea-gate/), with a decision to proceed or to start as a service first
 - Your step 13 cost model and step 6 eval method
-- Retake [Step 00](../step-00-readiness-check/)'s tests 1, 2 and 4 (direct Claude Code from a spec, read a short TypeScript file, deploy a Worker that reads Neon). If one fails, repeat that toolkit step first: from here on you must be able to check the code Claude writes
+- Retake [Step 00](../step-00-readiness-check/)'s tests 1, 2 and 4 (direct Claude Code or Codex from a spec, read a short TypeScript file, deploy a Worker that reads Neon). If one fails, repeat that toolkit step first: from here on you must be able to check the code Claude writes
 
-## Build it with Claude Code
+## Build it with Claude Code or Codex
 
-> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** From this step on, use Part IV's build method: you write the spec and failure tests, Claude Code writes the code, you review with the chapter's checklist.
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** From this step on, use Part IV's build method: you write the spec and failure tests, Claude Code or Codex writes the code, you review with the chapter's checklist.
 
-**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 16, and write your "Done when" sentence at the top of `step-16-choose-the-foundation/NOTES.md`.
+> 🦄 **One human and AI: the three roles Claude Code or Codex plays in this step.** As your **co-founder**, it challenges your foundation choice on cost and lock-in. As your **developer**, it builds the slice twice, tests both and writes the comparison. As your **domain expert**, it says which parts of the work need the stronger model. Its domain knowledge is a draft, not evidence: a qualified professional checks anything a customer relies on.
+
+> 🔁 **Building with Codex?** This step's book lessons are written for Claude Code. [This table](../docs/panaversity-ai-method.md#if-you-build-with-codex) maps each Claude Code setting they use to its Codex equivalent.
+
+**1. Start a new session for this step.** Open your local `learn-ai-native-startup` folder in Claude Code (the **Code** tab of Claude Desktop) or in Codex (the Codex app), start a new session for step 16, and write your "Done when" sentence at the top of `step-16-choose-the-foundation/NOTES.md`.
 
 ```text
-Read AGENTS.md, step-16-choose-the-foundation/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+You are my co-founder for this step. Read AGENTS.md, step-16-choose-the-foundation/README.md, venture/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
 ```
 
 **2. Set up once.**
 
 ```text
-Read book lesson 32.8. Set up venture/product/ as in its setup section: TypeScript strict, Node 24, Wrangler, Vitest, and the versions it pins (agents 0.34.x, @earendil-works/pi-durable 1.6.x, @earendil-works/pi-ai 1.6.x, @openai/agents 0.22.x). Write venture/product/CLAUDE.md with those pins and the rules: read node_modules/@earendil-works/pi-durable/README.md before using any Pi API, never guess an API, tools with side effects save their idempotency key with api.memo() first, keys never go in files. Create a Neon project for my company with production and dev branches, and put the dev connection string in .dev.vars only. Ask me before creating any cloud resource.
+Read book lesson 32.8. Set up venture/product/ as in its setup section: TypeScript strict, Node 24, Wrangler, Vitest, and the versions it pins (agents 0.34.x, @earendil-works/pi-durable 1.6.x, @earendil-works/pi-ai 1.6.x, @openai/agents 0.22.x). Write venture/product/CLAUDE.md with those pins and the rules: read node_modules/@earendil-works/pi-durable/README.md before using any Pi API, never guess an API, tools with side effects save their idempotency key with api.memo() first, keys never go in files. Also write a one-line venture/product/AGENTS.md telling Codex to read and follow venture/product/CLAUDE.md. Create a Neon project for my company with production and dev branches, and put the dev connection string in .dev.vars only. Ask me before creating any cloud resource.
 ```
 
 **3. Write the spec and tests yourself.** Write `venture/product/spec.md` for one small worker with one read-only tool, and three failure tests (it answers from the tool, it refuses a question outside its job, it survives being killed mid-run). Commit them before any code.
@@ -112,7 +116,13 @@ Help me write venture/docs/foundation-memo.md: the cost per job on Pi Durable, t
 
 **7. Review with the checklist.** Read [33.8 When Claude Code gets it wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/when-claude-code-gets-it-wrong/) and check your code against its review checklist yourself. Write what you found in `NOTES.md`.
 
-**8. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-16: <what you did>`, tag it `step-16-done` in **History**, and click **Push origin**.
+**8. Talk it through with your co-founder.** Debate the foundation. Claude Code or Codex is your co-founder: it asks, challenges and proposes, and you decide.
+
+```text
+Argue for the foundation my memo didn't choose, as well as you can, with our own numbers. Then tell me what result in the next three months would make us regret the choice, and suggest it as a line for the memo's 'what would change it'. Ask one question at a time, say plainly when you disagree, and don't change any files unless I ask you to. Record any decision we make in venture/docs/decision-log.md.
+```
+
+**9. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-16: <what you did>`, tag it `step-16-done` in **History**, and click **Push origin**.
 
 ## Testing targets
 
@@ -126,7 +136,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Your fork is synced with the academy repo
 - [ ] This step's work is committed in `venture/`, with your notes in `step-16-choose-the-foundation/NOTES.md`
 - [ ] No secrets, no real person's personal details and no customer data are committed
-- [ ] `venture/product/CLAUDE.md` pins the versions and tells Claude Code to read the installed Pi Durable docs
+- [ ] `venture/product/CLAUDE.md` pins the versions and tells your AI to read the installed Pi Durable docs, and `venture/product/AGENTS.md` points Codex to it
 - [ ] One spec, its failure tests committed before the code, and the worker built on two foundations
 - [ ] Both workers were killed mid-run in a test, and `NOTES.md` records what each did
 - [ ] `foundation-memo.md` is priced with your step 13 numbers and says what would change your choice (choosing Claude Managed Agents is allowed if the numbers say so)
