@@ -120,7 +120,7 @@ Every founder in this academy builds **both** faces: a standalone AI Worker that
 | **Face 1: the standalone AI Worker** | A Pi Durable worker, one Durable Object per conversation, that does the work on its own, waits for people for free, and is approved through signed links | Steps 18, 19, 29, 42 to 45 |
 | **Face 2: MCP connectors and apps** | A stateless MCP server with tools and resources, MCP App screens, long work through Tasks and Events, confirmations, generative UI, skills over MCP and a plugin | Steps 21 to 23, 37 to 39 |
 | **The product core** | Your business, written once: one tool layer, your expert's skills, the role contract and approvals, search by meaning, screens, the paid check and the model router | Steps 4, 17, 18, 21, 29, 31, 36, 38 |
-| **Trust** | Every call from every door: Better Auth sign-in and roles, the company always from the signed-in user, forced row-level security, the audit log, the security review and evals | Steps 20, 24, 30, 32, 33 |
+| **Trust** | [Better Auth](https://better-auth.com/docs) with the organization plugin and OAuth for MCP clients ([book Chapter 18](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/)); the tenant module and forced row-level security; an audit log; logs and traces with OpenTelemetry |
 | **Data and infrastructure** | On accounts you control: Neon with pgvector, Durable Objects, Workflows and Queues, Workers, AI Gateway to any model, and Stripe | Steps 16, 18, 19, 36 |
 
 **Reuse, not rebuild.** Each tool is defined once in `venture/product/src/tools/`: the worker calls it from step 18 and the MCP server exposes the same definition from step 21. The React review screen from step 22 is also the page behind the worker's approval links. The expert's skills from step 4 guide the worker and travel to customers' AI apps in step 38. The tenant tests, confirmations and evals run against both faces. A rule, a test or a tenant wall added to the core protects both faces at once, and a new AI app is a new door to the same core, not a new product.
@@ -240,21 +240,26 @@ At the end of each milestone (steps 6, 15, 24, 27, 34, 41 and 50) you record a s
 
 ## Tech stack
 
-The **Agent Factory Stack** (TypeScript, Cloudflare, Better Auth, Neon, MCP) with the open AI Worker stack of the book's Part IV. Your startup is **multi-tenant** from the first line of code: many customer companies on one platform, each one's data kept apart in every store. Each step links the book lessons on the technology it uses, from Part IV and from the chapters that teach the rest of the stack, and explains what it uses itself, so you need no other bootcamp first.
+The **Universal AI Application stack**: the Agent Factory Stack (TypeScript, Cloudflare, Better Auth, Neon, MCP) with the open AI Worker stack of the book's Part IV, organized by the layers of [the architecture](#the-architecture-one-product-two-faces-one-core-you-own). One language, one codebase, one Cloudflare Worker, and open standards at every door. Your startup is **multi-tenant** from the first line of code: many customer companies on one platform, each one's data kept apart in every store. It is a reference stack, a recommended default: you may swap any part for a written reason, and graders grade what your product does. Each step links the book lessons and official docs for what it uses, so you need no other bootcamp first.
 
-| Area | Choice |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-universal-ai-app-stack-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/diagram-universal-ai-app-stack-light.png">
+  <img src="assets/diagram-universal-ai-app-stack-light.png" alt="The Universal AI Application reference stack, layer by layer. Channels: Claude and ChatGPT through standard MCP and MCP Apps, signed links, email, your API and Cron Triggers. Face 2: a stateless MCP server with createMcpHandler at /mcp, MCP Apps screens in React, Tasks, Events and elicitation, Skills over MCP and a plugin. Face 1: Pi Durable on Durable Objects, Cloudflare Workflows, Queues and Cron Triggers. Product core: TypeScript, one tool layer with input schemas, Agent Skills, AI Gateway with a model router, pgvector with bge-m3 embeddings, and Stripe. Trust: Better Auth with the organization plugin and OAuth, the tenant module, forced row-level security in Neon, an audit log and OpenTelemetry traces. Evals: Vitest in the Workers runtime from recorded model answers, and Promptfoo for AI evals with code checks first and a judge second, red teaming and side-by-side models. Data and infrastructure: Neon Postgres, Durable Objects and Cloudflare Workers. Build and ship: Claude Code or Codex, GitHub Desktop, Wrangler and GitHub Actions." width="100%">
+</picture>
+
+| Layer | Reference choice |
 | --- | --- |
-| Language | TypeScript (strict mode) |
-| Development | Claude Code in Claude Desktop (the **Code** tab) or Codex in the Codex app, on your local clone, as your AI co-founder, developer (development, testing, deployment) and domain expert; GitHub Desktop for every commit |
-| Harness | [Pi Durable](https://developers.cloudflare.com/agents/harnesses/pi/), one Cloudflare Durable Object per conversation |
-| Business processes | [Cloudflare Workflows](https://developers.cloudflare.com/workflows/), with Queues and Cron Triggers for events and schedules |
-| Model access | Any model through [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/), Claude included, with a router that picks the cheapest model that does each job well |
-| Records, memory and usage | [Neon](https://neon.com/docs) serverless Postgres, shared by all customer companies with forced row-level security, and pgvector for memory ([book Chapter 19](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/)) |
-| Customer sign-in, companies and roles | [Better Auth](https://better-auth.com/docs) with the organization plugin ([book Chapter 18](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/)) |
-| Payments | [Stripe](https://docs.stripe.com/), test mode while you build |
-| How customers reach it | A multi-tenant remote MCP server with MCP Apps screens, Skills over MCP and a plugin, taught from the MVP on in steps 21 to 23, 33 and 37 to 39, and submitted to the Claude and ChatGPT directories where your customers are (approval is the directory's decision, not a gate) |
-| Know-how | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), from step 4 |
-| Tests | Recorded model answers, so tests need no key |
+| **Channels** | Claude and ChatGPT through standard MCP and MCP Apps, submitted to their directories where your customers are (approval is the directory's decision, not a gate); your own channels: signed approval links, email, your site and API, [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) |
+| **Face 2: MCP connectors and apps** | A stateless remote MCP server (Cloudflare's `createMcpHandler`, Streamable HTTP at `/mcp`); [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) screens in React; Tasks, Events and elicitation for long work; Skills over MCP and a plugin (steps 21 to 23, 33, 37 to 39) |
+| **Face 1: the standalone AI Worker** | [Pi Durable](https://developers.cloudflare.com/agents/harnesses/pi/), one Durable Object per conversation; [Cloudflare Workflows](https://developers.cloudflare.com/workflows/) for business processes, with Queues and Cron Triggers (steps 18, 19, 29) |
+| **Product core** | TypeScript (strict mode); one tool layer used by both faces; [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), from step 4; any model through [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) with a router that picks the cheapest model that does each job well; pgvector with `bge-m3` for search by meaning; [Stripe](https://docs.stripe.com/), test mode while you build |
+| **Trust** | [Better Auth](https://better-auth.com/docs) with the organization plugin and OAuth for MCP clients ([book Chapter 18](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/)); the tenant module and forced row-level security; an audit log; tests from recorded model answers, so tests need no key; evals through the Claude API's MCP connector; logs and traces |
+| **Data and infrastructure** | [Neon](https://neon.com/docs) serverless Postgres, shared by all customer companies with forced row-level security, with pgvector for memory and search ([book Chapter 19](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/)); Durable Objects; Cloudflare Workers |
+| **Tests and evals** | [Vitest](https://vitest.dev/) in the Workers runtime, from recorded model answers, so tests need no key; [Promptfoo](https://www.promptfoo.dev/docs/intro/) for AI evals: golden sets, code checks first and a model judge second, the MCP connector, side-by-side models and red teaming (steps 6, 16, 24, 33, 37, 42, 43) |
+| **Build and ship** | Claude Code in Claude Desktop (the **Code** tab) or Codex in the Codex app, on your local clone, as your AI co-founder, developer (development, testing, deployment) and domain expert; GitHub Desktop for every commit; Wrangler; GitHub Actions for CI |
+
+[The Universal AI Application guide](docs/universal-ai-application.md#the-universal-ai-application-stack) gives the reason for each choice, its alternatives and the steps that use it.
 
 ## Getting started
 

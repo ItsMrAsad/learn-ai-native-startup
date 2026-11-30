@@ -52,7 +52,7 @@ In `venture/product/`:
 - A migration adding pgvector, a `documents` table and a `passages` table (with `org_id`, document, line range, text and a 1,024-dimension `embedding`), under forced row-level security, with an index.
 - An **ingest** path: a customer uploads a document (for Ledger Desk, an expense policy or an accountant's ruling), it is split into passages and embedded in the background through your step 19 Workflow, idempotently.
 - A **`search_documents` tool** on your connector and in your worker: search by meaning and by words, results above a threshold only, each with document, line and a short quote; below the threshold, a plain "the documents don't answer this" with an offer to ask the reviewer.
-- `evals/retrieval.jsonl`: at least twenty questions with the passage that should be found (including five the documents don't answer), and a CI check that fails the build if recall or abstention falls below your target.
+- `evals/retrieval.jsonl`: at least twenty questions with the passage that should be found (including five the documents don't answer), and a Vitest check, run in CI, that fails the build if recall or abstention falls below your target (retrieval is checked by code, so no judge is needed).
 - The cost of embedding a typical customer's documents, added to your step 35 numbers later.
 
 ## Key concepts

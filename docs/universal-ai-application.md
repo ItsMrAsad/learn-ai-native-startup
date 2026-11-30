@@ -105,7 +105,70 @@ Every call, from every door, passes through here before it touches data.
 
 ### Layer 4: data and infrastructure
 
-On accounts you control: Neon Postgres with pgvector for records, memory and search; Durable Objects for state that must be consistent; Workflows and Queues for long and background work; Cloudflare Workers to run it all; AI Gateway to reach any model; and Stripe for payment. The academy's choices are a **reference stack**, a recommended default. Graders grade what your product does, never which library you used (see [AGENTS.md](../AGENTS.md)).
+On accounts you control: Neon Postgres with pgvector for records, memory and search; Durable Objects for state that must be consistent; Workflows and Queues for long and background work; Cloudflare Workers to run it all; AI Gateway to reach any model; and Stripe for payment. The academy's choices are a **reference stack**, a recommended default, set out in full in [the stack](#the-universal-ai-application-stack) below.
+
+## The Universal AI Application stack
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagram-universal-ai-app-stack-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="../assets/diagram-universal-ai-app-stack-light.png">
+  <img src="../assets/diagram-universal-ai-app-stack-light.png" alt="The Universal AI Application reference stack, layer by layer. Channels: Claude and ChatGPT through standard MCP and MCP Apps, signed links, email, your API and Cron Triggers. Face 2: a stateless MCP server with createMcpHandler at /mcp, MCP Apps screens in React, Tasks, Events and elicitation, Skills over MCP and a plugin. Face 1: Pi Durable on Durable Objects, Cloudflare Workflows, Queues and Cron Triggers. Product core: TypeScript, one tool layer with input schemas, Agent Skills, AI Gateway with a model router, pgvector with bge-m3 embeddings, and Stripe. Trust: Better Auth with the organization plugin and OAuth, the tenant module, forced row-level security in Neon, an audit log and OpenTelemetry traces. Evals: Vitest in the Workers runtime from recorded model answers, and Promptfoo for AI evals with code checks first and a judge second, red teaming and side-by-side models. Data and infrastructure: Neon Postgres, Durable Objects and Cloudflare Workers. Build and ship: Claude Code or Codex, GitHub Desktop, Wrangler and GitHub Actions." width="100%">
+</picture>
+
+This is the academy's **reference stack** for a Universal AI Application: one language (TypeScript), one codebase, one Cloudflare Worker, and open standards at every door. It is a recommended default, not a rule. You may swap any part for a reason you write down in `venture/docs/decision-log.md`, and graders grade what your product does, never which library you chose.
+
+### Five rules behind the choices
+
+1. **Open standards at every door.** Use only standard MCP and MCP Apps features, so the same server works in Claude, ChatGPT and the next AI app. Where a host has its own extras, keep a standard fallback.
+2. **One language, one deploy.** Both faces, the core and the screens are TypeScript in one Worker, so a rule is written once and a fix reaches every channel.
+3. **Records in Postgres, under row-level security.** Customer records, memory, search, usage and the audit log live in one database you control, where the database itself keeps companies apart.
+4. **Every model through one gateway.** No part of the product depends on one model provider.
+5. **Measured before it is trusted.** Vitest proves the code; Promptfoo measures the AI's behaviour. Checks by code come first and a model judge only where code can't decide, and the golden sets stay plain files you own.
+
+### The stack, layer by layer
+
+| Layer | Part | Reference choice | Why this choice | Alternatives | Steps |
+| --- | --- | --- | --- | --- | --- |
+| **Channels** | AI apps | Claude and ChatGPT, through standard MCP and MCP Apps | Where your customers already work; one server reaches both | Any other app that supports MCP | 21, 33, 39 |
+| | Your own channels | Signed approval links, email, your site and API, [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/) | Work reaches people who never open an AI app, and runs with nobody watching | Any email provider; webhooks from your customers' systems | 18 to 20 |
+| **Face 2: MCP server** | Server | A stateless remote MCP server built with Cloudflare's `createMcpHandler`, Streamable HTTP at `/mcp` | Stateless scales on Workers with no sessions to lose; same Worker as the core | The official MCP TypeScript SDK on another host; a Python SDK on a container platform | 21 |
+| | Screens | [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview) (`@modelcontextprotocol/ext-apps`) with React, bundled into `ui://` resources | The standard way to show your own screens in Claude and ChatGPT; the same component serves your approval pages | Another framework that bundles to one HTML file | 22, 37 |
+| | Long work | MCP Tasks and Events, elicitation with a sealed request state | The chat starts and follows work that takes hours, and asks before anything irreversible | A status tool and a two-call confirmation, the fallback every step keeps | 23 |
+| | Distribution | Skills over MCP, a plugin, the Claude and ChatGPT directories | Your know-how and your product travel to where customers install things | Direct installation by URL | 38, 39 |
+| **Face 1: AI Worker** | Harness | [Pi Durable](https://developers.cloudflare.com/agents/harnesses/pi/), one Durable Object per conversation | Open, cheap, survives crashes, waits for people for free | The OpenAI Agents SDK in Durable Objects; Claude Managed Agents (both compared in step 16) | 16, 18 |
+| | Business processes | [Cloudflare Workflows](https://developers.cloudflare.com/workflows/), with [Queues](https://developers.cloudflare.com/queues/) and Cron Triggers | Ordered steps with retries and waits that survive restarts; at-least-once background work | Temporal or Inngest | 19, 29 |
+| **Product core** | Language | TypeScript, strict mode | One language from screen to database, checked before it runs | None inside this academy | 16 |
+| | Tools | One tool layer in `venture/product/src/tools/`, each tool with its input schema, annotations, role and code | Both faces call the same definitions, so they cannot drift | None: this is the pattern, whatever the library | 18, 21 |
+| | Know-how | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) | Your expert's know-how as files the worker follows and customers' AI apps can load | Rules in code, for what must never vary | 4, 38 |
+| | Models | Any model through [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/), with a router that picks the cheapest model that does each job well | One place for cost, caching, logs and fallbacks; no lock-in to one provider | Calling provider SDKs directly | 29 |
+| | Search | pgvector in Neon with `bge-m3` embeddings on Workers AI | Search under the same row-level security as the records; cites or abstains | A separate vector database, at the cost of a second tenant wall | 31 |
+| | Payments | [Stripe](https://docs.stripe.com/), test mode while you build | Subscriptions, usage and invoices, checked on your server on every call | A merchant of record where Stripe does not serve you ([Founding across borders](founding-across-borders.md)) | 36 |
+| **Trust** | Sign-in | [Better Auth](https://better-auth.com/docs) with the organization plugin, OAuth for MCP clients | Companies, roles and invitations in your own database; open source, with single sign-on when enterprises ask | A hosted identity provider | 20, 21 |
+| | Tenancy | The tenant module and forced row-level security in Neon | The company always comes from the verified sign-in, and the database refuses other companies' rows | A database per company for an enterprise tier | 20, 30 |
+| | Software tests | [Vitest](https://vitest.dev/) with [Cloudflare's Workers pool](https://developers.cloudflare.com/workers/testing/vitest-integration/), and recorded model answers | Tests run inside the Workers runtime, Durable Objects included, with no key and no cost | None inside this academy | 16, 18 on |
+| | AI evals | [Promptfoo](https://www.promptfoo.dev/docs/intro/) (open source, MIT): golden sets, code assertions first, model-graded checks second, the MCP connector, side-by-side models, red teaming | One framework for worker quality, connector behaviour, model choice and attacks; independent of the runtime and of any one model provider | Inspect AI, Braintrust or LangSmith; or your own script, as book Chapter 24 starts | 6, 16, 24, 33, 37, 42, 43 |
+| | Observability | Logs and traces tied by a correlation ID, with [OpenTelemetry](https://opentelemetry.io/docs/languages/js/) and Workers observability, plus an audit log | Every action can be traced from the request to the database row | Another tracing backend | 32, 34 |
+| | Continuous integration | GitHub Actions | Runs the tests and the eval set on every change and blocks a deploy below the target | Any CI that runs Node | 33 |
+| **Data and infrastructure** | Records | [Neon](https://neon.com/docs) serverless Postgres | One source of truth, branches for every change, row-level security | Another managed Postgres | 16, 20 |
+| | Consistent state | Durable Objects | Drafts, conversations and limits that must never disagree, named from the verified company and person | None on this platform | 18, 22 |
+| | Hosting | Cloudflare Workers | One deploy, global, starts in milliseconds, pay for use | A container platform, if you need a language Workers cannot run | 16 |
+| **Build and ship** | Your team | Claude Code or Codex, GitHub Desktop, Wrangler | Your AI co-founder, developer and domain expert builds; you review and commit | None inside this academy | 1 to 6 |
+
+### Evals: how you know it works
+
+An AI Worker that is not measured is a demonstration, not a product. Evaluating one is different from evaluating a chatbot: you check what it **did**, not only what it said. Every Universal AI Application in this academy is evaluated on seven questions:
+
+| Question | How it is checked | Tool | Steps |
+| --- | --- | --- | --- |
+| **Did it finish the job?** | The database state and records after the run, against the golden set's right answer | Promptfoo, code assertions | 6, 33, 42 |
+| **Did it pick the right tool?** | Which tool or MCP connector it called, or that it called none | Promptfoo, trajectory assertions | 33, 37 |
+| **With the right arguments?** | The arguments of each tool call | Promptfoo, trajectory assertions | 33 |
+| **Did it take sensible steps?** | The order and number of steps, and the trace | Promptfoo with traces | 33, 34 |
+| **Did it respect permissions and approvals?** | Nothing irreversible without a confirmation, nothing outside the person's role or company | Vitest for the rules, Promptfoo red team for attacks | 20, 24, 30, 33 |
+| **What did it cost, and how long did it take?** | Tokens, cost per job and time per job, per model | Promptfoo, side by side | 6, 16, 25, 29 |
+| **Does it work every time?** | The same cases run several times, and every week against production | Promptfoo in CI and on a schedule | 33, 42, 43 |
+
+Two tools split the work. **Vitest** proves the code: the harness, Durable Object state, memory, tenant isolation and each tool's implementation, inside the Workers runtime, from recorded model answers. **Promptfoo** measures behaviour with a real model: tool choice, decision quality, task completion, attacks, and which model is cheapest for each job. **Deterministic checks first, a judge second**: check the database and the tool records rather than ask a model whether the worker did well, and use a judge, never the model that wrote the answer, only where code cannot decide. A release whose eval falls below the bar written in advance does not ship.
 
 ## Follow one request through it
 

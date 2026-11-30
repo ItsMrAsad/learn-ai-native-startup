@@ -109,7 +109,7 @@ Walk me through what happens if tomorrow's release makes the worker worse for on
 ## Testing targets
 
 - The release, canary, rollback and budget tests pass
-- The typed tool passes its tests and the golden set, with no model call
+- The typed tool passes its Vitest tests and the Promptfoo golden set, with no model call
 
 ## Submission checklist
 
