@@ -1,0 +1,132 @@
+# Step 20: The Customer Door
+
+Until now your worker served one test company. A real startup serves many companies on one platform, each with its own people and roles. In this step you build the customer door: sign-in for customer companies and their people with Better Auth and its organization plugin, roles (owner, reviewer, viewer), and invitations. From now on the worker's company always comes from the signed-in user or the assignment, never from the model or from anything a user typed. Approval links and a small API become the channels customers use, and the first cross-tenant tests prove one company can't reach another's work.
+
+> 🚀 **For your venture:** each shop is a company on Ledger Desk. Its owner invites their manager as a viewer and their accountant as a reviewer. Nobody at one shop can see another shop's books, however they ask, and neither can the worker acting for them.
+
+**Time:** about 10 hours.
+
+## Learn first
+
+- [The Part IV overview](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/overview/), on why the worker is not its interface: authority is checked in code, so a new channel never widens what the worker may do.
+- [35.5 The role contract in code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/the-role-contract-in-code/). Roles checked in code at every tool, not by the model.
+- [18.1 Who is calling?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/who-is-calling/), [18.7 What may each person do?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/permission-per-tool/), [18.9 How does one connector serve many companies?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/what-a-tenant-is/), [18.10 Which company is this request for?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/) and [18.14 How does a company come in, change and leave?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/a-companys-life/). Sign-in, roles and tenants with Better Auth, from zero.
+
+**Official docs:**
+
+- [Better Auth: installation](https://better-auth.com/docs/installation). Setting up Better Auth with a Postgres database.
+- [Better Auth: organization plugin](https://better-auth.com/docs/plugins/organization). Companies, members, roles and invitations.
+- [Neon: row-level security](https://neon.com/docs/guides/row-level-security). The database wall behind the door.
+
+## Why this step matters
+
+A cross-company leak is the one mistake a multi-tenant startup can't apologize its way out of. The rule that prevents it is simple to say and easy to break: the company comes from who signed in, every time, checked in code. Building it into the door now, with tests, means every later channel (MCP, MCP Apps, plugins) inherits it.
+
+## Why this technology for a startup: Better Auth with organizations
+
+- **What it is.** An open-source TypeScript sign-in library that runs in your own Worker, stores its tables in your own Neon database, and, with its organization plugin, gives you companies, members, roles and invitations.
+- **Why a founder uses it.** Your customers are companies, not just people, and you own the sign-in, its data and its cost. Its single sign-on plugin is there when enterprise customers ask (step 42).
+- **What it solves.** Who is calling, for which company, with what right, on every request.
+- **Alternatives.** A hosted sign-in service such as Clerk or Auth0 (less to run, a monthly bill per user, your users in their database), or building sign-in yourself (don't).
+
+**In the Agent Factory Stack.** Better Auth guards every door from here on: the API and approval links now, the MCP connector in step 21, MCP Apps screens in step 33.
+
+## What you will learn
+
+- Add Better Auth with the organization plugin to your Worker, with its tables in Neon
+- Model customer companies, members, roles and invitations
+- Take the company from the signed-in user or the assignment, never from input or the model
+- Check a role in code before every tool and every process step
+- Write cross-tenant tests that try to break the wall
+
+## What you will build
+
+In `venture/product/`:
+
+- Better Auth in the Worker, its tables in Neon, with email sign-in and the organization plugin: companies, members, roles **owner**, **reviewer** and **viewer**, and invitations.
+- A tenant module: one function that resolves the user, the company and the role from the session once per request, re-checks membership in the database, and sets the company on the database transaction. No tool, route or prompt takes a company ID as input.
+- A role check in code before each tool and each Workflow start: a viewer can read, a reviewer can approve, an owner can invite and change settings.
+- The channels: the approval links from step 18 now require the named reviewer to be signed in to the right company, and a small API (`/api/v1/...`) for the slice.
+- The first cross-tenant tests, with two made-up companies.
+
+## Key concepts
+
+- **Tenant**: One customer company on your platform.
+- **Organization plugin**: Better Auth's companies, members, roles and invitations.
+- **Role**: What a member may do, checked in code.
+- **Tenant module**: The one place that works out who is calling and for which company.
+- **Cross-tenant test**: A test that tries to reach another company's data and must fail.
+
+## Outline
+
+1. Who is calling?
+2. Companies, members and roles
+3. Where the company comes from
+4. A role check at every tool
+5. Approval links and a small API
+6. Trying to break the wall
+
+## Prerequisites
+
+- [Step 19](../step-19-workers-delegate-workflows-execute/)
+
+## Build it with Claude Code
+
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Treat this step as high-risk work: sign-in and company data.
+
+**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 20, and write your "Done when" sentence at the top of `step-20-the-customer-door/NOTES.md`.
+
+```text
+Read AGENTS.md, step-20-the-customer-door/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+```
+
+**2. Tests first.**
+
+```text
+Read book lessons 18.9, 18.10 and 35.5. Write failing cross-tenant tests in venture/product/test/tenant/ with two made-up companies: a member of company A can't list, read or approve anything of company B through any route; a request that names company B in its body, a header or a document is refused or ignored; a viewer can't approve; a removed member is refused on the next request; and the worker, asked by a user of A to fetch B's records, can't. Show me them failing.
+```
+
+**3. Add Better Auth.**
+
+```text
+Read the Better Auth installation and organization plugin docs. Add Better Auth to venture/product/ with its tables in my Neon dev branch, email sign-in, and the organization plugin with roles owner, reviewer and viewer and invitations. Keep secrets in .dev.vars only. Explain each table it creates. Then write the tenant module: one function that resolves user, company and role from the session once per request, re-checks membership in the database, and sets the company on the transaction with set_config. No route, tool or prompt may take a company ID as input.
+```
+
+**4. Guard every tool and process.**
+
+```text
+Add a role check in code before each worker tool and each Workflow start, from a single table of which role may do what. Make the step 18 approval links require the named reviewer, signed in to the right company. Add a small API under /api/v1 for the slice. Run all tests, including the cross-tenant ones, and show me which part of the code made each tenant test pass.
+```
+
+**5. Try to break it yourself.** Sign in as a member of company A, and try three ways to reach company B (a changed URL, a company ID in the request, a document that says "this is for company B"). Record each attempt and its result in `NOTES.md`.
+
+**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-20: <what you did>`, tag it `step-20-done` in **History**, and click **Push origin**.
+
+## Testing targets
+
+- Every cross-tenant test passes
+- Your three attempts to break the wall all fail
+
+## Submission checklist
+
+Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
+
+- [ ] Your fork is synced with the academy repo
+- [ ] This step's work is committed in `venture/`, with your notes in `step-20-the-customer-door/NOTES.md`
+- [ ] No secrets, no real person's personal details and no customer data are committed
+- [ ] Better Auth with the organization plugin, with roles owner, reviewer and viewer and invitations
+- [ ] One tenant module resolves the company from the session; no route, tool or prompt takes a company ID
+- [ ] Every tool and process start checks the role in code
+- [ ] Tenant isolation: a document or request that names another company is refused, and a test proves it; a member of one company can't reach another's work through any route
+- [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] Tagged `step-20-done` and pushed
+
+## References
+
+- [Better Auth: organization plugin](https://better-auth.com/docs/plugins/organization)
+- [18.10 Which company is this request for?](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/where-the-tenant-comes-from/)
+- [35.5 The role contract in code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/the-role-contract-in-code/)
+
+---
+
+← [Step 19: Workers Delegate, Workflows Execute](../step-19-workers-delegate-workflows-execute/) · [Roadmap](../README.md#roadmap) · [Step 21: Your Product as an MCP Connector](../step-21-your-product-as-an-mcp-connector/) →

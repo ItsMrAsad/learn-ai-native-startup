@@ -1,0 +1,132 @@
+# Step 19: Workers Delegate, Workflows Execute
+
+Your customer's work is more than a conversation. It is a business process with fixed steps that must run in order, survive restarts and happen exactly once: for Ledger Desk, the monthly close. In this step you build that process as a Cloudflare Workflow, started by the worker with a stable process ID. You add a signed endpoint for web events and a schedule, an outbox and a consumer that accepts each event once, a review that waits inside the Workflow, and a coordinator object per worker that holds its budget, its locks and a stop switch.
+
+> 🚀 **For your venture:** on the first working day of the month, a schedule starts each shop's close. The Workflow reconciles every account, posts what matches, waits for the owner's answers and the accountant's sign-off, and delivers the reports. If anything restarts halfway, the close continues, and nothing happens twice.
+
+**Time:** about 10 hours.
+
+## Learn first
+
+- [Chapter 34. Workers Delegate, Workflows Execute](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/overview/), all of it: [34.1 Two kinds of durability](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/two-kinds-of-durability/), [34.2 Choosing the right mechanism](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/choosing-the-right-mechanism/), [34.3 How work arrives](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/how-work-arrives/), [34.4 Build the reconciliation Workflow](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/build-the-reconciliation-workflow/), [34.5 The handoff that can go wrong](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/the-handoff-that-can-go-wrong/), [34.6 Approval at two levels](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/approval-at-two-levels/) and [34.7 Many conversations, one worker](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/many-conversations-one-worker/).
+- [Lab 34](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/lab/). The book builds a month-end reconciliation, close to Ledger Desk's close.
+- [27.2 Workflow patterns](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/workflow-patterns/) and [27.3 An orchestrator and its subagents](https://agentfactory.panaversity.org/building-ai-workers/agent-architecture/an-orchestrator-and-its-subagents/). When fixed steps beat an agent's judgment.
+
+**Official docs:**
+
+- [Cloudflare Workflows](https://developers.cloudflare.com/workflows/). Steps, retries, sleeps and waiting for events.
+- [Cron Triggers](https://developers.cloudflare.com/workers/configuration/cron-triggers/). Schedules.
+- [Cloudflare Queues](https://developers.cloudflare.com/queues/). Delivery at least once, and why consumers must accept each message once.
+
+## Why this step matters
+
+A model's judgment is valuable for the unclear parts of the work. For the fixed parts (reconcile, post, wait, deliver), you want steps that run the same way every time, and a record of which ran. The worker decides; the Workflow executes. Getting the handoff between them right is what keeps a restart from closing a month twice.
+
+## Why this technology for a startup: Workflows, schedules and an outbox
+
+- **What it is.** A Workflow is a durable, step-by-step process: each step's result is saved, failed steps retry, and the process can sleep or wait for an event for days. A Cron Trigger starts work on a schedule. An outbox records "this must happen" in the same transaction as the change that caused it.
+- **Why a founder uses it.** Most of a services company's work is a process with deadlines, and customers judge you by whether it finishes, once, on time.
+- **What it solves.** Processes that stop halfway, run twice, or depend on someone remembering.
+- **Alternatives.** Doing it all in the worker's conversation (fragile and costly), or a queue and your own state machine (more code to get right).
+
+## What you will learn
+
+- Choose between a Durable Object, a Workflow, a Queue and a schedule for each job
+- Build a business process as a Workflow with a stable ID, so starting it twice starts it once
+- Accept web events with a signature check, and each event only once
+- Wait for a review inside a Workflow
+- Hold budget, locks and a stop switch per worker in a coordinator object
+
+## What you will build
+
+In `venture/product/`:
+
+- Your main business process as a Workflow (for Ledger Desk, `MonthlyClose`: reconcile each account, post matches, collect exceptions, wait for the owner's answers, wait for the accountant's sign-off, deliver the reports), started by the worker with the ID `company:<companyId>:close:<yyyy-mm>`.
+- A signed web-event endpoint (for Ledger Desk, a bank-feed or payments webhook, simulated) and a Cron Trigger that starts each company's process on schedule.
+- An outbox table in Neon written in the same transaction as the change, and a consumer that accepts each event once.
+- A review that waits inside the Workflow with `waitForEvent`, and approvals at two levels (the worker's and the process's), as in 34.6.
+- A coordinator Durable Object per worker, holding its budget, a lock per company and period, and a stop switch that halts new work.
+
+## Key concepts
+
+- **Workflow**: A durable process of steps, each saved, retried and resumable.
+- **Stable process ID**: An ID built from the company and period, so a second start finds the first.
+- **Outbox**: A table that records an event in the same transaction as the change, so neither happens without the other.
+- **Accept once**: A consumer that recognizes an event it has already handled.
+- **Coordinator**: One Durable Object per worker for budget, locks and a stop switch.
+
+## Outline
+
+1. Two kinds of durability
+2. The right mechanism for each job
+3. The process as a Workflow
+4. Web events and schedules
+5. The handoff that can go wrong
+6. A review inside the Workflow
+7. A coordinator per worker
+
+## Prerequisites
+
+- [Step 18](../step-18-build-the-durable-worker/)
+
+## Build it with Claude Code
+
+> 🧭 **Work with the [Panaversity AI Method](../docs/panaversity-ai-method.md).** Write the failure tests for the handoff before any Workflow code.
+
+**1. Start a new thread for this step.** In your academy's Claude project, start a new thread for step 19, and write your "Done when" sentence at the top of `step-19-workers-delegate-workflows-execute/NOTES.md`.
+
+```text
+Read AGENTS.md, step-19-workers-delegate-workflows-execute/README.md, venture/CLAUDE.md, venture/product/CLAUDE.md and my NOTES.md from the previous step. Tell me in a few lines what this step asks of me and of you, what you need from me first, and which commands you will need my permission to run. Don't change any files yet.
+```
+
+**2. Choose the mechanism for each job.**
+
+```text
+Read book lessons 34.1 and 34.2 and my spec. For each piece of work in my slice, say whether it belongs in the worker's Durable Object, a Workflow, a Queue or a schedule, and why. Add the result to venture/product/CLAUDE.md as an architecture decision. Don't write code yet.
+```
+
+**3. Tests for the handoff, first.**
+
+```text
+Read book lesson 34.5. Write failing tests for: a restart between "Workflow started" and "start recorded" never starts the process twice; the same web event delivered twice is accepted once; an event with a bad signature is refused; the stop switch stops new work but lets a running step finish; a review that never comes ends the process with a clear state. Use recorded answers and made-up data. Show me them failing.
+```
+
+**4. Build the process.**
+
+```text
+Read book lesson 34.4 and Lab 34, and the Workflows docs. Build my main business process [MonthlyClose] as a Workflow, started by the worker with the ID company:<companyId>:close:<yyyy-mm>, with each step's result saved and a waitForEvent for the reviews. Add the signed web-event endpoint, the Cron Trigger, the outbox written in the same transaction as the change, and a consumer that accepts each event once. Then the coordinator object per worker with a budget, a lock per company and period, and a stop switch. Run the tests after each part.
+```
+
+**5. Run one process for real.** On the dev branch, run one full process for a made-up company, approve as the reviewer, and save the Workflow's step history as `workflow.png` in your step folder.
+
+**6. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-19: <what you did>`, tag it `step-19-done` in **History**, and click **Push origin**.
+
+## Testing targets
+
+- The handoff tests pass, including the restart test
+- One full process run on the dev branch, with its step history
+
+## Submission checklist
+
+Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ Do not open a pull request to the academy repo.
+
+- [ ] Your fork is synced with the academy repo
+- [ ] This step's work is committed in `venture/`, with your notes in `step-19-workers-delegate-workflows-execute/NOTES.md`
+- [ ] No secrets, no real person's personal details and no customer data are committed
+- [ ] Your main business process runs as a Workflow with a stable ID built from the company and period
+- [ ] A test proves that a restart between "started" and "written down" never starts the process twice
+- [ ] Web events are signature-checked and accepted once, with tests
+- [ ] The coordinator holds a budget, locks and a stop switch, with a test for the stop switch
+- [ ] Tenant isolation: the process ID, the lock and every event carry the company, and a test proves an event for one company can't start or change another company's process
+- [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] Tagged `step-19-done` and pushed
+
+## References
+
+- [Chapter 34](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/overview/)
+- [Lab 34](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/workers-delegate-workflows-execute/lab/)
+- [Cloudflare Workflows](https://developers.cloudflare.com/workflows/)
+
+---
+
+← [Step 18: Build the Durable Worker](../step-18-build-the-durable-worker/) · [Roadmap](../README.md#roadmap) · [Step 20: The Customer Door](../step-20-the-customer-door/) →

@@ -1,1 +1,220 @@
-# learn-ai-native-startup
+# The AI-Native Founders Academy: Build and Scale a Startup on AI Workers
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
+  <img src="assets/hero-light.png" alt="The AI-Native Founders Academy: Build and Scale a Startup on AI Workers, a structured venture-building academy for the AI Worker economy, PCSF-F prep in 46 steps: after the Founder's Toolkit, one startup passes four stages with a gate each, Idea at step 15 (problem-solution fit), MVP at step 25 (users who return, pay or refer), Launch at step 37 (repeatable growth with known numbers) and Scale at step 46 (a company that runs without its founder)" width="100%">
+</picture>
+
+**A structured venture-building academy for the AI Worker economy.** It is not merely an AI bootcamp that teaches tools: it is where you start a company whose work is done by AI Workers, with the structure, evidence and checks a venture needs. You take one startup of your own through the four stages of an AI-native startup from Anthropic's guide [*The Founder's Playbook: Building an AI-Native Startup*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup), **Idea**, **MVP**, **Launch** and **Scale**, and you pass each stage's exit test with real evidence before you move on. You build the product on the affordable, self-improving AI Worker stack from Part IV of [The AI Agent Factory](https://agentfactory.panaversity.org/), and you build the company around it with Claude.
+
+> 🚀 **Your venture:** bring your own startup idea, alone or as a founding pair (a domain expert and an AI builder). If you don't have one yet, start with the default venture, **Ledger Desk**: an AI-native services firm that keeps the accounting books for small businesses and retailers, closes them every month, and charges a monthly fee per business.
+
+> [!IMPORTANT]
+> **📘 Built on Anthropic's [*The Founder's Playbook: Building an AI-Native Startup*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup).** The playbook is the academy's strategy: its four stages are our four stages, its exit criteria are our gates, and its warnings are the traps each step helps you avoid. Read it once before step 7, and reread each stage's section as you reach it. [docs/playbook-map.md](docs/playbook-map.md) shows where each part of it is practised.
+
+## Why a venture-building academy
+
+Building is no longer the hard part. With Claude Code, one founder can ship in a week what used to take a team a quarter. So the founders who win are the ones who choose well what to build, prove it with real people before they build it, keep every worker earning more than it costs, and build a company that keeps running when they step out of the loop.
+
+Courses on AI tools teach you to build. A venture-building academy makes you build a company: one venture, carried from an idea to a business that runs without you, with a gate at every stage that you pass only with real evidence. It teaches both halves of that:
+
+- **The strategy.** Anthropic's guide [*The Founder's Playbook: Building an AI-Native Startup*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup) (May 2026) follows a startup through four stages, each with a goal, an exit test and the mistakes that sink founders at that stage. Its main point: the bottleneck is no longer what you can build, but what you choose to build. This academy makes you pass each stage's exit test with your own startup.
+- **The technology.** Part IV of the book, [*Building Affordable, Self-Improving AI Workers: The Tech Stack for an AI-Native Startup*](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/overview/), builds a worker on an open stack (Pi Durable in Cloudflare Durable Objects, Cloudflare Workflows and Neon) with Claude Code, then adds the control plane, the learning platform and the economics. A stack is not a strategy, and a strategy needs a stack. You do both here.
+- **MCP and skills, in depth, as a distribution strategy.** Your company owns its expertise, its data and its workers; Claude and ChatGPT are where its customers already are. Your product reaches them there as a signed-in MCP connector with its own screens (MCP Apps), and your expertise ships as Agent Skills, served per company over MCP and packaged as a plugin listed in the directories. MCP is the contract that lets you sell through every AI app without rebuilding for each.
+- **Everything else a founder needs.** Choosing a vertical, working as a founding pair, getting paid, being found in the Claude and ChatGPT directories, running in production and building a go-to-market function are taught in the academy itself, with official documentation where the book does not cover them.
+
+## Who it is for
+
+- **Anyone who wants to found an AI-native startup.** You don't need to have done another Panaversity bootcamp or to read the book first: this academy teaches everything it uses. If you have never written code, the first milestone, **the Founder's Toolkit**, teaches you to direct Claude Code from a spec and tests, run a small AI Worker, deploy to the cloud and measure what a worker costs. Be ready for it to take longer than its estimate: Claude writes the code, but you must understand enough to check it, including background work, database transactions, sign-in and security. Founding with a partner who builds, and retaking Step 00's build tests before step 16, is the safer route.
+- **Graduates of the other Panaversity bootcamps**, [Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work), [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp) and [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](https://github.com/panaversity/learn-self-improving-workers), who usually test out of the toolkit in Step 00.
+- **A founding pair**: a domain expert who knows the work (an accountant, a lawyer, a clinic manager) and an AI builder. Either can start with no background in the other's field.
+
+## Certification: PCSF-F
+
+This academy prepares you for **Panaversity Certified Startup Founders Fundamentals (PCSF-F)**, a new Panaversity certification. It does not prepare you for any Claude certification. Each milestone practises one area of PCSF-F, and the [PCSF-F skills map](docs/pcsf-f-skills-map.md) shows which step practises which skill. The credential rests on the skills you show, with real evidence; your company's traction is reported beside it, as it is ([SUBMITTING](SUBMITTING.md#9-how-each-step-is-graded)). What you leave with matters as much as the credential: a company, validated and built, with the evidence of how far it got.
+
+Each stage gate you pass is also a portfolio achievement you can show, before you finish (these are milestones in your portfolio, not separate certifications):
+
+| Achievement | When you pass |
+| --- | --- |
+| **Validated AI Startup Idea** | The Idea gate, step 15 |
+| **AI Startup MVP** | The MVP gate, step 25 |
+| **AI Startup Launch** | The Launch gate, step 37 |
+| **AI-Native Founder** | The Scale gate and Demo Day, step 46 |
+
+## Required entrepreneurial reading
+
+Two readings sit under everything you do here:
+
+1. **[*The Founder's Playbook: Building an AI-Native Startup*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup)** (Anthropic, May 2026): the strategy. Read it before step 7, and again at each gate.
+2. **[Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)**: the business model.
+
+Every Panaversity bootcamp asks you to read **[Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/)**, four short pages in *The AI Agent Factory*. The other bootcamps ask you to read it before you graduate. This one asks you to act on it: in Step 7 you decide whether your startup sells finished work or software, and every later step builds on that choice.
+
+## How it works
+
+- **Learn by building, and by selling.** Every step ends with something you made and can show: a problem statement tested against real people, an interview log, a priced memo, a deployed worker that survives a crash, a contribution statement, a paying (or signed) customer. The book and the playbook give the ideas; each step links them. [docs/playbook-map.md](docs/playbook-map.md) shows where each part of the playbook is practised.
+- **Real evidence, never pretend evidence.** The Idea and MVP stages need real conversations with real people. A prototype is a prop for those conversations, not proof. Inventing an interview, a user or a payment fails the step.
+- **Honest exits pass.** If the evidence says your idea is wrong, saying so with evidence passes the gate. You then pivot, start the default venture, or park the idea, and carry on.
+- **Gates between stages.** You leave a stage only when you pass its exit test, and each stage ends with a recorded project defence.
+- **The Panaversity AI Method**, with a human in the loop: you work in a Claude project on your local fork, Claude Code builds from your spec and your failure tests, you review, and you commit and push in GitHub Desktop. Your memos and your pitch improve in graded rounds with the Dr. Gilsdorf method.
+- **You write everything.** You fork this repo and write all the code and documents yourself, with Claude. No starter or solution code is supplied.
+
+## How long it takes
+
+About **400 hours of work**, plus the time real people take: interviews wait for their calendars, a pilot runs for weeks, and a channel needs a month of experiments. At ten hours a week, plan on about **a year**; at twenty, about **six to eight months**. Each step states its own time.
+
+| Part | Steps | Work | Waiting on people |
+| --- | --- | --- | --- |
+| The Founder's Toolkit | 1 to 6 | About 30 hours (less if you test out in Step 00) | An hour with your expert |
+| Idea | 7 to 15 | About 55 hours | Two to six weeks of interviews, five prototype sessions |
+| MVP | 16 to 25 | About 95 hours | A pilot of three to eight weeks |
+| Launch | 26 to 37 | About 120 hours | Four to six weeks of channel experiments, directory review |
+| Scale | 38 to 46 | About 90 hours | A week away, Demo Day |
+
+You can build while you wait: start the next step's reading and design while interviews or a pilot run, but don't pass a gate until its evidence is in.
+
+## The four stages
+
+Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace, how AI Workers work, directing Claude Code, Agent Skills, the cloud, and measuring a worker. Then:
+
+| Stage | Exit test | What you build | Book |
+| --- | --- | --- | --- |
+| **1. Idea** | Problem-solution fit: a real, specific problem, a solution that addresses the problem you found (not the one you assumed), and enough evidence to justify building. And a first price that could leave a margin | A vertical decision, a founding pair, a testable problem, a competitor map, real interviews, a first price and a prototype used as a prop | [Ch 32](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/) (pricing) |
+| **2. MVP** | Product-market fit signals: a named group of users who return, pay or refer | Architecture, scope and `CLAUDE.md` before code; a durable AI Worker and its business process; sign-in; the product as an MCP connector; a security review before any user; metrics before launch; a pilot | [Ch 32 to 34](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/); [Ch 17](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/), [Ch 18](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/) |
+| **3. Launch** | Repeatable growth with known unit economics, a product that holds production load, and operations that run without the founder | A debt audit; the worker platform with tenant walls; compliance as product work; production readiness; a contribution statement and price; billing; MCP Apps screens, Skills over MCP and a plugin listed in the Claude and ChatGPT directories; one channel; a founder operating system | [Ch 35](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/), [Ch 37](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/); [Ch 16](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/), [Ch 20](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/) |
+| **4. Scale** | The company keeps working without the founder in the loop, and users would stay if a well-funded rival copied the product | The self-improvement platform; a moat you can test; the company's own operations run by AI Workers; enterprise readiness; a go-to-market function; a financial model; the company story | [Ch 36](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/), [Ch 37](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/) |
+
+## Roadmap
+
+46 steps after a readiness check, in seven milestones. The Book column names the chapters of *The AI Agent Factory* each step links: Part IV (Chapters 32 to 37) and the Part III chapters that teach the rest of the stack (12 to 31). Every step also teaches what it uses, so no other bootcamp is needed first. The four stage gates are steps 15, 25, 37 and 46.
+
+| Step | Directory | Topic | Book | Instructions |
+| --- | --- | --- | --- | --- |
+| 0 | [`step-00-readiness-check/`](step-00-readiness-check/) | Are you ready? Time, accounts, your venture and your partner, and seven tests that let you skip the toolkit. Not graded |  | Ready to build |
+| **The Founder's Toolkit** | | | | |
+| 1 | [`step-01-your-founder-workspace/`](step-01-your-founder-workspace/) | GitHub Desktop, a Claude project, Claude Code, and the Panaversity AI Method in practice | Ch 12, 15 | Ready to build |
+| 2 | [`step-02-how-ai-workers-work/`](step-02-how-ai-workers-work/) | Models, tokens, tools, the agent loop, MCP: a tiny worker built by hand, tested without a key | Ch 17, 21 | Ready to build |
+| 3 | [`step-03-code-you-can-direct/`](step-03-code-you-can-direct/) | Spec, failure tests, Claude Code, review: enough TypeScript to read what Claude wrote | Ch 13, 15, 32 | Ready to build |
+| 4 | [`step-04-agent-skills/`](step-04-agent-skills/) | Agent Skills: how your expert does the work, written down so Claude does it the same way every time | Ch 16 | Ready to build |
+| 5 | [`step-05-the-cloud-in-an-afternoon/`](step-05-the-cloud-in-an-afternoon/) | A Worker, a Durable Object and a Neon table only its own company can read; then clean up | Ch 19 | Ready to build |
+| 6 | [`step-06-measure-an-ai-worker/`](step-06-measure-an-ai-worker/) | A golden set, a judge, the cost of a call and a cheaper model compared. **Defence 1** | Ch 21, 24, 29, 32 | Ready to build |
+| **Stage 1: Idea** | | | | |
+| 7 | [`step-07-choose-your-vertical/`](step-07-choose-your-vertical/) | One body of work, screened with eight tests; work or software; the company repo |  | Ready to build |
+| 8 | [`step-08-the-founding-pair/`](step-08-the-founding-pair/) | Expert and builder: who owns what, and the expert's judgment written down | Ch 16, 35 | Ready to build |
+| 9 | [`step-09-a-problem-you-can-test/`](step-09-a-problem-you-can-test/) | Who has it, how often, how badly, what they do now; Claude argues against it |  | Ready to build |
+| 10 | [`step-10-market-and-competitors/`](step-10-market-and-competitors/) | Competitors by tier, the strongest case for each, a market size you can defend, trends |  | Ready to build |
+| 11 | [`step-11-plan-customer-discovery/`](step-11-plan-customer-discovery/) | Who to talk to, questions about the last time, outreach and a tracker, privacy |  | Ready to build |
+| 12 | [`step-12-talk-to-real-people/`](step-12-talk-to-real-people/) | Real interviews, a debrief after each, evidence for and against after every five |  | Ready to build |
+| 13 | [`step-13-price-it-before-you-build/`](step-13-price-it-before-you-build/) | The model is the biggest bill: a cost model, a first price, contribution on paper | Ch 32, 37 | Ready to build |
+| 14 | [`step-14-the-prototype-as-a-prop/`](step-14-the-prototype-as-a-prop/) | One core interaction, built with Claude Code, put in front of five people | Ch 27 | Ready to build |
+| 15 | [`step-15-the-idea-gate/`](step-15-the-idea-gate/) | Four gates, three exit questions, and an honest decision. **Defence 2** |  | Ready to build |
+| **Stage 2: MVP** | | | | |
+| 16 | [`step-16-choose-the-foundation/`](step-16-choose-the-foundation/) | Claude Managed Agents or the open stack: two workers, one crash, one priced memo | Ch 22, 23, 32, 33 | Ready to build |
+| 17 | [`step-17-architecture-scope-and-claude-md/`](step-17-architecture-scope-and-claude-md/) | The first complete slice: architecture, a held scope, `CLAUDE.md`, spec and failure tests | Ch 26, 27, 32, 33 | Ready to build |
+| 18 | [`step-18-build-the-durable-worker/`](step-18-build-the-durable-worker/) | Your worker on Pi Durable: one object per conversation, waits without paying, never pays twice | Ch 25, 30, 33 | Ready to build |
+| 19 | [`step-19-workers-delegate-workflows-execute/`](step-19-workers-delegate-workflows-execute/) | Your business process as a Workflow, web events, schedules, an outbox and a coordinator | Ch 27, 34 | Ready to build |
+| 20 | [`step-20-the-customer-door/`](step-20-the-customer-door/) | Sign-in for customer companies and their people, approval links and a small API | Ch 18, 35 | Ready to build |
+| 21 | [`step-21-your-product-as-an-mcp-connector/`](step-21-your-product-as-an-mcp-connector/) | A remote MCP server: tools designed for the model, Better Auth sign-in, one company per call, tested in Claude and ChatGPT | Ch 17, 18 | Ready to build |
+| 22 | [`step-22-security-review-before-any-user/`](step-22-security-review-before-any-user/) | Auth, data exposure, injection, dependencies, secrets; fixed and signed off. **Defence 3** | Ch 17, 25, 28, 33, 35 | Ready to build |
+| 23 | [`step-23-measure-before-launch/`](step-23-measure-before-launch/) | Activation, Day 7 and Day 30 targets, false positives, usage rows, a baseline | Ch 24, 29, 35, 36 | Ready to build |
+| 24 | [`step-24-first-users/`](step-24-first-users/) | A pilot with a named sponsor and a contract of success, a feedback loop, iteration cycles | Ch 33 | Ready to build |
+| 25 | [`step-25-the-pmf-verdict/`](step-25-the-pmf-verdict/) | Retention, revenue, referral; the Sean Ellis and effort tests; adjust, pivot or launch. **Defence 4** | Ch 36 | Ready to build |
+| **Stage 3: Launch** | | | | |
+| 26 | [`step-26-pay-down-the-debt/`](step-26-pay-down-the-debt/) | An architectural audit, a sequenced remediation plan, tests, decisions written down | Ch 15, 19, 24, 27, 33, 34, 35 | Ready to build |
+| 27 | [`step-27-the-worker-platform/`](step-27-the-worker-platform/) | Control plane, model routing, role contracts in code, a context planner | Ch 26, 29, 35 | Ready to build |
+| 28 | [`step-28-tenant-walls-and-deletion/`](step-28-tenant-walls-and-deletion/) | Each customer's data apart in every store, a cross-tenant suite, deletion with proof | Ch 18, 19, 35 | Ready to build |
+| 29 | [`step-29-security-and-compliance-as-product/`](step-29-security-and-compliance-as-product/) | The controls your buyers will ask for, kept up to date like code | Ch 18, 35 | Ready to build |
+| 30 | [`step-30-production-ready/`](step-30-production-ready/) | Load, traces, service levels, alerts, backups you have restored, a runbook. **Defence 5** | Ch 30, 33 | Ready to build |
+| 31 | [`step-31-know-your-numbers/`](step-31-know-your-numbers/) | A monthly contribution statement, the biggest line, a price floor, CAC, LTV and payback | Ch 37 | Ready to build |
+| 32 | [`step-32-get-paid/`](step-32-get-paid/) | Pay for accepted work: Stripe, metering, a paid check on every call, contracts, payments from abroad | Ch 17, 37 | Ready to build |
+| 33 | [`step-33-mcp-apps/`](step-33-mcp-apps/) | Your product's screens inside Claude and ChatGPT: review and approve in the chat | Ch 20 | Ready to build |
+| 34 | [`step-34-skills-over-mcp/`](step-34-skills-over-mcp/) | Your expert's know-how shipped with the connector: shared and per-company skills | Ch 16, 20 | Ready to build |
+| 35 | [`step-35-plugins-and-the-directories/`](step-35-plugins-and-the-directories/) | Skills and connector packaged as a plugin, listed in the Claude and ChatGPT directories | Ch 16, 17 | Ready to build |
+| 36 | [`step-36-a-repeatable-channel/`](step-36-a-repeatable-channel/) | One acquisition channel, run as experiments, with a known cost per customer | Ch 34 | Ready to build |
+| 37 | [`step-37-the-founder-operating-system/`](step-37-the-founder-operating-system/) | Spec template, triage rules and a weekly metrics brief that run without you. **Defence 6** | Ch 33, 34 | Ready to build |
+| **Stage 4: Scale** | | | | |
+| 38 | [`step-38-the-worker-that-learns/`](step-38-the-worker-that-learns/) | Experience records, memory that survives a change of model, dreaming, an evaluation gate | Ch 19, 24, 31, 36 | Ready to build |
+| 39 | [`step-39-releases-and-typed-tools/`](step-39-releases-and-typed-tools/) | Releases with a canary and a rollback, a learning budget, a repeated job turned into code | Ch 29, 36, 37 | Ready to build |
+| 40 | [`step-40-your-moat/`](step-40-your-moat/) | An edge-case suite as a map of your moat, the expert's knowledge in the product, one deep integration | Ch 16, 36 | Ready to build |
+| 41 | [`step-41-the-company-runs-on-workers/`](step-41-the-company-runs-on-workers/) | A bottleneck map, your own operations handed to AI Workers, and a week you are away | Ch 34, 35 | Ready to build |
+| 42 | [`step-42-enterprise-ready/`](step-42-enterprise-ready/) | Documentation, support with response times, service levels you can enforce, a sandbox tenant | Ch 18, 19 | Ready to build |
+| 43 | [`step-43-build-go-to-market/`](step-43-build-go-to-market/) | Segments, messages for each audience, a sales playbook and a pipeline that runs on schedule |  | Ready to build |
+| 44 | [`step-44-the-financial-model/`](step-44-the-financial-model/) | A fleet and its price, build or rent, break-even, runway, and the First Reference Worker | Ch 37 | Ready to build |
+| 45 | [`step-45-the-company-story/`](step-45-the-company-story/) | A case study, an investor or partner memo, a data room built from your own evidence |  | Ready to build |
+| 46 | [`step-46-capstone-demo-day/`](step-46-capstone-demo-day/) | The whole company, shown working and defended. **Defence 7** | All | Ready to build |
+
+### Milestones
+
+| Milestone | Steps | What you can do at the end |
+| --- | --- | --- |
+| 1. The Founder's Toolkit | 1 to 6 | Direct Claude Code from a spec and tests, write Agent Skills, run and measure a small AI Worker, and deploy to Cloudflare with Neon |
+| 2. Idea | 7 to 15 | Show, with real conversations, that a real problem exists, that your solution fits it, and that a price could leave a margin |
+| 3. Build the MVP | 16 to 22 | Choose a foundation with numbers, and build a durable, signed-in, multi-tenant, security-reviewed worker, reachable as an MCP connector, from your own spec and tests |
+| 4. First users | 23 to 25 | Run a pilot with real users and read its numbers honestly |
+| 5. Hardened for many customers | 26 to 30 | Pay down the debt, run many workers for many companies inside their rules, and hold production load |
+| 6. A business that grows | 31 to 37 | Know your numbers, get paid, put your product inside Claude and ChatGPT with screens, skills and a plugin, acquire customers through one channel, and run the company's routine without you |
+| 7. Scale | 38 to 46 | Make the worker better and cheaper every month, defend your moat, hand off operations, and tell the company's story |
+
+At the end of each milestone (steps 6, 15, 22, 25, 30, 37 and 46) you record a short **project defence**. The stage gates (15, 25, 37 and 46) defend your evidence and your decision; the build milestones (6, 22 and 30) walk through your code.
+
+## Tech stack
+
+The **Agent Factory Stack** (TypeScript, Cloudflare, Better Auth, Neon, MCP) with the open AI Worker stack of the book's Part IV. Your startup is **multi-tenant** from the first line of code: many customer companies on one platform, each one's data kept apart in every store. Each step links the book lessons on the technology it uses, from Part IV and from the chapters that teach the rest of the stack, and explains what it uses itself, so you need no other bootcamp first.
+
+| Area | Choice |
+| --- | --- |
+| Language | TypeScript (strict mode) |
+| Development | Claude in a Claude project, on your local clone; GitHub Desktop for every commit |
+| Harness | [Pi Durable](https://developers.cloudflare.com/agents/harnesses/pi/), one Cloudflare Durable Object per conversation |
+| Business processes | [Cloudflare Workflows](https://developers.cloudflare.com/workflows/), with Queues and Cron Triggers for events and schedules |
+| Model access | Any model through [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/), Claude included, with a router that picks the cheapest model that does each job well |
+| Records, memory and usage | [Neon](https://neon.com/docs) serverless Postgres, shared by all customer companies with forced row-level security, and pgvector for memory ([book Chapter 19](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/)) |
+| Customer sign-in, companies and roles | [Better Auth](https://better-auth.com/docs) with the organization plugin ([book Chapter 18](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/)) |
+| Payments | [Stripe](https://docs.stripe.com/), test mode while you build |
+| How customers reach it | A multi-tenant remote MCP server with MCP Apps screens, Skills over MCP and a plugin, taught from the start in steps 21 and 33 to 35, listed in the Claude and ChatGPT directories |
+| Know-how | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), from step 4 |
+| Tests | Recorded model answers, so tests need no key |
+
+## Getting started
+
+Start with **Step 00: Are You Ready? Readiness Check**. It tells you whether to do the Founder's Toolkit or skip it. You need a computer you can install software on and a Claude plan that includes Claude Code; the toolkit walks you through everything else (GitHub Desktop, Node.js, Cloudflare and Neon with spending notifications set first, Stripe in test mode, and a model key with a spending limit). Unlike the other bootcamps, this one will cost some money once real users arrive: a domain, model calls and, at launch, probably a paid Cloudflare plan. [docs/costs.md](docs/costs.md) lists what you pay for and the limits to set first.
+
+### How we work: local first, human in the loop
+
+This academy follows the **Panaversity AI Method** ([How the Panaversity team works](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/)), as the other bootcamps do: clone your fork with GitHub Desktop, make a Claude project with your local folder and your GitHub fork, work in one thread per step, give Claude least access, and review, commit and push yourself. A founding pair shares one fork: each partner works on a branch and the fork's owner reviews and merges.
+
+> ⛔ **Do not open pull requests to this repository.** Your work stays in your fork, and you submit through the submission form, as [SUBMITTING.md](SUBMITTING.md) explains.
+
+> 💬 **Have a question? Create an issue** in this repo. Name the step in the title, and never paste a key, a token or anyone's personal details.
+
+### Guides
+
+- [SUBMITTING.md](SUBMITTING.md): fork, tag, submit, the rubric and the project defences
+- [The Panaversity AI Method](docs/panaversity-ai-method.md): how you work in every step
+- [Privacy and evidence](docs/privacy-and-evidence.md): the rules for real people's data, and proving your evidence is real
+- [Costs](docs/costs.md): what you pay for, the limits to set first, and cleanup
+- [Founding across borders](docs/founding-across-borders.md): registering, getting paid, contracts, tax, data protection and trust when your customers are in other countries, for founders in any country
+- [The playbook, step by step](docs/playbook-map.md) and the [PCSF-F skills map](docs/pcsf-f-skills-map.md)
+
+## A note on the playbook
+
+*The Founder's Playbook* is Anthropic's work. This academy summarizes its ideas in its own words, links to it, and never copies its exercises or tables. Its customer stories are reported as what those companies say, not as evidence.
+
+## The Panaversity programs
+
+Four hands-on programs follow *[The AI Agent Factory](https://agentfactory.panaversity.org/)*, each built in your own GitHub fork. Together they take you from managing AI Workers, to building them, to making them improve, to founding a company on them.
+
+| Program | For | What you learn to do | Prepares for |
+| --- | --- | --- | --- |
+| [Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work) | Anyone, with no AI, coding or GitHub experience | Manage AI Workers: brief them, check their work, and sign before anything leaves the company | PCAO-F, then CCAO-F |
+| [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp) | Builders, after PCAO-F | Build multi-tenant remote MCP servers and apps for Claude and ChatGPT | PCDV-F, then CCDV-F |
+| [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](https://github.com/panaversity/learn-self-improving-workers) | Builders, after Part I | Build AI Workers that hold a role, improve from feedback and are sold by the work they do | PCDV-F, then CCDV-F |
+| **The AI-Native Founders Academy: Build and Scale a Startup on AI Workers** (you are here) | Founders, alone or as a founding pair; needs no other program first | A structured venture-building academy for the AI Worker economy: take your own startup from idea to a company that runs without you | PCSF-F |
+
+The book's [Practise in a bootcamp](https://agentfactory.panaversity.org/how-to-use-this-book/#practise-in-a-bootcamp) says which one fits you. All four ask you to read [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
+
+## License
+
+MIT for this academy's own text. *The Founder's Playbook* remains Anthropic's. See [LICENSE](LICENSE).

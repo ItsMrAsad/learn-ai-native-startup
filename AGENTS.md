@@ -1,0 +1,200 @@
+# AGENTS.md
+
+Guidance for AI coding agents (Claude Code, Codex, Cursor and others) working in this repository. Read it before making changes. Where it conflicts with a direct instruction from a maintainer, the maintainer wins.
+
+## What this repo is
+
+**The AI-Native Founders Academy: Build and Scale a Startup on AI Workers** (repo `learn-ai-native-startup`) is a structured venture-building academy for the AI Worker economy, in which a founder, or a founding pair, takes one startup through the four stages of an AI-native startup (Idea, MVP, Launch and Scale) and builds its product on the open AI Worker stack of Part IV of [The AI Agent Factory](https://agentfactory.panaversity.org/).
+
+- **Positioning (Zia, 30 November 2026):** describe and market this program as **a structured venture-building academy for the AI Worker economy**, never merely as an AI bootcamp. Its name is **The AI-Native Founders Academy: Build and Scale a Startup on AI Workers** (Zia chose it on 30 November 2026), and it calls itself "this academy"; every entry point (the README's opening, the hero image, the repo's About text, Step 00, SUBMITTING, the guides in `docs/` and step 46) leads with the academy positioning. Its measure of success is graduates who can build sustainable AI-native companies that deliver valuable work to real customers, not certificates issued.
+
+- **Name:** call it an **academy** ("The AI-Native Founders Academy"), never a course, workbook or lab. It is one of the Panaversity bootcamps, and the other three keep that word. "Lab" is reserved for the book's in-chapter exercises (for example Lab 33). Use "repo" only for the Git repository itself.
+- **The family:** [Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work), [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp), [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](https://github.com/panaversity/learn-self-improving-workers), then this one. Keep them consistent in shape and tone.
+- **Self-contained.** Many learners take this as their first Panaversity bootcamp. Assume none of the other bootcamps and no prior reading: the Founder's Toolkit (steps 1 to 6) and each step teach what they use. Other bootcamps may be linked only as optional further reading. Step 00 lets graduates of the other bootcamps test out of the toolkit.
+- **Certification:** the academy prepares for **Panaversity Certified Startup Founders Fundamentals (PCSF-F)**, a Panaversity certification, and for no Claude certification. Each milestone is one proposed PCSF-F area (`docs/pcsf-f-skills-map.md`). Don't describe the exam's format or questions until Panaversity defines them.
+- **MCP and skills are core** (Zia, 30 November 2026): Agent Skills (step 4), MCP concepts (step 2), the product as an MCP connector (step 21), MCP Apps (step 33), Skills over MCP (step 34), plugins and the directories (step 35), and the expert's knowledge as skills in the moat (step 40) are taught in depth, not only linked.
+- **Learn by building, and by selling.** Every step ends with something the learner builds or does with real people, and can show. No step is only reading.
+- **Status:** every step is ready to build, meaning its instructions are complete. It does not mean a reference implementation has been built and tested, so never claim that. **No starter or solution code**, and no "under development" or "coming soon" banners.
+
+## Sources
+
+- **Strategy:** Anthropic's [*The Founder's Playbook: Building an AI-Native Startup*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup). Summarize its ideas in the academy's own words, link it, quote at most a sentence or two, and never copy its exercises or tables. Its customer stories are claims, not evidence. Restate its advice on Claude surfaces in the book's terms: learners work in a Claude project, and Cowork is part of Claude. `docs/playbook-map.md` maps the playbook to the steps.
+- **Technology and economics:** the book's Part IV, Chapters 32 to 37 (`https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/`).
+- **Book links.** `Learn first` links come from Part IV, from any published Part III lesson (Chapters 12 to 31, `https://agentfactory.panaversity.org/building-ai-workers/`), and from other published pages that apply (From Skills to Income, *Sell the work, not the software* and the three pages after it, How the Panaversity team works, the four-part brief and review contract pages). Each step still explains what it uses. **Never name, cite or link a chapter or part of the book beyond Part IV.** The book's planned founder material (choosing a vertical, the founding pair, the first complete slice, the sponsor and contract of success, charging for access, publishing to directories, payments from abroad, earning routes) is taught in the steps themselves (7, 8, 15, 17, 24, 32, 35 and 44). Link only to `agentfactory.panaversity.org`, **never `agentfactory1.panaversity.org`**, and check that every link loads. The book's source is the maintainers' local clone of `agentfactory-v2`.
+- **Official docs** (Cloudflare, Neon, Better Auth, MCP, Anthropic, OpenAI, Stripe, GitHub) for what neither source covers. Prefer deep links, and check each one loads.
+
+## Real people and evidence
+
+- Learners work with real people from step 11 on. **Never put a real person's name, email, phone or other personal details in the repo**, and never put a customer's data in it. Interview notes are anonymized; tests use synthetic data and recorded model answers. `docs/privacy-and-evidence.md` is the learner-facing rule set.
+- Prompts that touch interviews, pilots or payments remind Claude of this rule.
+- Fabricated evidence (an interview, a user, a letter of intent, a pilot, a payment) fails a step outright. An honest "pivot", "adjust", "go back", "start as a service first" or "park", argued from evidence, passes a gate. Where revenue is out of reach, a signed letter of intent, a written pilot agreement or a paid pilot invoice counts, as the step says.
+
+## How learners work
+
+The Panaversity AI Method, local first, with a human in the loop, as in the other bootcamps: a fork cloned with GitHub Desktop, a Claude project with the local folder and the fork, one thread per step, least access, and Dr. Gilsdorf rounds before each commit. **Claude never commits or pushes.** A founding pair shares one fork; each partner works on a branch and opens a pull request inside the fork, and the fork's owner reviews and merges. The root README's "How we work" section and `docs/panaversity-ai-method.md` are the learner-facing versions; keep them in sync with the book's [How the Panaversity team works](https://agentfactory.panaversity.org/claude-and-chatgpt-2/new-way-of-working/how-the-panaversity-team-works/) page.
+
+## Tech stack
+
+| Area | Choice |
+| --- | --- |
+| Language | TypeScript (strict mode), Node 24, Vitest |
+| Harness and runtime | Pi Durable in Cloudflare Durable Objects, one object per conversation (Part IV, Chapter 33), pinned to `agents` 0.34.x and `@earendil-works/pi-durable` 1.6.x as Chapter 32 pins them |
+| Business processes | Cloudflare Workflows, with Queues and Cron Triggers (Chapter 34) |
+| Model access | Any model through Cloudflare AI Gateway, Claude by default, routed by activity and data class (Chapters 32 and 35) |
+| Records, memory, usage | Neon serverless Postgres, shared tables with forced row-level security, the company set per transaction; pgvector for memory (book Chapters 19, 35 and 36) |
+| Customer sign-in, companies and roles | Better Auth with the organization plugin, its tables in Neon; the SSO plugin for enterprise (book Chapter 18) |
+| Payments | Stripe, test mode while building, or the official sandbox of a processor available in the learner's country |
+| How customers reach it | A stateless, multi-tenant remote MCP server (Cloudflare's `createMcpHandler`, never the deprecated `McpAgent`) with Better Auth OAuth, MCP Apps screens through `@modelcontextprotocol/ext-apps`, Skills over MCP and a plugin; standard MCP APIs only, so it works in Claude and ChatGPT (book Chapters 16, 17, 18 and 20) |
+| Know-how | Agent Skills (`SKILL.md`), from step 4 |
+| Tests | Recorded model answers; no key in any test |
+
+Tell Claude Code to read the installed Pi Durable and `agents` documentation before using an API: Pi Durable is experimental and changes in minor releases. Don't introduce another language, host, harness, auth library or database without a maintainer asking.
+
+## The build method
+
+For every technical step, as in Part IV: the learner writes the spec and the failure tests; Claude Code writes the code until the tests pass; the learner reviews with the chapter's "when Claude Code gets it wrong" checklist. Side effects are replay-safe with an idempotency key saved with `api.memo()` before the outside call. Authority comes from the signed-in company and the role contract, checked in code, never from the model.
+
+## Multi-tenancy
+
+The startup is multi-tenant from its first pilot, with Better Auth companies and Neon row-level security. A customer company always comes from the signed-in user or the assignment, never from tool input, a document or the model. Step 5 introduces isolation; step 20 builds it into the customer door; step 28 proves it in every store with a cross-tenant suite that runs in CI and must keep passing in every later step. Every step from 19 that changes the product has a `Tenant isolation:` checklist item. A cross-tenant leak of data, memory or a lesson fails a step.
+
+## Repository layout
+
+```
+.
+├── AGENTS.md                 # this file
+├── CLAUDE.md                 # imports AGENTS.md
+├── README.md                 # overview, the four stages, roadmap, milestones, stack, how we work
+├── SUBMITTING.md             # fork, work, tag, submit, rubric, defences, getting help
+├── LICENSE                   # MIT
+├── .gitignore
+├── assets/                   # the Panaversity AI Method diagrams, light and dark
+├── docs/                     # panaversity-ai-method.md, privacy-and-evidence.md, costs.md, playbook-map.md, pcsf-f-skills-map.md, founding-across-borders.md
+└── step-NN-<name>/README.md  # one folder per step
+```
+
+A learner's fork adds one `venture/` folder that evolves across the steps (`CLAUDE.md`, `docs/`, `evidence/`, `skills/`, `toolkit/`, `prototype/`, `product/`, `plugin/`), and a `NOTES.md` plus screenshots in each step folder. **One company, one codebase:** unlike the other bootcamps, steps don't copy code into a new folder; the `step-NN-done` tag is the snapshot graded. Production and staging are two Workers (`<venture>-prod`, `<venture>-staging`); Neon has `production` and `dev` branches and short-lived branches.
+
+### The steps
+
+The default venture is **Ledger Desk** (working name): bookkeeping and the monthly close for small businesses and retailers. Each step README has a `> 🚀 **For your venture:**` blockquote after the summary, with a Ledger Desk example.
+
+0. `step-00-readiness-check`: founder checks and seven toolkit tests (not graded)
+
+**Milestone 1, the Founder's Toolkit:**
+
+1. `step-01-your-founder-workspace`
+2. `step-02-how-ai-workers-work`
+3. `step-03-code-you-can-direct`
+4. `step-04-agent-skills`
+5. `step-05-the-cloud-in-an-afternoon`
+6. `step-06-measure-an-ai-worker` (Defence 1)
+
+**Milestone 2, Idea:**
+
+7. `step-07-choose-your-vertical`
+8. `step-08-the-founding-pair`
+9. `step-09-a-problem-you-can-test`
+10. `step-10-market-and-competitors`
+11. `step-11-plan-customer-discovery`
+12. `step-12-talk-to-real-people`
+13. `step-13-price-it-before-you-build`
+14. `step-14-the-prototype-as-a-prop`
+15. `step-15-the-idea-gate` (Defence 2, Idea gate)
+
+**Milestone 3, Build the MVP:**
+
+16. `step-16-choose-the-foundation`
+17. `step-17-architecture-scope-and-claude-md`
+18. `step-18-build-the-durable-worker`
+19. `step-19-workers-delegate-workflows-execute`
+20. `step-20-the-customer-door`
+21. `step-21-your-product-as-an-mcp-connector`
+22. `step-22-security-review-before-any-user` (Defence 3)
+
+**Milestone 4, First users:**
+
+23. `step-23-measure-before-launch`
+24. `step-24-first-users`
+25. `step-25-the-pmf-verdict` (Defence 4, MVP gate)
+
+**Milestone 5, Hardened for many customers:**
+
+26. `step-26-pay-down-the-debt`
+27. `step-27-the-worker-platform`
+28. `step-28-tenant-walls-and-deletion`
+29. `step-29-security-and-compliance-as-product`
+30. `step-30-production-ready` (Defence 5)
+
+**Milestone 6, A business that grows:**
+
+31. `step-31-know-your-numbers`
+32. `step-32-get-paid`
+33. `step-33-mcp-apps`
+34. `step-34-skills-over-mcp`
+35. `step-35-plugins-and-the-directories`
+36. `step-36-a-repeatable-channel`
+37. `step-37-the-founder-operating-system` (Defence 6, Launch gate)
+
+**Milestone 7, Scale:**
+
+38. `step-38-the-worker-that-learns`
+39. `step-39-releases-and-typed-tools`
+40. `step-40-your-moat`
+41. `step-41-the-company-runs-on-workers`
+42. `step-42-enterprise-ready`
+43. `step-43-build-go-to-market`
+44. `step-44-the-financial-model`
+45. `step-45-the-company-story`
+46. `step-46-capstone-demo-day` (Defence 7, Scale gate, capstone)
+
+Never rename a step folder without asking.
+
+## Founding across borders
+
+The academy is international and country-neutral (Zia, 30 November 2026). Never write guidance for one particular country, name one country as the default, or assume where a learner or their customers live. `docs/founding-across-borders.md` names the questions (registration, payments, contracts, tax, data protection, supported regions and sanctions, trust) and the steps that answer them; steps send learners to official sources and a qualified local adviser, never to rules stated from memory.
+
+## Writing step READMEs
+
+Every step README follows the same structure:
+
+1. `# Step N: <Title>`
+2. A one-paragraph summary
+3. `> 🚀 **For your venture:** …`, with a Ledger Desk example, then a `**Time:**` line (hours of work, and waiting time where real people set the pace)
+4. An optional client-support note (for extensions still rolling out, as in step 34)
+5. `## Learn first`: book lessons, each with a one-line reason, then **Official docs** where the step needs them
+6. `## Why this step matters`
+7. For technical steps, `## Why this technology for a startup: <technology>` (bullets: **What it is**, **Why a founder uses it**, **What it solves**, **Alternatives**); for founder steps, `## The trap to avoid`, naming the playbook's challenge for that moment in the academy's own words. Gate steps add a table of the gate's parts
+8. `## What you will learn`
+9. `## What you will build`
+10. `## Key concepts`
+11. `## Outline`
+12. `## Prerequisites`
+13. `## Build it with Claude Code`: a `> 🧭` line linking `docs/panaversity-ai-method.md`, then numbered instructions, each with a prompt in a ```` ```text ```` block. The first starts a new thread and writes the "Done when" sentence; the last is "Improve, check and commit" with the end-of-step prompt, GitHub Desktop, the tag and the push
+14. `## Testing targets`
+15. `## Submission checklist`: the standard opening items (fork synced; work in `venture/` and notes in the step's `NOTES.md`; no secrets, personal details or customer data), the step's own items, a `Tenant isolation:` item where the step changes the product, the defence item for milestone steps, and the standard closing items (`NOTES.md` with the "Done when" sentence and Gilsdorf grades; tagged and pushed)
+16. `## References`
+17. Footer navigation: previous step · Roadmap · next step
+
+Step 00 is the exception: summary, the venture line, `## How it works`, the four founder checks, the seven toolkit tests (each with "You're ready if", a test and "If not"), then `## Why this step matters`, `## What you will build`, `## Prerequisites`, `## Build it with Claude Code`, `## Submission checklist`, `## References` and the footer.
+
+Style: plain, friendly English in full sentences; explain jargon the first time. Prompts are written as the learner would type them, specific and self-contained, and ask Claude to plan or explain before big changes. **Prompts never ask Claude to commit, push, or write or edit a step's `README.md`.** Learners' notes go in the step's `NOTES.md`. Git work is described as GitHub Desktop actions.
+
+## Keeping things in sync
+
+When you add, rename or reorder a step, update together: the step folder name; the roadmap and milestones tables in `README.md`; the previous and next links in the neighbouring step READMEs; the step list in this file; `SUBMITTING.md` (defences, gates, capstone); `docs/pcsf-f-skills-map.md`; `docs/playbook-map.md`; `docs/panaversity-ai-method.md` (milestone steps); `docs/costs.md`; and the hero image (`assets/src/hero-light.svg` and `hero-dark.svg`: the step count and the gate steps), re-rendered to both PNGs at 2560×1280.
+
+## Students and submissions
+
+Students fork, work in their fork, tag each finished step `step-NN-done`, and submit once through a form (the link is a placeholder until Panaversity supplies one). Grading follows the rubric in `SUBMITTING.md`, section 9; defences are at steps 6, 15, 22, 25, 30, 37 and 46 (section 10). Keep the step checklists consistent with both.
+
+- **Never open pull requests to `panaversity/learn-ai-native-startup` on a student's behalf**, and never suggest it.
+- **Questions go in an issue**, never with secrets or personal details.
+- If you are helping a student in their fork, don't commit or push: they review, commit and push in GitHub Desktop.
+- Students shouldn't edit academy-owned files (`README.md`, `AGENTS.md`, `SUBMITTING.md`, `docs/`, step `README.md` files).
+
+## Git
+
+- Small, focused commits with descriptive messages, for example `step-18: add the durable worker`.
+- Never commit build output, `node_modules/`, `.wrangler/`, `.dev.vars`, `.env` or secrets.
+- Don't rewrite published history.
