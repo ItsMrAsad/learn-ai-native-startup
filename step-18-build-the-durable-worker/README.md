@@ -8,7 +8,7 @@ Now you build your product's AI Worker, Part IV's way. It runs on Pi Durable, wi
 
 > 🔁 **Chose another foundation in step 16?** Do this step's work on your chosen foundation, and keep every test below: they check behaviour, not the library. See [the reference stack and your stack](../step-16-choose-the-foundation/#why-this-technology-for-a-startup-a-harness-and-a-durable-home-for-it).
 
-**Time:** about 12 hours.
+**Time:** about 13 hours.
 
 ## Learn first
 
@@ -47,7 +47,7 @@ This worker is your product. Customers will trust it with their records and, thr
 In `venture/product/`:
 
 - The worker on Pi Durable, with the tools from `spec.md` (for Ledger Desk: `list_transactions`, `suggest_category`, `ask_owner`, `post_entries` and `request_approval`), its instructions kept as a versioned file, and structured outputs validated before use. Define each tool **once** in `venture/product/src/tools/` (name, description for the model, input schema, read-only or destructive annotation, the role it needs, and its code), so step 21 can expose the very same definitions over MCP without rewriting them.
-- The **system-of-record port** from step 17 in `venture/product/src/ports/` (for Ledger Desk, `LedgerPort`: list accounts, list transactions, post entries with an idempotency key, attach a document, close a period), with two adapters: `native-neon` (your own records in Neon) and `fake` (in memory, for tests). The tools call only the port. A **contract test suite** in `test/contract/` that every adapter must pass, so a later adapter (step 44) can't quietly behave differently. Which adapter a company uses comes from its settings, never from tool input.
+- The **system-of-record port** from step 17 in `venture/product/src/ports/` (for Ledger Desk, `LedgerPort`: list accounts, list transactions, post entries with an idempotency key, attach a document, close a period), with two adapters: `native-neon` (your own records in Neon) and `fake` (in memory, for tests). The tools call only the port. A **contract test suite** in `test/contract/` that every adapter must pass, so a later adapter (step 44) can't quietly behave differently. Which adapter a company uses comes from its settings, never from tool input, and every port call carries the tenant context from the verified token, so an adapter can only ever reach the signed-in company's records. The cross-tenant suite runs against every adapter, not just Neon.
 - One Durable Object per conversation, named `company:<companyId>:conversation:<conversationId>`, with the company taken from the caller (a fixed test company until step 20).
 - The worker's record in Neon (dev branch): assignments, steps, approvals and outcomes, with forced row-level security.
 - An approval that waits for the named reviewer through a signed, expiring link, with no code running while it waits, and handles approve, reject and expiry.
@@ -105,7 +105,7 @@ Read book lesson 33.3 and the installed Pi Durable README. Build the worker in t
 Then put the customer's records behind the port:
 
 ```text
-Read the system-of-record port in venture/product/CLAUDE.md and docs/architecture.md. Create the port in src/ports/ with its operations and types, a native-neon adapter (forced row-level security, as before) and an in-memory fake adapter. Write the contract tests in test/contract/ once and run them against both adapters. Change every tool so it calls the port only, never Neon directly, and choose the adapter per company from its settings. Show me the diff of one tool before and after.
+Read the system-of-record port in venture/product/CLAUDE.md and docs/architecture.md. Create the port in src/ports/ with its operations and types, a native-neon adapter (forced row-level security, as before) and an in-memory fake adapter. Write the contract tests in test/contract/ once and run them against both adapters. Change every tool so it calls the port only, never Neon directly, and choose the adapter per company from its settings. Every port call takes the tenant context from the verified token, never a company ID from tool input, and the cross-tenant tests run against both adapters. Show me the diff of one tool before and after.
 ```
 
 **4. Build the approval.**
@@ -133,6 +133,7 @@ Explain the worker we built as if to a non-technical co-founder: what happens, s
 ## Testing targets
 
 - The contract tests pass on both the native-neon and fake adapters, and no tool imports the database directly
+- The cross-tenant suite passes against both adapters
 
 - Every failure case in the spec has a passing test, including the crash after a side effect
 - Fifty jobs priced and compared with step 13

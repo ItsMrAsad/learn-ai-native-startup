@@ -4,7 +4,7 @@ If a well-funded rival copied your product today, would your users stay? That is
 
 > 🚀 **For your venture:** a generic AI bookkeeper can categorize a coffee. Ledger Desk knows that a supplier's credit note in one format reverses last month's invoice, that a market stall's cash takings need a different close, and that one bank's feed duplicates refunds. Two hundred such cases, each from a real close, are what a copycat doesn't have.
 
-**Time:** about 13 hours.
+**Time:** about 14 hours.
 
 ## Learn first
 
@@ -42,6 +42,9 @@ Mistaking features for a moat. Anything you can describe in a feature list, a fu
 - Accept and reject signals: every correction a reviewer makes recorded with its reason, feeding the experience records of step 42.
 - `venture/docs/integration-audit.md`: what each customer has built on you (reports they rely on, processes that start from your events, people trained on your screens), what they depend on, and their switching cost, from your usage data and conversations.
 - **Your first external adapter**: the system-of-record port from step 18 served by the system your customers already use (for Ledger Desk, QuickBooks Online first, then Xero), built against the vendor's sandbox. Each company connects its own account with OAuth (tokens encrypted and refreshed, never in tool input); the adapter declares what the vendor can't do, respects its rate limits, retries safely without posting twice, and re-reads before acting, because the accountant may change records there directly. It passes the same contract tests as `native-neon`, and a company's adapter is switched in its settings with no tool changed. Customers keep their books where they are; your worker does the work in them.
+  - **Isolation without row-level security.** Row-level security protects only your Neon adapter. Here isolation rests on the OAuth tokens: each company's token is stored under its own key (`org:<orgId>:...`), looked up only from the verified company, and the external account it points to is checked on every call, so a mix-up can't post into another company's books. The cross-tenant suite runs against this adapter too.
+  - **What you mirror, and what you read live.** Write down the rule in `docs/architecture.md`: the vendor's records are the truth and are read live before any write; you keep in Neon only what your product needs to work and prove itself (your audit log of every action, the embeddings that step 31's search by meaning uses, with a source ID and a "last synced" time, and the golden-set fixtures). Refresh the mirror from the vendor's change notifications (webhooks or a change feed) plus a nightly check, and mark anything older than your limit as stale rather than answer from it.
+  - **Going live takes more than a sandbox.** Intuit and Xero review an app before it gets production access or a marketplace listing, and the review can take weeks, so start it as soon as the adapter passes in the sandbox. Run the contract tests against the vendor's sandbox nightly or by hand, not on every push, because they need the network and count against its rate limits; the fake adapter keeps CI fast.
 - One deep integration on your step 29 public API: a webhook, export or endpoint that customers build on (for Ledger Desk, a webhook that tells a customer's accountant when a month is ready to sign), with documentation and tests.
 - `venture/docs/moat.md`: one page answering, with evidence, "if a well-funded rival copied the product today, would your users stay?"
 
@@ -100,7 +103,7 @@ From usage data and my notes on customer conversations (anonymized), draft ventu
 Then build your first external adapter:
 
 ```text
-Read the vendor's developer docs for [QuickBooks Online, or the system most of my customers use] and my port in src/ports/ and test/contract/. In the vendor's sandbox, build an adapter for the port: OAuth per company (tokens encrypted, refreshed, never logged), its rate limits, safe retries that never post twice, a declared list of what it can't do, and a re-read before every write. Run the contract tests against it, and list every test it fails and why. Don't touch any tool. Then switch one made-up company to it in its settings and run a close end to end.
+Read the vendor's developer docs for [QuickBooks Online, or the system most of my customers use] and my port in src/ports/ and test/contract/. In the vendor's sandbox, build an adapter for the port: OAuth per company (tokens encrypted, refreshed, never logged), its rate limits, safe retries that never post twice, a declared list of what it can't do, and a re-read before every write. Store each company's tokens under its own key, look them up only from the verified company, check the connected account on every call, and run the cross-tenant suite against this adapter. Write the mirror rule in docs/architecture.md: what we keep in Neon (audit log, search embeddings with source ID and last-synced time, golden-set fixtures), how webhooks and a nightly check refresh it, and when data counts as stale. Run the contract tests against it, and list every test it fails and why. Don't touch any tool. Then switch one made-up company to it in its settings and run a close end to end.
 ```
 
 **5. The narrative.**
@@ -119,7 +122,9 @@ Be the well-funded rival who has just copied our product. Tell me your plan to w
 
 ## Testing targets
 
-- The external adapter passes the same contract tests as `native-neon` in the vendor's sandbox, with any gaps declared
+- The external adapter passes the same contract tests as `native-neon` in the vendor's sandbox, with any gaps declared, in a nightly or manual job
+- The cross-tenant suite passes against the external adapter: one company's token never reaches another company's books
+- Search and audit still work for a company on the external adapter, from the mirror, with stale entries marked
 
 - At least twenty edge cases in CI, with the worker's and a plain model's results compared
 - The integration's tests pass
@@ -137,6 +142,8 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `moat.md` answers the playbook's question with evidence: if a well-funded rival copied the product today, would your users stay?
 - [ ] Tenant isolation: the integration sends each company only its own events, signed, with a test
 - [ ] An external system-of-record adapter (for Ledger Desk, QuickBooks Online) passing the contract tests in the vendor's sandbox, switched per company with no tool changed
+- [ ] Tenant isolation: each company's vendor tokens stored under its own key and the cross-tenant suite passing against the external adapter
+- [ ] The mirror rule written in `docs/architecture.md`, and the vendor's production review started (or a date set to start it)
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
 - [ ] Tagged `step-44-done` and pushed
 
