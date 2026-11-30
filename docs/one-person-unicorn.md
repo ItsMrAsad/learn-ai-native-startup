@@ -22,20 +22,23 @@ A founding pair is still welcome: two founders and AI are stronger than one. You
 
 ## How AI makes solo scale possible, and where you practise it
 
-- **Execution leverage.** AI now does routine coding, testing, customer support, writing and operations that used to need a team. Claude Code or Codex builds your product in the build steps (16 to 22), and your own AI Workers run your company's back office in step 41.
-- **Lower overhead.** Cloud infrastructure that costs nothing when idle, usage-based models and digital payments let one person launch and serve customers worldwide with small fixed costs. You deploy in step 5, know your numbers in step 31, get paid in step 32 and sell across borders with [Founding across borders](founding-across-borders.md).
-- **Founder focus.** You spend your time on product direction, decisions, trust and key relationships, not on managing headcount. Step 37 builds your founder operating system, and every step's **Talk it through with your co-founder** prompt is where you make decisions.
+- **Execution leverage.** AI now does routine coding, testing, customer support, writing and operations that used to need a team. Claude Code or Codex builds your product in the build steps (16 to 24), and your own AI Workers run your company's back office in step 45.
+- **Lower overhead.** Cloud infrastructure that costs nothing when idle, usage-based models and digital payments let one person launch and serve customers worldwide with small fixed costs. You deploy in step 5, know your numbers in step 35, get paid in step 36 and sell across borders with [Founding across borders](founding-across-borders.md).
+- **Founder focus.** You spend your time on product direction, decisions, trust and key relationships, not on managing headcount. Step 41 builds your founder operating system, and every step's **Talk it through with your co-founder** prompt is where you make decisions.
 
 ## The risks, and how the academy answers each one
 
 | Risk | Why it matters | Where the academy answers it |
 | --- | --- | --- |
-| **The bottlenecks stay human** | Finding a high-value problem, earning customer trust and handling regulation and compliance still need human judgment and domain expertise | Real interviews and a gate before you build (steps 9 to 15); a qualified professional signs the rules (step 8); security and compliance as product work (steps 22, 29 and 42) |
-| **Generic output** | Relying on generic AI output makes a product feel like everyone else's, without human taste and oversight | Your expert's rules and skills (steps 4 and 8), the review contract (step 8), evals against a golden set (step 6) and your moat (step 40) |
-| **Burnout and isolation** | Running a high-stakes company alone is heavy work, without the built-in checks of a founding team | A human advisory circle you meet each quarter (an experienced founder, a technical reviewer, a professional in your field, cohort peers; see [the README](../README.md#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert)); your AI as the co-founder who is always available; Dr. Gilsdorf rounds and a review by the other company's AI before each commit; project defences; a founder operating system (step 37); and a company that runs on workers while you are away (step 41) |
-| **No one checks the founder** | One person can fool themselves | Stage gates passed only with real evidence (steps 15, 25, 37 and 46); "hear the case against" prompts; a decision log; honest exits pass and fabrication fails |
+| **The bottlenecks stay human** | Finding a high-value problem, earning customer trust and handling regulation and compliance still need human judgment and domain expertise | Real interviews and a gate before you build (steps 9 to 15); a qualified professional signs the rules (step 8); security and compliance as product work (steps 24, 32 and 46) |
+| **Generic output** | Relying on generic AI output makes a product feel like everyone else's, without human taste and oversight | Your expert's rules and skills (steps 4 and 8), the review contract (step 8), evals against a golden set (step 6) and your moat (step 44) |
+| **Burnout and isolation** | Running a high-stakes company alone is heavy work, without the built-in checks of a founding team | A human advisory circle you meet each quarter (an experienced founder, a technical reviewer, a professional in your field, cohort peers; see [the README](../README.md#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert)); your AI as the co-founder who is always available; Dr. Gilsdorf rounds and a review by the other company's AI before each commit; project defences; a founder operating system (step 41); and a company that runs on workers while you are away (step 45) |
+| **No one checks the founder** | One person can fool themselves | Stage gates passed only with real evidence (steps 15, 27, 41 and 50); "hear the case against" prompts; a decision log; honest exits pass and fabrication fails |
 
 ## What stays yours
+
+The academy's main focus is building a **Universal AI Application**: your product works wherever your customers work with AI, inside AI apps such as Claude and ChatGPT and on its own as an AI Worker, while your business logic, knowledge, infrastructure and customer relationships stay yours. That ownership is what lets one founder build something lasting on other companies' platforms.
+
 
 AI can do most of the work, but not the things that make it a company: choosing the problem, earning a customer's trust, signing, paying and being accountable. Your AI never commits or pushes, never invents evidence, never speaks to a real customer for you, and deploys only when you approve. One human, with Claude or ChatGPT, but the human is still the founder.
 

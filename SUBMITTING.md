@@ -18,7 +18,7 @@ A fork is public, like the original, and it is the simplest way to take part. Th
 2. In its **Settings → Collaborators**, add the grader account named on the submission form, with read access, and your founding partner if you have one.
 3. Clone it in GitHub Desktop (section 2). To take academy updates, follow section 3's note for private copies.
 
-The privacy rules don't relax in a private repository: collaborators can read it, and a repository can be made public later. Your portfolio (step 45) is where you choose what to show the world.
+The privacy rules don't relax in a private repository: collaborators can read it, and a repository can be made public later. Your portfolio (step 49) is where you choose what to show the world.
 
 ## 2. Clone your fork
 
@@ -55,7 +55,7 @@ To avoid merge conflicts, don't edit the academy's own files (`README.md`, `AGEN
 - Start with the readiness check in [`step-00-readiness-check/`](step-00-readiness-check/). It isn't graded, and it tells you whether to do the Founder's Toolkit (steps 1 to 6) or start at step 7.
 - **One company, one codebase.** Unlike the other Panaversity bootcamps, you don't copy your code into each step's folder. Your company's documents, evidence and product live in one `venture/` folder that grows step by step, and each step's `step-NN-done` tag is the snapshot the grader checks out. Each step folder holds that step's `NOTES.md`, screenshots and defence link.
 - Commit often, with clear messages, in GitHub Desktop. Claude doesn't commit for you, so every commit is one you have read.
-- **Waiting on people.** While you wait for interviews (step 12) or pilot cycles (step 24), you may start the next step's work, but you may not tag a gate step (15, 25, 37 or 46) until its evidence is in.
+- **Waiting on people.** While you wait for interviews (step 12) or pilot cycles (step 26), you may start the next step's work, but you may not tag a gate step (15, 27, 41 or 50) until its evidence is in.
 
 ```
 venture/
@@ -66,7 +66,7 @@ venture/
 ├── toolkit/         # the Founder's Toolkit exercises (steps 2 to 6, 13)
 ├── prototype/       # the step 14 prop
 ├── product/         # the one codebase, from step 16, with its own CLAUDE.md, tests and migrations
-└── plugin/          # the step 35 plugin
+└── plugin/          # the step 39 plugin
 ```
 
 ### A founding pair
@@ -78,9 +78,9 @@ A founding pair shares **one fork**, owned by one partner, who adds the other as
 Every founder uses **their own** accounts, set up for the company:
 
 - **Anthropic Console** (and any other model provider you use): a workspace for the company with a monthly spending limit, and its own key.
-- **Cloudflare:** your company's Workers: `<venture>-toolkit` in the toolkit, then `<venture>-staging` and `<venture>-prod` from step 24. A billing notification is set before the first deploy.
+- **Cloudflare:** your company's Workers: `<venture>-toolkit` in the toolkit, then `<venture>-staging` and `<venture>-prod` from step 26. A billing notification is set before the first deploy.
 - **Neon:** one project for the company, with `production` and `dev` branches, and short-lived branches for tests, migrations and restore drills.
-- **Stripe:** test mode while you build (step 32), or the official sandbox of the payment processor available in your country.
+- **Stripe:** test mode while you build (step 36), or the official sandbox of the payment processor available in your country.
 
 This academy costs some money once real users arrive. See [docs/costs.md](docs/costs.md) for the usual amounts and the limits to set first. Write your production and staging URLs at the top of the `NOTES.md` of each step that changes the product.
 
@@ -92,7 +92,7 @@ Tags are final. To fix something after tagging, commit the fix and add a new tag
 
 ## 7. Keep secrets and people out of Git
 
-- **Secrets.** Keep local values in `.env` (Node scripts) and `.dev.vars` (Workers), and deployed values in `wrangler secret put`. The `.gitignore` keeps them out of Git. Commit `.env.example` and `.dev.vars.example` with placeholders. If you commit a secret by accident, **rotate it right away**: deleting the commit isn't enough, because your fork is public.
+- **Secrets.** Keep local values in `.env` (Node scripts) and `.dev.vars` (Workers), and deployed values in `wrangler secret put`. The `.gitignore` keeps them out of Git. Commit `.env.example` and `.dev.vars.example` with placeholders. If you commit a secret by accident, **rotate it right away**: deleting the commit isn't enough, because a public fork may already have been copied, and a private repository's collaborators may have pulled it.
 - **People.** From step 11 you work with real people. Never commit a real person's name, email, phone number or any other personal detail, or a customer company's name unless they agreed in writing. Interview notes are anonymized (role, segment, size band, date). Recordings, raw notes and contact lists stay **outside the repo**.
 - **Customers' data.** Never commit a customer's data. Pilot data stays in production. Tests use synthetic data and recorded model answers.
 - **Agreements and invoices.** Commit only redacted copies.
@@ -112,7 +112,7 @@ You submit **once**, through the form, and your work is judged from your fork.
 - the step's evidence, as its checklist asks: anonymized interview files, screenshots (`claude.png`, `chatgpt.png` and others the step names), reports and redacted agreements;
 - for a milestone step, the link to its defence video at the top of `NOTES.md`.
 
-**The form asks for:** your name and contact details, where you study and your student ID; your fork's URL (or your private repository's URL, with the grader account added); the last step you completed; your product's production URL (from step 24); and the link to your latest project defence video. A founding pair submits once each, with the same fork URL.
+**The form asks for:** your name and contact details, where you study and your student ID; your fork's URL (or your private repository's URL, with the grader account added); the last step you completed; your product's production URL (from step 26); and the link to your latest project defence video. A founding pair submits once each, with the same fork URL.
 
 ## 9. How each step is graded
 
@@ -129,35 +129,35 @@ Each step is graded out of 10, and passes at 7.
 
 **Automatic fail for the step:** a fabricated interview, user, letter of intent, pilot or payment; a real person's personal details or a customer's data committed to Git; any way for one company to reach another company's data, memory or lessons; a side effect (a posting, a payment, a message) that can happen twice or without the approval the step requires; a committed secret that wasn't rotated; or work copied from another student.
 
-**Gates.** The four stage gates (steps 15, 25, 37 and 46) pass on the quality of the evidence and the honesty of the decision, never on whether the idea worked. "Pivot", "adjust and run more cycles", "go back", "start as a service first" and "park" can all pass, argued from evidence. A learner who parks their idea continues with a pivot or the default venture, Ledger Desk, and says so in `NOTES.md`.
+**Gates.** The four stage gates (steps 15, 27, 41 and 50) pass on the quality of the evidence and the honesty of the decision, never on whether the idea worked. "Pivot", "adjust and run more cycles", "go back", "start as a service first" and "park" can all pass, argued from evidence. A learner who parks their idea continues with a pivot or the default venture, Ledger Desk, and says so in `NOTES.md`.
 
-**Skills are graded; traction is reported.** Your grade and the PCSF-F credential rest on the founder skills you showed, with real evidence and honest decisions, never on how far your company got. What your company actually achieved (paying customers, revenue, measured contribution, whether it runs without you) is reported separately, as it is, in the traction summary of step 46. A graduate with an honestly parked idea and a graduate with a growing company can both pass; their portfolios show the difference.
+**Skills are graded; traction is reported.** Your grade and the PCSF-F credential rest on the founder skills you showed, with real evidence and honest decisions, never on how far your company got. What your company actually achieved (paying customers, revenue, measured contribution, whether it runs without you) is reported separately, as it is, in the traction summary of step 50. A graduate with an honestly parked idea and a graduate with a growing company can both pass; their portfolios show the difference.
 
 **Proxy evidence.** Not every founder reaches paying customers inside the academy. Where a step asks for revenue or a commitment, a signed letter of intent, a written pilot agreement or a paid pilot invoice counts, as the step says. A verbal promise doesn't.
 
-**Project defence (steps 6, 15, 22, 25, 30, 37 and 46):** these steps end a milestone, and each needs a recorded defence (section 10). It is pass or fail: a step that needs one doesn't pass without it. A failed defence can be re-recorded once.
+**Project defence (steps 6, 15, 24, 27, 34, 41 and 50):** these steps end a milestone, and each needs a recorded defence (section 10). It is pass or fail: a step that needs one doesn't pass without it. A failed defence can be re-recorded once.
 
-**Capstone (step 46)** is graded out of 20: the 10 points above, plus the whole company working (3), the evidence trail across the four stages (2), the numbers: contribution, price, CAC, LTV and payback (2), the moat and the week-away result (2), and the Demo Day recording (1). It passes at **14 of 20**, with at least 7 of the first 10. The capstone is complete only when `NOTES.md` also has the required-reading paragraph: after rereading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/), which service or product you sell, to whom, at what price per result, and how that changed since step 7. It earns no points, but a capstone without it is returned as incomplete.
+**Capstone (step 50)** is graded out of 20: the 10 points above, plus the whole company working, shown as a Universal AI Application that passes the [five tests](docs/universal-ai-application.md#the-five-tests) (3), the evidence trail across the four stages (2), the numbers: contribution, price, CAC, LTV and payback (2), the moat and the week-away result (2), and the Demo Day recording (1). It passes at **14 of 20**, with at least 7 of the first 10. The capstone is complete only when `NOTES.md` also has the required-reading paragraph: after rereading [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/), which service or product you sell, to whom, at what price per result, and how that changed since step 7. It earns no points, but a capstone without it is returned as incomplete.
 
 ## 10. Defend your project
 
 Claude writes much of your code and drafts many of your documents, so the academy checks that you understand and own them. At the end of each milestone you record a **project defence**: a screen recording, with your voice, of you walking through your own work. Up to five minutes (ten for the capstone), at a link the grader can open without signing in, at the top of that step's `NOTES.md`. Each partner in a pair records their own.
 
-**Build milestones (steps 6, 22 and 30)** cover:
+**Build milestones (steps 6, 24 and 34)** cover:
 
 1. **It works.** Show it running, in under a minute.
-2. **One job through the code.** Follow one job from its trigger through the code (and, from step 22, its trace) to its result.
+2. **One job through the code.** Follow one job from its trigger through the code (and, from step 24, its trace) to its result.
 3. **One isolation or approval decision.** Where the company and person come from (never from the model), what stops another company's data from reaching this job, or what stops a side effect from happening without approval or twice, and which test proves it. (Step 6 instead: one call from the trace, with its cost worked out.)
 4. **One change you made.** Something Claude proposed that you changed, refused or fixed, and why.
 
-**Stage gates (steps 15, 25, 37 and 46)** cover:
+**Stage gates (steps 15, 27, 41 and 50)** cover:
 
 1. **The evidence for and against**, with where it lives.
 2. **Your decision.**
 3. **The strongest argument against it**, and your answer.
 4. **One thing you changed** because of the evidence or the argument.
 
-The capstone adds the live demo, the numbers, the moat, the week away and the next ninety days (see [step 46](step-46-capstone-demo-day/)). Talk, don't read. The grader may also ask any student for a short live defence on a call, and may ask to see one interview's consent and raw notes privately.
+The capstone adds the live demo, the numbers, the moat, the week away and the next ninety days (see [step 50](step-50-capstone-demo-day/)). Talk, don't read. The grader may also ask any student for a short live defence on a call, and may ask to see one interview's consent and raw notes privately.
 
 ## Getting help
 

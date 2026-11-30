@@ -4,6 +4,8 @@ The MVP stage starts with a choice you will live with for years: what your AI Wo
 
 > 🚀 **For your venture:** a bookkeeping firm closes many small months, so a cent saved per transaction is a real margin. For Ledger Desk the open stack is the book's default, but the memo, not the book, decides: if your numbers say rent, rent.
 
+> ✨ **Your Universal AI Application:** your product reaches customers two ways, as a standalone AI Worker that does the work and as a connector and apps inside Claude and ChatGPT. The foundation you choose here runs both, so price it for both. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
+
 **Time:** about 8 hours.
 
 ## Learn first
@@ -30,7 +32,9 @@ A foundation chosen by habit costs you twice: once in the bill, every month, and
 - **What it solves.** Crashes mid-job, double side effects, and lock-in to one model's prices.
 - **Alternatives.** Claude Managed Agents (least to run, Claude only, priced per session hour and tokens), or the OpenAI Agents SDK in a Durable Object (fair, but you add durability yourself).
 
-**In the Agent Factory Stack.** The open stack is this academy's default from step 18 on. If your memo chooses Claude Managed Agents, each later step tells you what differs.
+**In the Agent Factory Stack.** The open stack is this academy's reference stack from step 18 on.
+
+> 🧭 **The reference stack and your stack.** The academy teaches on one **reference stack** (the open stack: Pi Durable, Cloudflare Workflows and Neon), so every learner gets the same prompts, tests and grading. Your memo chooses your **production stack**. If it chooses Claude Managed Agents or the OpenAI Agents SDK, you may build on that instead: from step 18 on, ask your AI to do each step's work on your chosen foundation, and keep the step's tests (a crash after a side effect, two messages at once, a wait for a person that costs nothing, one company per call). Graders grade the behaviour the tests prove and your reasoning in the memo, never the library, and a well-argued choice of either foundation passes.
 
 ## What you will learn
 
@@ -54,7 +58,7 @@ A foundation chosen by habit costs you twice: once in the bill, every month, and
 
 - **Harness**: The code that runs the agent loop, tools and session for you.
 - **Durable**: Saved as it goes, so a crash doesn't lose work.
-- **Foundation**: What your workers run on; not yet the platform that manages them (step 27).
+- **Foundation**: What your workers run on; not yet the platform that manages them (step 29).
 - **Economy model**: A cheaper model that may be good enough for some jobs.
 - **Version pin**: An exact version range, so an update can't change your worker without your knowing.
 

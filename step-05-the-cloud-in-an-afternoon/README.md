@@ -30,7 +30,7 @@ The cloud is where a founder's money leaks first: a forgotten resource, a missin
 - **What it solves.** Running software for many companies without running servers, and keeping each company's records apart with the database's own rules.
 - **Alternatives.** A virtual server (you patch it and pay for it idle), a hosted backend such as Supabase (good, but a different stack from the book), or a database per customer from day one (strong isolation, but costly and slow to run at your size).
 
-**In the Agent Factory Stack.** Every later technical step builds on these three pieces. Steps 18 and 19 run your worker in Durable Objects and Workflows; step 20 puts Better Auth in front; step 28 proves the walls between companies in every store.
+**In the Agent Factory Stack.** Every later technical step builds on these three pieces. Steps 18 and 19 run your worker in Durable Objects and Workflows; step 20 puts Better Auth in front; step 30 proves the walls between companies in every store.
 
 ## What you will learn
 

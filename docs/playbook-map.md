@@ -33,39 +33,39 @@ Taught here beyond the playbook: choosing a vertical with eight tests (step 7), 
 | Defining the architecture before you build | Step 17 |
 | Defining and enforcing the MVP scope | Step 17 |
 | Challenges: agentic technical debt; zero-friction scope creep | Step 17 ("The trap to avoid") |
-| Security review before any user touches it; being insecure by inexperience | Step 22 |
-| Building the measurement framework before launch; false product-market fit | Step 23 |
-| Managing discovery and user feedback logistics | Step 24 |
-| Iterating toward evidence, not completeness; pivoting when the evidence demands it | Steps 24 and 25 |
-| Exit criteria: product-market fit signals (retention, revenue, referral) | Step 25, the PMF verdict |
+| Security review before any user touches it; being insecure by inexperience | Step 24 |
+| Building the measurement framework before launch; false product-market fit | Step 25 |
+| Managing discovery and user feedback logistics | Step 26 |
+| Iterating toward evidence, not completeness; pivoting when the evidence demands it | Steps 26 and 27 |
+| Exit criteria: product-market fit signals (retention, revenue, referral) | Step 27, the PMF verdict |
 
-Taught here beyond the playbook: choosing the foundation with numbers (step 16), the durable worker, Workflows and the customer door from Part IV of the book (steps 18 to 20), and the product as an MCP connector (step 21).
+Taught here beyond the playbook: choosing the foundation with numbers (step 16), the durable worker, Workflows and the customer door from Part IV of the book (steps 18 to 20), and the product as an MCP connector, its first MCP App and long work from the chat (steps 21 to 23).
 
 ## Stage 3: Launch
 
 | The playbook on | Practised in |
 | --- | --- |
-| Technical debt comes due | Step 26 |
-| Security and compliance as a product workstream | Step 29 |
-| A product that handles production workloads | Step 30 |
-| CAC, LTV and payback as numbers you know and can defend | Step 31 |
-| Growth that is repeatable and channel-driven; expanding before you're ready | Step 36 |
-| The founder becoming the bottleneck; systems that replace founder attention; product management processes | Step 37 |
-| Exit criteria | Step 37, the Launch gate |
+| Technical debt comes due | Step 28 |
+| Security and compliance as a product workstream | Step 32 |
+| A product that handles production workloads | Step 34 |
+| CAC, LTV and payback as numbers you know and can defend | Step 35 |
+| Growth that is repeatable and channel-driven; expanding before you're ready | Step 40 |
+| The founder becoming the bottleneck; systems that replace founder attention; product management processes | Step 41 |
+| Exit criteria | Step 41, the Launch gate |
 
-Taught here beyond the playbook: the worker platform and tenant walls from Part IV (steps 27 and 28), getting paid per accepted result (step 32), and MCP Apps, Skills over MCP, plugins and the directories (steps 33 to 35).
+Taught here beyond the playbook: the worker platform and tenant walls from Part IV (steps 29 and 30), search by meaning (step 31), connector evals across clients (step 33), getting paid per accepted result (step 36), and generative UI, Skills over MCP, plugins and the directories (steps 37 to 39).
 
 ## Stage 4: Scale
 
 | The playbook on | Practised in |
 | --- | --- |
-| Turning domain expertise and institutional knowledge into AI context; compounding user data; workflow lock-in | Steps 38 to 40 |
-| Delegating the operational layer; handing off day-to-day tasks | Step 41 |
-| Scaling technical operations into enterprise-grade infrastructure | Step 42 |
-| Building a real go-to-market function | Step 43 |
-| Exit criteria: the company keeps working without the founder in the loop; users would stay if a rival copied the product | Step 46, the Scale gate and Demo Day |
+| Turning domain expertise and institutional knowledge into AI context; compounding user data; workflow lock-in | Steps 42 to 44 |
+| Delegating the operational layer; handing off day-to-day tasks | Step 45 |
+| Scaling technical operations into enterprise-grade infrastructure | Step 46 |
+| Building a real go-to-market function | Step 47 |
+| Exit criteria: the company keeps working without the founder in the loop; users would stay if a rival copied the product | Step 50, the Scale gate and Demo Day |
 
-Taught here beyond the playbook: the self-improvement platform from Part IV (steps 38 and 39), the financial model and the First Reference Worker (step 44), and the company story (step 45).
+Taught here beyond the playbook: the self-improvement platform from Part IV (steps 42 and 43), the financial model and the First Reference Worker (step 48), and the company story (step 49).
 
 ## How the playbook's Claude advice is restated
 

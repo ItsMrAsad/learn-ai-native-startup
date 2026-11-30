@@ -1,10 +1,13 @@
-# The AI-Native Founders Academy: Build a One-Person Unicorn with Claude and ChatGPT
+# The AI-Native Founders Academy: Build a Universal AI Application, Become a One-Person Unicorn
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
-  <img src="assets/hero-light.png" alt="The AI-Native Founders Academy: Build a One-Person Unicorn with Claude and ChatGPT, a structured venture-building academy for the AI Worker economy, PCSF-F prep in 46 steps: after the Founder's Toolkit, one startup passes four stages with a gate each, Idea at step 15 (problem-solution fit), MVP at step 25 (users who return, pay or refer), Launch at step 37 (repeatable growth with known numbers) and Scale at step 46 (a company that runs without its founder)" width="100%">
+  <img src="assets/hero-light.png" alt="The AI-Native Founders Academy: Build a Universal AI Application, Become a One-Person Unicorn, a structured venture-building academy for the AI Worker economy, PCSF-F prep in 50 steps: after the Founder's Toolkit, one startup passes four stages with a gate each, Idea at step 15 (problem-solution fit), MVP at step 27 (users who return, pay or refer), Launch at step 41 (repeatable growth with known numbers) and Scale at step 50 (a company that runs without its founder)" width="100%">
 </picture>
+
+> [!IMPORTANT]
+> **The main focus: building a Universal AI Application.** This is not merely a program for building an AI-native startup. It teaches founders how to build companies that can participate in the emerging ecosystem of universal AI applications while retaining ownership of their business logic, knowledge, infrastructure and customer relationships. A **[Universal AI Application](#what-is-a-universal-ai-application)** is a product whose capabilities work wherever its customers work with AI: inside AI apps such as Claude and ChatGPT, and on its own. **The promise:** you build one product, a shared core you own with [two faces](#the-architecture-one-product-two-faces-one-core-you-own): a standalone AI Worker that does the work for your customers ([step 18](step-18-build-the-durable-worker/)), and MCP connectors and interactive apps that bring it inside Claude and ChatGPT ([steps 21 to 23](step-21-your-product-as-an-mcp-connector/), [33](step-33-every-client-every-release/) and [37 to 39](step-37-generative-ui/)).
 
 **A structured venture-building academy for the AI Worker economy, built on one idea: one human and AI can build a startup.** Your AI, [**Claude Code** or **Codex**](#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert), plays three roles: your **co-founder**, who challenges your thinking; your **developer**, who builds, tests and deploys; and your **domain expert**, who teaches you the field. You bring the judgment, the trust and the relationships, and you decide, approve and commit. Taken to its limit, this is the [one-person unicorn](docs/one-person-unicorn.md).
 
@@ -21,7 +24,7 @@ Courses on AI tools teach you to build. A venture-building academy makes you bui
 
 - **The strategy.** Anthropic's guide [*The Founder's Playbook: Building an AI-Native Startup*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup) (May 2026) follows a startup through four stages, each with a goal, an exit test and the mistakes that sink founders at that stage. Its main point: the bottleneck is no longer what you can build, but what you choose to build. This academy makes you pass each stage's exit test with your own startup.
 - **The technology.** Part IV of the book, [*Building Affordable, Self-Improving AI Workers: The Tech Stack for an AI-Native Startup*](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/overview/), builds a worker on an open stack (Pi Durable in Cloudflare Durable Objects, Cloudflare Workflows and Neon) with Claude Code, then adds the control plane, the learning platform and the economics. A stack is not a strategy, and a strategy needs a stack. You do both here.
-- **MCP and skills, in depth, as a distribution strategy.** Your company owns its expertise, its data and its workers; Claude and ChatGPT are where its customers already are. Your product reaches them there as a signed-in MCP connector with its own screens (MCP Apps), and your expertise ships as Agent Skills, served per company over MCP and packaged as a plugin listed in the directories. MCP lets you build the capability once and offer it in each AI app that supports it, adapting its screens and sign-in to each host, since their features, review rules and directories differ. Keep a direct channel to your customers too (your own site, sign-up and billing), so no single app owns the relationship.
+- **MCP and skills, in depth, as a distribution strategy.** Your company owns its expertise, its data and its workers; Claude and ChatGPT are where its customers already are. Your product reaches them there as a signed-in MCP connector with its own interactive screens (MCP Apps, from the MVP on), long work it can start and follow from the chat, and generative UI that shows the screen a customer asks for; and your expertise ships as Agent Skills, served per company over MCP and packaged as a plugin submitted to the directories. MCP lets you build the capability once and offer it in each AI app that supports it, adapting its screens and sign-in to each host, since their features, review rules and directories differ. Keep a direct channel to your customers too (your own site, sign-up and billing), so no single app owns the relationship.
 - **Everything else a founder needs.** Choosing a vertical, working as a founding pair, getting paid, being found in the Claude and ChatGPT directories, running in production and building a go-to-market function are taught in the academy itself, with official documentation where the book does not cover them.
 
 ## Who it is for
@@ -39,9 +42,9 @@ Each stage gate you pass is also a portfolio achievement you can show, before yo
 | Achievement | When you pass |
 | --- | --- |
 | **Validated AI Startup Idea** | The Idea gate, step 15 |
-| **AI Startup MVP** | The MVP gate, step 25 |
-| **AI Startup Launch** | The Launch gate, step 37 |
-| **AI-Native Founder** | The Scale gate and Demo Day, step 46 |
+| **AI Startup MVP** | The MVP gate, step 27 |
+| **AI Startup Launch** | The Launch gate, step 41 |
+| **AI-Native Founder** | The Scale gate and Demo Day, step 50 |
 
 Each achievement records the gate's actual decision beside it (at the Idea gate, for example, **proceed**, **pivot**, **start as a service first** or **park**), with the evidence. An honest decision to pivot or park passes a gate, so an achievement shows that you ran the stage well and decided on evidence, not that the business succeeded.
 
@@ -81,6 +84,49 @@ You don't need to write the code yourself. You need to direct it, read it well e
 - **Build a small human advisory circle.** Your AI has no stake in your company, no legal responsibility and no lived experience of founding one. From the Idea stage, find three or four people who do: an experienced founder, a technical reviewer, a qualified professional in your field, and peers from your cohort. Meet them at least once a quarter, and take each gate memo to them before you defend it. An AI's review, even from the other company's tool, never replaces a human, legal or security review.
 - **One human is enough to start; a partner still helps.** You can found alone with your AI. If you have a founding partner, discuss with them too: your AI is the co-founder who is always available, not a replacement for the professional who knows the work or the people who keep you honest.
 
+## What is a Universal AI Application?
+
+A **Universal AI Application** is a product whose capabilities work wherever its customers work with AI, inside AI apps such as Claude and ChatGPT and on its own, while you keep ownership of the business logic, the knowledge, the infrastructure and the customer relationships. **Universal** means reach: the same product, account and records from any AI app, by email or on your site. **Application** means ownership: a real product with its own server, database, sign-in, rules and billing, not a prompt inside someone else's app.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-universal-ai-app-concept-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/diagram-universal-ai-app-concept-light.png">
+  <img src="assets/diagram-universal-ai-app-concept-light.png" alt="Three ways to build an AI product compared. A classic SaaS app makes customers come to its own site, so it misses the AI apps where they now work. A host-only add-on, such as a custom assistant or a set of instructions inside one AI app, reaches customers there but owns little of the logic, data or customer relationship, and depends on one platform's rules. A Universal AI Application works inside Claude, ChatGPT and other AI apps and on its own, while the founder keeps the business logic, knowledge, infrastructure and customer relationships." width="100%">
+</picture>
+
+Why now: many people now do their work by talking to an AI app, and open standards let those apps use outside products. The **Model Context Protocol (MCP)** lets an AI app call your product's tools, and **MCP Apps** let your product show its own screens inside the chat, in Claude, ChatGPT and any other app that supports them. A classic SaaS app misses where the work now happens; a host-only add-on is there but owns almost nothing. A Universal AI Application is in both places and owns what makes the business valuable: **the AI apps become doors to your product, not landlords of it.**
+
+Your product passes **five tests** by Demo Day (step 50):
+
+1. **Works where customers work:** the core job runs from Claude and from ChatGPT (steps 21 to 23, 33, 37).
+2. **Works on its own:** the AI Worker does the job with no AI app open, approved by link, email or your site (steps 18 to 20).
+3. **One core:** both faces call the same tools, rules and database (steps 17, 18, 21).
+4. **You own it:** logic, knowledge, data and customers live on accounts you control, and you can change models or add an AI app without a rewrite (steps 16, 29, 39).
+5. **Safe for every company, in every channel:** one sign-in, one set of roles and one tenant wall for every door (steps 20, 24, 30, 33).
+
+## The architecture: one product, two faces, one core you own
+
+Every founder in this academy builds **both** faces: a standalone AI Worker that does the work, and MCP connectors and apps that put the same product inside Claude and ChatGPT. They are not two products. They share one core, in one codebase and one Cloudflare Worker, so the second face costs far less than the first. Everything below the dashed **ownership line** is yours.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-universal-ai-app-architecture-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/diagram-universal-ai-app-architecture-light.png">
+  <img src="assets/diagram-universal-ai-app-architecture-light.png" alt="The architecture of a Universal AI Application in five layers. At the top are the channels: Claude, ChatGPT, other MCP apps and plugins, which the host AI apps own, and your own channels: signed approval links, email, your site and API, and schedules. Below the ownership line everything is yours. Layer 1, the two faces: the MCP server with tools, resources, MCP App screens, long work and skills over MCP (steps 21 to 23 and 37 to 39), and the standalone AI Worker on Pi Durable with Workflows, Queues and schedules (steps 18, 19 and 29). Layer 2, the product core: one tool layer, skills, the role contract and approvals, search by meaning, the screens, the paid check and the model router. Layer 3, trust: Better Auth sign-in and roles, the tenant module, row-level security, the audit log, the security review and evals. Layer 4, data and infrastructure: Neon Postgres with pgvector, Durable Objects, Workflows and Queues, Cloudflare Workers, AI Gateway to any model, and Stripe." width="100%">
+</picture>
+
+| Layer | What it is | Built in |
+| --- | --- | --- |
+| **Channels** | Where customers already work: AI apps, whose hosts own the chat and the model, and your own channels (approval links, email, your site and API, schedules) | Steps 20, 39 |
+| **Face 1: the standalone AI Worker** | A Pi Durable worker, one Durable Object per conversation, that does the work on its own, waits for people for free, and is approved through signed links | Steps 18, 19, 29, 42 to 45 |
+| **Face 2: MCP connectors and apps** | A stateless MCP server with tools and resources, MCP App screens, long work through Tasks and Events, confirmations, generative UI, skills over MCP and a plugin | Steps 21 to 23, 37 to 39 |
+| **The product core** | Your business, written once: one tool layer, your expert's skills, the role contract and approvals, search by meaning, screens, the paid check and the model router | Steps 4, 17, 18, 21, 29, 31, 36, 38 |
+| **Trust** | Every call from every door: Better Auth sign-in and roles, the company always from the signed-in user, forced row-level security, the audit log, the security review and evals | Steps 20, 24, 30, 32, 33 |
+| **Data and infrastructure** | On accounts you control: Neon with pgvector, Durable Objects, Workflows and Queues, Workers, AI Gateway to any model, and Stripe | Steps 16, 18, 19, 36 |
+
+**Reuse, not rebuild.** Each tool is defined once in `venture/product/src/tools/`: the worker calls it from step 18 and the MCP server exposes the same definition from step 21. The React review screen from step 22 is also the page behind the worker's approval links. The expert's skills from step 4 guide the worker and travel to customers' AI apps in step 38. The tenant tests, confirmations and evals run against both faces. A rule, a test or a tenant wall added to the core protects both faces at once, and a new AI app is a new door to the same core, not a new product.
+
+**[The Universal AI Application guide](docs/universal-ai-application.md)** explains each layer in depth, follows one Ledger Desk request from ChatGPT to the worker to Claude, maps every part to its steps and lists the common mistakes.
+
 ## How it works
 
 - **Learn by building, and by selling.** Every step ends with something you made and can show: a problem statement tested against real people, an interview log, a priced memo, a deployed worker that survives a crash, a contribution statement, a paying (or signed) customer. The book and the playbook give the ideas; each step links them. [docs/playbook-map.md](docs/playbook-map.md) shows where each part of the playbook is practised.
@@ -92,15 +138,15 @@ You don't need to write the code yourself. You need to direct it, read it well e
 
 ## How long it takes
 
-About **400 hours of work**, plus the time real people take: interviews wait for their calendars, a pilot runs for weeks, and a channel needs a month of experiments. At ten hours a week, plan on about **a year**; at twenty, about **six to eight months**. Each step states its own time.
+About **430 hours of work**, plus the time real people take: interviews wait for their calendars, a pilot runs for weeks, and a channel needs a month of experiments. At ten hours a week, plan on about **a year**; at twenty, about **six to eight months**. Each step states its own time.
 
 | Part | Steps | Work | Waiting on people |
 | --- | --- | --- | --- |
 | The Founder's Toolkit | 1 to 6 | About 30 hours (less if you test out in Step 00) | An hour with your expert |
 | Idea | 7 to 15 | About 55 hours | Two to six weeks of interviews, five prototype sessions |
-| MVP | 16 to 25 | About 95 hours | A pilot of three to eight weeks |
-| Launch | 26 to 37 | About 120 hours | Four to six weeks of channel experiments, directory review |
-| Scale | 38 to 46 | About 90 hours | A week away, Demo Day |
+| MVP | 16 to 27 | About 115 hours | A pilot of three to eight weeks |
+| Launch | 28 to 41 | About 140 hours | Four to six weeks of channel experiments, directory review |
+| Scale | 42 to 50 | About 90 hours | A week away, Demo Day |
 
 You can build while you wait: start the next step's reading and design while interviews or a pilot run, but don't pass a gate until its evidence is in.
 
@@ -111,13 +157,13 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 | Stage | Exit test | What you build | Book |
 | --- | --- | --- | --- |
 | **1. Idea** | Problem-solution fit: a real, specific problem, a solution that addresses the problem you found (not the one you assumed), and enough evidence to justify building. And a first price that could leave a margin | A vertical decision, a founding pair, a testable problem, a competitor map, real interviews, a first price and a prototype used as a prop | [Ch 32](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/) (pricing) |
-| **2. MVP** | Product-market fit signals: a named group of users who return, pay or refer | Architecture, scope and `CLAUDE.md` before code; a durable AI Worker and its business process; sign-in; the product as an MCP connector; a security review before any user; metrics before launch; a pilot | [Ch 32 to 34](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/); [Ch 17](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/), [Ch 18](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/) |
-| **3. Launch** | Repeatable growth with known unit economics, a product that holds production load, and operations that run without the founder | A debt audit; the worker platform with tenant walls; compliance as product work; production readiness; a contribution statement and price; billing; MCP Apps screens, Skills over MCP and a plugin listed in the Claude and ChatGPT directories; one channel; a founder operating system | [Ch 35](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/), [Ch 37](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/); [Ch 16](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/), [Ch 20](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/) |
+| **2. MVP** | Product-market fit signals: a named group of users who return, pay or refer | Architecture, scope and `CLAUDE.md` before code; a durable AI Worker and its business process; sign-in; the product as an MCP connector with its first MCP App screen, and long work started, followed and confirmed from the chat; a security review before any user; metrics before launch; a pilot | [Ch 32 to 34](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/building-a-durable-ai-worker/); [Ch 17](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/), [Ch 18](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/) |
+| **3. Launch** | Repeatable growth with known unit economics, a product that holds production load, and operations that run without the founder | A debt audit; the worker platform with tenant walls; search by meaning that cites or abstains; compliance as product work; connector evals and a release gate across Claude and ChatGPT; production readiness; a contribution statement and price; billing; generative UI screens, Skills over MCP and a plugin and listings submitted to the Claude and ChatGPT directories where your customers are (approval is the directory's decision, not a gate); one channel; a founder operating system | [Ch 35](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-worker-platform/), [Ch 37](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/); [Ch 16](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/), [Ch 20](https://agentfactory.panaversity.org/building-ai-workers/mcp-apps/) |
 | **4. Scale** | The company keeps working without the founder in the loop, and users would stay if a well-funded rival copied the product | The self-improvement platform; a moat you can test; the company's own operations run by AI Workers; enterprise readiness; a go-to-market function; a financial model; the company story | [Ch 36](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/), [Ch 37](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/) |
 
 ## Roadmap
 
-46 steps after a readiness check, in seven milestones. The Book column names the chapters of *The AI Agent Factory* each step links: Part IV (Chapters 32 to 37) and the Part III chapters that teach the rest of the stack (12 to 31). Every step also teaches what it uses, so no other bootcamp is needed first. The four stage gates are steps 15, 25, 37 and 46.
+50 steps after a readiness check, in seven milestones. The Book column names the chapters of *The AI Agent Factory* each step links: Part IV (Chapters 32 to 37) and the Part III chapters that teach the rest of the stack (12 to 31). Every step also teaches what it uses, so no other bootcamp is needed first. The four stage gates are steps 15, 27, 41 and 50.
 
 | Step | Directory | Topic | Book | Instructions |
 | --- | --- | --- | --- | --- |
@@ -146,33 +192,37 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 | 19 | [`step-19-workers-delegate-workflows-execute/`](step-19-workers-delegate-workflows-execute/) | Your business process as a Workflow, web events, schedules, an outbox and a coordinator | Ch 27, 34 | Ready to build |
 | 20 | [`step-20-the-customer-door/`](step-20-the-customer-door/) | Sign-in for customer companies and their people, approval links and a small API | Ch 18, 35 | Ready to build |
 | 21 | [`step-21-your-product-as-an-mcp-connector/`](step-21-your-product-as-an-mcp-connector/) | A remote MCP server: tools designed for the model, Better Auth sign-in, one company per call, tested in Claude and ChatGPT | Ch 17, 18 | Ready to build |
-| 22 | [`step-22-security-review-before-any-user/`](step-22-security-review-before-any-user/) | Auth, data exposure, injection, dependencies, secrets; fixed and signed off. **Defence 3** | Ch 17, 25, 28, 33, 35 | Ready to build |
-| 23 | [`step-23-measure-before-launch/`](step-23-measure-before-launch/) | Activation, Day 7 and Day 30 targets, false positives, usage rows, a baseline | Ch 24, 29, 35, 36 | Ready to build |
-| 24 | [`step-24-first-users/`](step-24-first-users/) | A pilot with a named sponsor and a contract of success, a feedback loop, iteration cycles | Ch 33 | Ready to build |
-| 25 | [`step-25-the-pmf-verdict/`](step-25-the-pmf-verdict/) | Retention, revenue, referral; the Sean Ellis and effort tests; adjust, pivot or launch. **Defence 4** | Ch 36 | Ready to build |
+| 22 | [`step-22-your-first-mcp-app/`](step-22-your-first-mcp-app/) | MCP Apps in the MVP: a review screen inside Claude and ChatGPT, a text answer behind it, every click checked on the server | Ch 20 | Ready to build |
+| 23 | [`step-23-long-work-in-the-chat/`](step-23-long-work-in-the-chat/) | Long work started and followed from the chat: MCP Tasks on your Workflow, Events, and confirmations before anything irreversible | Ch 20 | Ready to build |
+| 24 | [`step-24-security-review-before-any-user/`](step-24-security-review-before-any-user/) | Auth, data exposure, injection, dependencies, secrets; fixed and signed off. **Defence 3** | Ch 17, 25, 28, 33, 35 | Ready to build |
+| 25 | [`step-25-measure-before-launch/`](step-25-measure-before-launch/) | Activation, Day 7 and Day 30 targets, false positives, usage rows, a baseline | Ch 24, 29, 35, 36 | Ready to build |
+| 26 | [`step-26-first-users/`](step-26-first-users/) | A pilot with a named sponsor and a contract of success, a feedback loop, iteration cycles | Ch 33 | Ready to build |
+| 27 | [`step-27-the-pmf-verdict/`](step-27-the-pmf-verdict/) | Retention, revenue, referral; the Sean Ellis and effort tests; adjust, pivot or launch. **Defence 4** | Ch 36 | Ready to build |
 | **Stage 3: Launch** | | | | |
-| 26 | [`step-26-pay-down-the-debt/`](step-26-pay-down-the-debt/) | An architectural audit, a sequenced remediation plan, tests, decisions written down | Ch 15, 19, 24, 27, 33, 34, 35 | Ready to build |
-| 27 | [`step-27-the-worker-platform/`](step-27-the-worker-platform/) | Control plane, model routing, role contracts in code, a context planner | Ch 26, 29, 35 | Ready to build |
-| 28 | [`step-28-tenant-walls-and-deletion/`](step-28-tenant-walls-and-deletion/) | Each customer's data apart in every store, a cross-tenant suite, deletion with proof | Ch 18, 19, 35 | Ready to build |
-| 29 | [`step-29-security-and-compliance-as-product/`](step-29-security-and-compliance-as-product/) | The controls your buyers will ask for, kept up to date like code | Ch 18, 35 | Ready to build |
-| 30 | [`step-30-production-ready/`](step-30-production-ready/) | Load, traces, service levels, alerts, backups you have restored, a runbook. **Defence 5** | Ch 30, 33 | Ready to build |
-| 31 | [`step-31-know-your-numbers/`](step-31-know-your-numbers/) | A monthly contribution statement, the biggest line, a price floor, CAC, LTV and payback | Ch 37 | Ready to build |
-| 32 | [`step-32-get-paid/`](step-32-get-paid/) | Pay for accepted work: Stripe, metering, a paid check on every call, contracts, payments from abroad | Ch 17, 37 | Ready to build |
-| 33 | [`step-33-mcp-apps/`](step-33-mcp-apps/) | Your product's screens inside Claude and ChatGPT: review and approve in the chat | Ch 20 | Ready to build |
-| 34 | [`step-34-skills-over-mcp/`](step-34-skills-over-mcp/) | Your expert's know-how shipped with the connector: shared and per-company skills | Ch 16, 20 | Ready to build |
-| 35 | [`step-35-plugins-and-the-directories/`](step-35-plugins-and-the-directories/) | Skills and connector packaged as a plugin, listed in the Claude and ChatGPT directories | Ch 16, 17 | Ready to build |
-| 36 | [`step-36-a-repeatable-channel/`](step-36-a-repeatable-channel/) | One acquisition channel, run as experiments, with a known cost per customer | Ch 34 | Ready to build |
-| 37 | [`step-37-the-founder-operating-system/`](step-37-the-founder-operating-system/) | Spec template, triage rules and a weekly metrics brief that run without you. **Defence 6** | Ch 33, 34 | Ready to build |
+| 28 | [`step-28-pay-down-the-debt/`](step-28-pay-down-the-debt/) | An architectural audit, a sequenced remediation plan, tests, decisions written down | Ch 15, 19, 24, 27, 33, 34, 35 | Ready to build |
+| 29 | [`step-29-the-worker-platform/`](step-29-the-worker-platform/) | Control plane, model routing, role contracts in code, a context planner | Ch 26, 29, 35 | Ready to build |
+| 30 | [`step-30-tenant-walls-and-deletion/`](step-30-tenant-walls-and-deletion/) | Each customer's data apart in every store, a cross-tenant suite, deletion with proof | Ch 18, 19, 35 | Ready to build |
+| 31 | [`step-31-search-by-meaning/`](step-31-search-by-meaning/) | Search by meaning with pgvector in Neon, under row-level security: answers that cite or abstain, a question set in CI | Ch 19 | Ready to build |
+| 32 | [`step-32-security-and-compliance-as-product/`](step-32-security-and-compliance-as-product/) | The controls your buyers will ask for, kept up to date like code | Ch 18, 35 | Ready to build |
+| 33 | [`step-33-every-client-every-release/`](step-33-every-client-every-release/) | Connector evals through the Claude API, a client matrix for Claude and ChatGPT, and a release gate in CI | Ch 17, 20 | Ready to build |
+| 34 | [`step-34-production-ready/`](step-34-production-ready/) | Load, traces, service levels, alerts, backups you have restored, a runbook. **Defence 5** | Ch 30, 33 | Ready to build |
+| 35 | [`step-35-know-your-numbers/`](step-35-know-your-numbers/) | A monthly contribution statement, the biggest line, a price floor, CAC, LTV and payback | Ch 37 | Ready to build |
+| 36 | [`step-36-get-paid/`](step-36-get-paid/) | Pay for accepted work: Stripe, metering, a paid check on every call, contracts, payments from abroad | Ch 17, 37 | Ready to build |
+| 37 | [`step-37-generative-ui/`](step-37-generative-ui/) | Generative UI: the customer states an intent, the model picks approved screen parts, the server fetches the data | Ch 20 | Ready to build |
+| 38 | [`step-38-skills-over-mcp/`](step-38-skills-over-mcp/) | Your expert's know-how shipped with the connector: shared and per-company skills | Ch 16, 20 | Ready to build |
+| 39 | [`step-39-plugins-and-the-directories/`](step-39-plugins-and-the-directories/) | Four distribution deliverables: a plugin, a Claude connector listing, a ChatGPT app submission and direct install by URL, submitted where your customers are | Ch 16, 17 | Ready to build |
+| 40 | [`step-40-a-repeatable-channel/`](step-40-a-repeatable-channel/) | One acquisition channel, run as experiments, with a known cost per customer | Ch 34 | Ready to build |
+| 41 | [`step-41-the-founder-operating-system/`](step-41-the-founder-operating-system/) | Spec template, triage rules and a weekly metrics brief that run without you. **Defence 6** | Ch 33, 34 | Ready to build |
 | **Stage 4: Scale** | | | | |
-| 38 | [`step-38-the-worker-that-learns/`](step-38-the-worker-that-learns/) | Experience records, memory that survives a change of model, dreaming, an evaluation gate | Ch 19, 24, 31, 36 | Ready to build |
-| 39 | [`step-39-releases-and-typed-tools/`](step-39-releases-and-typed-tools/) | Releases with a canary and a rollback, a learning budget, a repeated job turned into code | Ch 29, 36, 37 | Ready to build |
-| 40 | [`step-40-your-moat/`](step-40-your-moat/) | An edge-case suite as a map of your moat, the expert's knowledge in the product, one deep integration | Ch 16, 36 | Ready to build |
-| 41 | [`step-41-the-company-runs-on-workers/`](step-41-the-company-runs-on-workers/) | A bottleneck map, your own operations handed to AI Workers, and a week you are away | Ch 34, 35 | Ready to build |
-| 42 | [`step-42-enterprise-ready/`](step-42-enterprise-ready/) | Documentation, support with response times, service levels you can enforce, a sandbox tenant | Ch 18, 19 | Ready to build |
-| 43 | [`step-43-build-go-to-market/`](step-43-build-go-to-market/) | Segments, messages for each audience, a sales playbook and a pipeline that runs on schedule |  | Ready to build |
-| 44 | [`step-44-the-financial-model/`](step-44-the-financial-model/) | A fleet and its price, build or rent, break-even, runway, and the First Reference Worker | Ch 37 | Ready to build |
-| 45 | [`step-45-the-company-story/`](step-45-the-company-story/) | A case study, an investor or partner memo, a data room built from your own evidence |  | Ready to build |
-| 46 | [`step-46-capstone-demo-day/`](step-46-capstone-demo-day/) | The whole company, shown working and defended. **Defence 7** | All | Ready to build |
+| 42 | [`step-42-the-worker-that-learns/`](step-42-the-worker-that-learns/) | Experience records, memory that survives a change of model, dreaming, an evaluation gate | Ch 19, 24, 31, 36 | Ready to build |
+| 43 | [`step-43-releases-and-typed-tools/`](step-43-releases-and-typed-tools/) | Releases with a canary and a rollback, a learning budget, a repeated job turned into code | Ch 29, 36, 37 | Ready to build |
+| 44 | [`step-44-your-moat/`](step-44-your-moat/) | An edge-case suite as a map of your moat, the expert's knowledge in the product, one deep integration | Ch 16, 36 | Ready to build |
+| 45 | [`step-45-the-company-runs-on-workers/`](step-45-the-company-runs-on-workers/) | A bottleneck map, your own operations handed to AI Workers, and a week you are away | Ch 34, 35 | Ready to build |
+| 46 | [`step-46-enterprise-ready/`](step-46-enterprise-ready/) | Documentation, support with response times, service levels you can enforce, a sandbox tenant | Ch 18, 19 | Ready to build |
+| 47 | [`step-47-build-go-to-market/`](step-47-build-go-to-market/) | Segments, messages for each audience, a sales playbook and a pipeline that runs on schedule |  | Ready to build |
+| 48 | [`step-48-the-financial-model/`](step-48-the-financial-model/) | A fleet and its price, build or rent, break-even, runway, and the First Reference Worker | Ch 37 | Ready to build |
+| 49 | [`step-49-the-company-story/`](step-49-the-company-story/) | A case study, an investor or partner memo, a data room built from your own evidence |  | Ready to build |
+| 50 | [`step-50-capstone-demo-day/`](step-50-capstone-demo-day/) | The whole company, shown working and defended. **Defence 7** | All | Ready to build |
 
 ### Milestones
 
@@ -180,13 +230,13 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 | --- | --- | --- |
 | 1. The Founder's Toolkit | 1 to 6 | Direct Claude Code or Codex from a spec and tests, write Agent Skills, run and measure a small AI Worker, and deploy to Cloudflare with Neon |
 | 2. Idea | 7 to 15 | Show, with real conversations, that a real problem exists, that your solution fits it, and that a price could leave a margin |
-| 3. Build the MVP | 16 to 22 | Choose a foundation with numbers, and build a durable, signed-in, multi-tenant, security-reviewed worker, reachable as an MCP connector, from your own spec and tests |
-| 4. First users | 23 to 25 | Run a pilot with real users and read its numbers honestly |
-| 5. Hardened for many customers | 26 to 30 | Pay down the debt, run many workers for many companies inside their rules, and hold production load |
-| 6. A business that grows | 31 to 37 | Know your numbers, get paid, put your product inside Claude and ChatGPT with screens, skills and a plugin, acquire customers through one channel, and run the company's routine without you |
-| 7. Scale | 38 to 46 | Make the worker better and cheaper every month, defend your moat, hand off operations, and tell the company's story |
+| 3. Build the MVP | 16 to 24 | Choose a foundation with numbers, and build a durable, signed-in, multi-tenant, security-reviewed worker, reachable as an MCP connector and an MCP App inside Claude and ChatGPT, from your own spec and tests |
+| 4. First users | 25 to 27 | Run a pilot with real users and read its numbers honestly |
+| 5. Hardened for many customers | 28 to 34 | Pay down the debt, run many workers for many companies inside their rules, search by meaning, prove the connector works in every client, and hold production load |
+| 6. A business that grows | 35 to 41 | Know your numbers, get paid, put generative UI, skills and a plugin inside Claude and ChatGPT, acquire customers through one channel, and run the company's routine without you |
+| 7. Scale | 42 to 50 | Make the worker better and cheaper every month, defend your moat, hand off operations, and tell the company's story |
 
-At the end of each milestone (steps 6, 15, 22, 25, 30, 37 and 46) you record a short **project defence**. The stage gates (15, 25, 37 and 46) defend your evidence and your decision; the build milestones (6, 22 and 30) walk through your code.
+At the end of each milestone (steps 6, 15, 24, 27, 34, 41 and 50) you record a short **project defence**. The stage gates (15, 27, 41 and 50) defend your evidence and your decision; the build milestones (6, 24 and 34) walk through your code.
 
 ## Tech stack
 
@@ -202,7 +252,7 @@ The **Agent Factory Stack** (TypeScript, Cloudflare, Better Auth, Neon, MCP) wit
 | Records, memory and usage | [Neon](https://neon.com/docs) serverless Postgres, shared by all customer companies with forced row-level security, and pgvector for memory ([book Chapter 19](https://agentfactory.panaversity.org/building-ai-workers/business-data-and-retrieval/)) |
 | Customer sign-in, companies and roles | [Better Auth](https://better-auth.com/docs) with the organization plugin ([book Chapter 18](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/)) |
 | Payments | [Stripe](https://docs.stripe.com/), test mode while you build |
-| How customers reach it | A multi-tenant remote MCP server with MCP Apps screens, Skills over MCP and a plugin, taught from the start in steps 21 and 33 to 35, listed in the Claude and ChatGPT directories |
+| How customers reach it | A multi-tenant remote MCP server with MCP Apps screens, Skills over MCP and a plugin, taught from the MVP on in steps 21 to 23, 33 and 37 to 39, and submitted to the Claude and ChatGPT directories where your customers are (approval is the directory's decision, not a gate) |
 | Know-how | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview), from step 4 |
 | Tests | Recorded model answers, so tests need no key |
 
@@ -224,6 +274,7 @@ This academy follows the **Panaversity AI Method** ([How the Panaversity team wo
 - [The Panaversity AI Method](docs/panaversity-ai-method.md): how you work in every step
 - [Privacy and evidence](docs/privacy-and-evidence.md): the rules for real people's data, and proving your evidence is real
 - [Costs](docs/costs.md): what you pay for, the limits to set first, and cleanup
+- [The Universal AI Application](docs/universal-ai-application.md): what it is, why it matters now, what you own, the architecture layer by layer, one request traced through it and the steps that build each part
 - [The One-Person Unicorn](docs/one-person-unicorn.md): how one human and AI (Claude Code or Codex), in three roles, can build a startup; the idea's honest limits; and where each of its risks is answered in the steps
 - [Founding across borders](docs/founding-across-borders.md): registering, getting paid, contracts, tax, data protection and trust when your customers are in other countries, for founders in any country
 - [The playbook, step by step](docs/playbook-map.md) and the [PCSF-F skills map](docs/pcsf-f-skills-map.md)
@@ -241,7 +292,7 @@ Four hands-on programs follow *[The AI Agent Factory](https://agentfactory.panav
 | [Put AI Workers to Work: The CCAO-F Bootcamp](https://github.com/panaversity/learn-ai-at-work) | Anyone, with no AI, coding or GitHub experience | Manage AI Workers: brief them, check their work, and sign before anything leaves the company | PCAO-F, then CCAO-F |
 | [Build and Sell MCP Apps: The CCDV-F Bootcamp Part I](https://github.com/panaversity/learn-mcp) | Builders, after PCAO-F | Build multi-tenant remote MCP servers and apps for Claude and ChatGPT | PCDV-F, then CCDV-F |
 | [Build and Sell Self Improving AI Workers: The CCDV-F Bootcamp Part II](https://github.com/panaversity/learn-self-improving-workers) | Builders, after Part I | Build AI Workers that hold a role, improve from feedback and are sold by the work they do | PCDV-F, then CCDV-F |
-| **The AI-Native Founders Academy: Build a One-Person Unicorn with Claude and ChatGPT** (you are here) | Founders, alone or as a founding pair; needs no other program first | A structured venture-building academy for the AI Worker economy: take your own startup from idea to a company that runs without you | PCSF-F |
+| **The AI-Native Founders Academy: Build a Universal AI Application, Become a One-Person Unicorn** (you are here) | Founders, alone or as a founding pair; needs no other program first | A structured venture-building academy for the AI Worker economy: take your own startup from idea to a company that runs without you | PCSF-F |
 
 The book's [Practise in a bootcamp](https://agentfactory.panaversity.org/how-to-use-this-book/#practise-in-a-bootcamp) says which one fits you. All four ask you to read [Sell the work, not the software](https://agentfactory.panaversity.org/from-skills-to-income/sell-the-work-not-the-software/).
 

@@ -1,8 +1,10 @@
 # Step 00: Are You Ready? Readiness Check
 
-This academy is a structured venture-building academy for the AI Worker economy: you will spend about a year building a real company, not following an AI course, as one human working with Claude Code or Codex, which plays your co-founder, developer and domain expert (the idea behind the [one-person unicorn](../docs/one-person-unicorn.md)). Before you start, check two things. First, the founder checks that everyone must pass: the time real conversations need, the accounts, your venture, and your partner or committed expert. Second, seven short tests of the skills the Founder's Toolkit (steps 1 to 6) teaches. Pass all seven and you may skip the toolkit and start at step 7. Fail any, and do the toolkit, which teaches each skill from the start. This is a self-check, not a module, and it isn't graded. You finish with your fork set up and your results in `NOTES.md`.
+This academy is a structured venture-building academy for the AI Worker economy, and its main focus is building a **Universal AI Application**: a company whose product works wherever your customers work with AI, inside AI apps such as Claude and ChatGPT and on its own as an AI Worker, while you keep ownership of its business logic, knowledge, infrastructure and customer relationships. In it you will spend about a year building a real company, not following an AI course, as one human working with Claude Code or Codex, which plays your co-founder, developer and domain expert (the idea behind the [one-person unicorn](../docs/one-person-unicorn.md)). Before you start, check two things. First, the founder checks that everyone must pass: the time real conversations need, the accounts, your venture, and your partner or committed expert. Second, seven short tests of the skills the Founder's Toolkit (steps 1 to 6) teaches. Pass all seven and you may skip the toolkit and start at step 7. Fail any, and do the toolkit, which teaches each skill from the start. This is a self-check, not a module, and it isn't graded. You finish with your fork set up and your results in `NOTES.md`.
 
 > 🚀 **For your venture:** a company is built by people who show up every week. Before you spend money on a cloud account or an hour on code, decide what you are building, with whom, and when you will talk to strangers about it.
+
+> ✨ **Your Universal AI Application:** by the end of this academy you build your product and distribute it through MCP connectors and interactive apps inside Claude and ChatGPT, and also as standalone AI Workers that do the work for your customers. These checks make sure you are ready to build both. New to the idea? Read [what a Universal AI Application is](../docs/universal-ai-application.md).
 
 > 📘 **Your strategy guide:** this academy follows Anthropic's [*The Founder's Playbook: Building an AI-Native Startup*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup). Download it now and read it before step 7; every stage, gate and trap in the academy comes from it.
 
@@ -29,7 +31,7 @@ Everyone passes these before step 1 (or step 7, if you test out).
 
 ### A. Time for real people
 
-**You're ready if** you can give about ten hours a week for about a year, or twenty for six to eight months (the [README](../README.md#how-long-it-takes) breaks this down by stage), and some of those hours fall when the people you will interview are at work. Steps 11, 12, 14 and 24 need conversations with strangers, and their calendars, not yours, set the pace.
+**You're ready if** you can give about ten hours a week for about a year, or twenty for six to eight months (the [README](../README.md#how-long-it-takes) breaks this down by stage), and some of those hours fall when the people you will interview are at work. Steps 11, 12, 14 and 26 need conversations with strangers, and their calendars, not yours, set the pace.
 
 **Check.** Write in `NOTES.md` the hours you will keep each week, and which of them are in your customers' working day.
 

@@ -9,7 +9,7 @@ Before the first deploy or the first model call:
 - **Model provider:** a workspace or project for your company with a **monthly spending limit**, and a key that lives only in `.env`, `.dev.vars` and Wrangler secrets (step 2).
 - **Cloudflare:** a **billing notification** (step 5).
 - **Neon:** know your plan's limits for compute and storage, and turn on any spending notification your plan offers (step 5).
-- **Stripe:** **test mode** until step 32 is reviewed.
+- **Stripe:** **test mode** until step 36 is reviewed.
 - **A monthly budget** for the company, written in Step 00.
 
 ## What you pay for, and when
@@ -18,17 +18,19 @@ Before the first deploy or the first model call:
 | --- | --- | --- | --- |
 | Claude plan with Claude Code, or ChatGPT plan with Codex | Step 00 | Your plan | Your existing subscription |
 | Model calls (API) | 2 | Tokens per job, the model, and how many jobs | Cents during the toolkit and the build; grows with customers, and is the line [32.3](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/choosing-the-foundation/the-model-is-the-biggest-bill/) calls the biggest bill |
-| Cloudflare Workers, Durable Objects, Workflows, Queues, AI Gateway | 5 | Requests, duration and storage | Free tier during the toolkit; a paid Workers plan is likely from step 24 or at launch |
+| Cloudflare Workers, Durable Objects, Workflows, Queues, AI Gateway | 5 | Requests, duration and storage | Free tier during the toolkit; a paid Workers plan is likely from step 26 or at launch |
 | Neon serverless Postgres | 5 | Compute time and storage, per branch | Free tier while building; a paid plan once production has real customers |
-| A domain | 24 | Registration | A small yearly fee |
-| Stripe | 32 | A percentage of each payment once live | Nothing in test mode |
-| Load test | 30 | Model calls at ten times pilot volume | Estimate it first; step 30 asks Claude to, and to cap it |
+| A domain | 26 | Registration | A small yearly fee |
+| Workers AI embeddings (`bge-m3`) | 31 | Text embedded per document | A daily free allowance covers most of the build |
+| Eval runs through the Claude API | 33 | Requests in the eval set, runs per week | Cents to a few dollars a run; step 33 asks Claude to estimate it first |
+| Stripe | 36 | A percentage of each payment once live | Nothing in test mode |
+| Load test | 34 | Model calls at ten times pilot volume | Estimate it first; step 34 asks Claude to, and to cap it |
 | Your time and your expert's | Throughout | Review minutes per job | Usually the biggest line in your contribution statement ([37.3](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-economics-of-digital-ftes/the-biggest-line-is-people/)) |
 
 ## Keeping it small
 
 - Tests run from **recorded model answers**, so CI and most test runs cost nothing.
-- Use an **economy model** where step 6 and step 16 show it is good enough, and the router of step 27 for the rest.
+- Use an **economy model** where step 6 and step 16 show it is good enough, and the router of step 29 for the rest.
 - Durable Objects **hibernate** while a worker waits for a person, so waiting costs nothing (step 18).
 - Delete what you don't use (below).
 
@@ -40,9 +42,9 @@ Before the first deploy or the first model call:
 | The step 16 comparison worker | Once the foundation memo is committed and graded |
 | Short-lived Neon branches (tests, migrations, restore drills) | As soon as the test, migration or drill is done |
 | Unused model-provider keys | When you stop using them |
-| The load-test companies and their data | After step 30 is graded |
+| The load-test companies and their data | After step 34 is graded |
 
-Keep production and staging running while your steps are graded, and as long as you have customers. Never delete production data without following your own deletion process (step 28).
+Keep production and staging running while your steps are graded, and as long as you have customers. Never delete production data without following your own deletion process (step 30).
 
 ---
 

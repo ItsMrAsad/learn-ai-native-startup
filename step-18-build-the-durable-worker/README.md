@@ -4,6 +4,10 @@ Now you build your product's AI Worker, Part IV's way. It runs on Pi Durable, wi
 
 > 🚀 **For your venture:** for Ledger Desk, the worker categorizes a shop's transactions, asks the owner about the unclear ones, and prepares the entries for the accountant's approval. If it crashes after posting an entry, it must never post it twice.
 
+> ✨ **Your Universal AI Application:** this is the first half of the academy's promise, a standalone AI Worker that does the work for your customers on its own, with its approvals through signed links, whether or not they ever open an AI app. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
+
+> 🔁 **Chose another foundation in step 16?** Do this step's work on your chosen foundation, and keep every test below: they check behaviour, not the library. See [the reference stack and your stack](../step-16-choose-the-foundation/#why-this-technology-for-a-startup-a-harness-and-a-durable-home-for-it).
+
 **Time:** about 12 hours.
 
 ## Learn first
@@ -42,7 +46,7 @@ This worker is your product. Customers will trust it with their records and, thr
 
 In `venture/product/`:
 
-- The worker on Pi Durable, with the tools from `spec.md` (for Ledger Desk: `list_transactions`, `suggest_category`, `ask_owner`, `post_entries` and `request_approval`), its instructions kept as a versioned file, and structured outputs validated before use.
+- The worker on Pi Durable, with the tools from `spec.md` (for Ledger Desk: `list_transactions`, `suggest_category`, `ask_owner`, `post_entries` and `request_approval`), its instructions kept as a versioned file, and structured outputs validated before use. Define each tool **once** in `venture/product/src/tools/` (name, description for the model, input schema, read-only or destructive annotation, the role it needs, and its code), so step 21 can expose the very same definitions over MCP without rewriting them.
 - One Durable Object per conversation, named `company:<companyId>:conversation:<conversationId>`, with the company taken from the caller (a fixed test company until step 20).
 - The worker's record in Neon (dev branch): assignments, steps, approvals and outcomes, with forced row-level security.
 - An approval that waits for the named reviewer through a signed, expiring link, with no code running while it waits, and handles approve, reject and expiry.
@@ -94,7 +98,7 @@ Read venture/product/spec.md and book lesson 33.6. Write failing tests in ventur
 **3. Build in steps.**
 
 ```text
-Read book lesson 33.3 and the installed Pi Durable README. Build the worker in the steps the lesson shows, running the tests after each: the worker in a Durable Object named company:<companyId>:conversation:<conversationId>; the tools from spec.md, read-only ones first; post_entries saving its idempotency key with api.memo() before any outside call; the worker's record in Neon on the dev branch with forced row-level security. Use a fixed test company for now. Never change a test to make it pass; stop and tell me instead.
+Read book lesson 33.3 and the installed Pi Durable README. Build the worker in the steps the lesson shows, running the tests after each: the worker in a Durable Object named company:<companyId>:conversation:<conversationId>; the tools from spec.md, read-only ones first, each defined once in venture/product/src/tools/ (description, schema, annotation, role and code) so the MCP server can reuse them in step 21; post_entries saving its idempotency key with api.memo() before any outside call; the worker's record in Neon on the dev branch with forced row-level security. Use a fixed test company for now. Never change a test to make it pass; stop and tell me instead.
 ```
 
 **4. Build the approval.**

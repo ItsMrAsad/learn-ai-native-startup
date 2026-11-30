@@ -21,7 +21,7 @@ An Agent Skill is a folder with a `SKILL.md` file (and any scripts or references
 
 ## Why this step matters
 
-Skills come back four times in this academy: here, inside your product's worker, shipped to customers over MCP (step 34), and as the heart of your moat (step 40). A founder who can write a skill that Claude picks at the right moment, and does the same way each time, can package expertise. That is what an AI-native services company sells.
+Skills come back four times in this academy: here, inside your product's worker, shipped to customers over MCP (step 38), and as the heart of your moat (step 44). A founder who can write a skill that Claude picks at the right moment, and does the same way each time, can package expertise. That is what an AI-native services company sells.
 
 ## Why this technology for a startup: Agent Skills
 

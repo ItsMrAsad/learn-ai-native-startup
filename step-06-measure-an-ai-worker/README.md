@@ -21,7 +21,7 @@ A worker you can't measure is a worker you can't sell, price or improve. In this
 
 ## Why this step matters
 
-"It seems to work" is how founders end up with a product that is right 80 percent of the time and priced as if it were right every time. A golden set and a cost per job turn opinions into numbers you can defend to a customer, an investor and yourself. You will build on them in steps 13, 16, 23 and 31.
+"It seems to work" is how founders end up with a product that is right 80 percent of the time and priced as if it were right every time. A golden set and a cost per job turn opinions into numbers you can defend to a customer, an investor and yourself. You will build on them in steps 13, 16, 25 and 35.
 
 ## Why this technology for a startup: evaluation and cost per job
 

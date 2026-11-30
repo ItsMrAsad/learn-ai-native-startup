@@ -35,7 +35,7 @@ Follow the data-protection law where you and the people you talk to live. If you
 
 - Your anonymized notes, the tracker and the syntheses show the pattern of your evidence.
 - A grader may ask, on a private call, to see one interview's consent and raw notes, or one pilot's signed original. Keep them so you can.
-- Dates in Git (your commits) show when evidence arrived; targets committed before results (step 23's `metrics.md`) show you didn't move them.
+- Dates in Git (your commits) show when evidence arrived; targets committed before results (step 25's `metrics.md`) show you didn't move them.
 - Redacted agreements and invoices show commitments without exposing the people.
 
 ## Working with Claude Code or Codex

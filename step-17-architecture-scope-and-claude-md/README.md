@@ -4,6 +4,8 @@ Before Claude Code or Codex writes your product, you decide what it is. In this 
 
 > 🚀 **For your venture:** Ledger Desk's first slice is one month of books kept and closed for one small shop: transactions in, categorized, matched to the bank, exceptions chased, reports out, signed by the accountant. Not payroll, not tax returns, not a second country. Those wait for evidence.
 
+> ✨ **Your Universal AI Application:** write both channels into your architecture now: the standalone AI Worker that does the work (step 18) and the MCP connector and apps that bring it inside Claude and ChatGPT (steps 21 and 37). One worker, one set of rules, two doors. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
+
 **Time:** about 6 hours.
 
 ## Learn first
@@ -34,8 +36,9 @@ Two traps, both named in the playbook. **Agentic technical debt**: code written 
 
 In `venture/product/`:
 
-- `CLAUDE.md`, grown from step 16: the slice; the architecture (one Durable Object per conversation, one Workflow per business process, Neon for records, the company always from the signed-in user, side effects replay-safe); dependencies to avoid; trade-offs accepted; the commands to run; and a "never" list.
-- `spec.md`, one page for the slice: the job, the inputs, the tools, the approvals, the outputs, and at least eight failure cases (for Ledger Desk: a duplicate bank line, a refund, a missing receipt, a transaction in another currency, an owner who never answers, the accountant rejecting the close, a crash after posting, two messages at once).
+- `CLAUDE.md`, grown from step 16: the slice; the architecture as **one core with two faces** (the shared core: the tenant module, Neon for records, one Workflow per business process, the role contract and replay-safe side effects; face 1, the standalone worker with one Durable Object per conversation; face 2, the MCP connector and its apps from step 21, in the same Worker, calling the same core and never duplicating a rule); the company always from the signed-in user; dependencies to avoid; trade-offs accepted; the commands to run; and a "never" list.
+- `spec.md`, one page for the slice: the job, the inputs, the tools, the approvals (by signed link and on a screen in Claude or ChatGPT), the outputs, and at least eight failure cases (for Ledger Desk: a duplicate bank line, a refund, a missing receipt, a transaction in another currency, an owner who never answers, the accountant rejecting the close, a crash after posting, two messages at once).
+- `docs/architecture.md`: your product mapped onto the four layers of the [Universal AI Application architecture](../docs/universal-ai-application.md#the-architecture): which channels your customers use, what each face does, which tools, skills and rules form the core, how trust is checked on every call, and which accounts hold the data. Mark each part "slice" (built in the MVP) or "later", and name the step that builds it.
 - `docs/sessions/template.md` and `docs/sessions/log.md`: what each AI session starts with and records.
 
 In `venture/docs/`:
@@ -43,12 +46,27 @@ In `venture/docs/`:
 - `scope.md`: what the MVP does, what it deliberately does not, and the **evidence rule**: what a user must show (for example, three pilot customers asking unprompted) before something is added.
 - `data-permission.md`: what data the slice touches, and a redacted copy of each pilot customer's written permission to use it (or the request you sent, if it is pending).
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagram-two-faces-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="../assets/diagram-two-faces-light.png">
+  <img src="../assets/diagram-two-faces-light.png" alt="Customers reach one product from Claude, ChatGPT and other AI apps through MCP connectors and apps (face 2), or through the standalone AI Worker's links, email and your own site (face 1). Both faces call one shared core the founder owns: one tool layer, sign-in and tenant module, role contract, Neon with row-level security, Workflows and Queues, Durable Objects, skills, search by meaning, evals and the paid check." width="100%">
+</picture>
+
+The two faces sit on four layers you own. Your `architecture.md` fills in this diagram for your own product:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/diagram-universal-ai-app-architecture-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="../assets/diagram-universal-ai-app-architecture-light.png">
+  <img src="../assets/diagram-universal-ai-app-architecture-light.png" alt="The architecture of a Universal AI Application in five layers. At the top are the channels: Claude, ChatGPT, other MCP apps and plugins, which the host AI apps own, and your own channels: signed approval links, email, your site and API, and schedules. Below the ownership line everything is yours. Layer 1, the two faces: the MCP server with tools, resources, MCP App screens, long work and skills over MCP (steps 21 to 23 and 37 to 39), and the standalone AI Worker on Pi Durable with Workflows, Queues and schedules (steps 18, 19 and 29). Layer 2, the product core: one tool layer, skills, the role contract and approvals, search by meaning, the screens, the paid check and the model router. Layer 3, trust: Better Auth sign-in and roles, the tenant module, row-level security, the audit log, the security review and evals. Layer 4, data and infrastructure: Neon Postgres with pgvector, Durable Objects, Workflows and Queues, Cloudflare Workers, AI Gateway to any model, and Stripe." width="100%">
+</picture>
+
 ## Key concepts
 
 - **Complete slice**: One outcome a customer pays for, built end to end, rather than many outcomes built halfway.
 - **Architecture decision**: A choice about how the product is built, written down with its reason.
 - **Evidence rule**: The user evidence required before something is added to the scope.
 - **Failure case**: A situation the product must handle correctly, written before the code.
+- **Ownership line**: The boundary in the architecture between what the host AI apps own (the chat, the model) and what you own (everything from the faces down).
 - **Session log**: A record of each AI session: the goal, what changed, what was decided.
 
 ## Outline
@@ -90,6 +108,12 @@ Read venture/docs/idea-gate.md, solution-concept.md, expert-rules.md and review-
 Grow venture/product/CLAUDE.md with the architecture for the slice I chose: the patterns (one Durable Object per conversation, one Workflow per business process, Neon with forced row-level security for records, the company always from the signed-in user, side effects saved with api.memo before any outside call), the dependencies to avoid and why, the trade-offs I accept, the commands, and a "never" list. For each decision, give the reason in one line. Keep it under 120 lines; link to longer docs rather than growing it.
 ```
 
+Then map it onto the four layers:
+
+```text
+Read docs/universal-ai-application.md. Draft venture/product/docs/architecture.md for my product, following its four layers: the channels my customers use (which AI apps, which of my own channels), what each face does, the tools, skills and rules in the core, how trust is checked on every call, and which accounts hold the data. Mark each part "slice" or "later" and name the step that builds it. Flag anything that would put a rule only in one face, or a customer record only inside a chat. Show me the draft before you write it.
+```
+
 **4. Write the scope.**
 
 ```text
@@ -129,6 +153,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] This step's work is committed in `venture/`, with your notes in `step-17-architecture-scope-and-claude-md/NOTES.md`
 - [ ] No secrets, no real person's personal details and no customer data are committed
 - [ ] `venture/product/CLAUDE.md` records the architecture decisions with their reasons
+- [ ] `docs/architecture.md` maps the product onto the four layers, with both faces calling one core and each part marked slice or later
 - [ ] `scope.md` says what the MVP does and doesn't, with an evidence rule
 - [ ] One feature idea was refused because the scope's evidence rule was not met, with the reason in the decision log
 - [ ] `spec.md` has at least eight failure cases, written before any product code

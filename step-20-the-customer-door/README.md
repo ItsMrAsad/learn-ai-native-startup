@@ -4,6 +4,8 @@ Until now your worker served one test company. A real startup serves many compan
 
 > 🚀 **For your venture:** each shop is a company on Ledger Desk. Its owner invites their manager as a viewer and their accountant as a reviewer. Nobody at one shop can see another shop's books, however they ask, and neither can the worker acting for them.
 
+> ✨ **Your Universal AI Application:** the sign-in, roles and tenant walls you build here guard every channel at once: the standalone worker's approval links and API now, and the MCP connector and apps inside Claude and ChatGPT from step 21. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
+
 **Time:** about 10 hours.
 
 ## Learn first
@@ -25,11 +27,11 @@ A cross-company leak is the one mistake a multi-tenant startup can't apologize i
 ## Why this technology for a startup: Better Auth with organizations
 
 - **What it is.** An open-source TypeScript sign-in library that runs in your own Worker, stores its tables in your own Neon database, and, with its organization plugin, gives you companies, members, roles and invitations.
-- **Why a founder uses it.** Your customers are companies, not just people, and you own the sign-in, its data and its cost. Its single sign-on plugin is there when enterprise customers ask (step 42).
+- **Why a founder uses it.** Your customers are companies, not just people, and you own the sign-in, its data and its cost. Its single sign-on plugin is there when enterprise customers ask (step 46).
 - **What it solves.** Who is calling, for which company, with what right, on every request.
 - **Alternatives.** A hosted sign-in service such as Clerk or Auth0 (less to run, a monthly bill per user, your users in their database), or building sign-in yourself (don't).
 
-**In the Agent Factory Stack.** Better Auth guards every door from here on: the API and approval links now, the MCP connector in step 21, MCP Apps screens in step 33.
+**In the Agent Factory Stack.** Better Auth guards every door from here on: the API and approval links now, the MCP connector in step 21, its MCP App screens from step 22, and long work and confirmations in step 23.
 
 ## What you will learn
 
