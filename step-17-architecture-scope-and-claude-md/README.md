@@ -16,6 +16,10 @@ Before Claude Code or Codex writes your product, you decide what it is. In this 
 - [26.1 Why long sessions drift and bloat](https://agentfactory.panaversity.org/building-ai-workers/context-engineering/why-long-sessions-drift-and-bloat/). Why decisions live in files, not in a long chat.
 - [*The Founder's Playbook*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup), the MVP stage: defining your architecture before you build, and defining and enforcing your MVP scope.
 
+**Official docs:**
+
+- [Hexagonal architecture (ports and adapters)](https://alistair.cockburn.us/hexagonal-architecture/). Alistair Cockburn's original description of the pattern behind the system-of-record port.
+
 ## Why this step matters
 
 Claude Code or Codex builds whatever you ask, as fast as you ask. Without written architecture, each session makes its own choices and the product drifts. Without a written scope, every good idea gets built, and the MVP never ships. A complete slice, held to a scope, is what lets you put a real product in front of real users in weeks, not months.
@@ -36,9 +40,9 @@ Two traps, both named in the playbook. **Agentic technical debt**: code written 
 
 In `venture/product/`:
 
-- `CLAUDE.md`, grown from step 16: the slice; the architecture as **one core with two faces** (the shared core: the tenant module, Neon for records, one Workflow per business process, the role contract and replay-safe side effects; face 1, the standalone worker with one Durable Object per conversation; face 2, the MCP connector and its apps from step 21, in the same Worker, calling the same core and never duplicating a rule); the company always from the signed-in user; dependencies to avoid; trade-offs accepted; the commands to run; and a "never" list.
+- `CLAUDE.md`, grown from step 16: the slice; the architecture as **one core with two faces** (the shared core: the tenant module, Neon for records, one Workflow per business process, the role contract and replay-safe side effects; the **system-of-record port**, one interface in the core for the customer's own records (for Ledger Desk, the books: accounts, transactions, entries, documents, periods), so the tools never talk to a database or a vendor API directly and a customer on QuickBooks, Xero or your own ledger is served by the same tools; face 1, the standalone worker with one Durable Object per conversation; face 2, the MCP connector and its apps from step 21, in the same Worker, calling the same core and never duplicating a rule); the company always from the signed-in user; dependencies to avoid; trade-offs accepted; the commands to run; and a "never" list.
 - `spec.md`, one page for the slice: the job, the inputs, the tools, the approvals (by signed link and on a screen in Claude or ChatGPT), the outputs, and at least eight failure cases (for Ledger Desk: a duplicate bank line, a refund, a missing receipt, a transaction in another currency, an owner who never answers, the accountant rejecting the close, a crash after posting, two messages at once).
-- `docs/architecture.md`: your product mapped onto the four layers of the [Universal AI Application architecture](../docs/universal-ai-application.md#the-architecture): which channels your customers use, what each face does, which tools, skills and rules form the core, how trust is checked on every call, and which accounts hold the data. Mark each part "slice" (built in the MVP) or "later", and name the step that builds it.
+- `docs/architecture.md`: your product mapped onto the four layers of the [Universal AI Application architecture](../docs/universal-ai-application.md#the-architecture): which channels your customers use, what each face does, which tools, skills and rules form the core, how trust is checked on every call, and which accounts hold the data. Mark each part "slice" (built in the MVP) or "later", and name the step that builds it. Include the system-of-record port: its operations, which adapter serves the slice (your own Neon store) and which customer systems may come later.
 - `docs/sessions/template.md` and `docs/sessions/log.md`: what each AI session starts with and records.
 
 In `venture/docs/`:
@@ -57,7 +61,7 @@ The two faces sit on four layers you own. Your `architecture.md` fills in this d
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/diagram-universal-ai-app-architecture-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="../assets/diagram-universal-ai-app-architecture-light.png">
-  <img src="../assets/diagram-universal-ai-app-architecture-light.png" alt="The architecture of a Universal AI Application in five layers. At the top are the channels: Claude, ChatGPT, other MCP apps and plugins, which the host AI apps own, and your own channels: signed approval links, email, your site and API, and schedules. Below the ownership line everything is yours. Layer 1, the two faces: the MCP server with tools, resources, MCP App screens, long work and skills over MCP (steps 21 to 23 and 37 to 39), and the standalone AI Worker on Pi Durable with Workflows, Queues and schedules (steps 18, 19 and 29). Layer 2, the product core: one tool layer, skills, the role contract and approvals, search by meaning, the screens, the paid check and the model router. Layer 3, trust: Better Auth sign-in and roles, the tenant module, row-level security, the audit log, the security review and evals. Layer 4, data and infrastructure: Neon Postgres with pgvector, Durable Objects, Workflows and Queues, Cloudflare Workers, AI Gateway to any model, and Stripe." width="100%">
+  <img src="../assets/diagram-universal-ai-app-architecture-light.png" alt="The architecture of a Universal AI Application in five layers. At the top are the channels: Claude, ChatGPT, other MCP apps and plugins, which the host AI apps own, and your own channels: signed approval links, email, your site and API, and schedules. Below the ownership line everything is yours. Layer 1, the two faces: the MCP server with tools, resources, MCP App screens, long work and skills over MCP (steps 21 to 23 and 37 to 39), and the standalone AI Worker on Pi Durable with Workflows, Queues and schedules (steps 18, 19 and 29). Layer 2, the product core: one tool layer, a system-of-record port with swappable adapters such as your own store, QuickBooks or Xero, skills, the role contract and approvals, search by meaning, the screens, the paid check and the model router. Layer 3, trust: Better Auth sign-in and roles, the tenant module, row-level security, the audit log, the security review and evals. Layer 4, data and infrastructure: Neon Postgres with pgvector, Durable Objects, Workflows and Queues, Cloudflare Workers, AI Gateway to any model, and Stripe." width="100%">
 </picture>
 
 ## Key concepts
@@ -66,6 +70,7 @@ The two faces sit on four layers you own. Your `architecture.md` fills in this d
 - **Architecture decision**: A choice about how the product is built, written down with its reason.
 - **Evidence rule**: The user evidence required before something is added to the scope.
 - **Failure case**: A situation the product must handle correctly, written before the code.
+- **System-of-record port**: One interface in your core for the customer's own records, with swappable adapters behind it (your own database, QuickBooks, Xero, a CRM), chosen per company.
 - **Ownership line**: The boundary in the architecture between what the host AI apps own (the chat, the model) and what you own (everything from the faces down).
 - **Session log**: A record of each AI session: the goal, what changed, what was decided.
 
@@ -105,7 +110,7 @@ Read venture/docs/idea-gate.md, solution-concept.md, expert-rules.md and review-
 **3. Write the architecture.**
 
 ```text
-Grow venture/product/CLAUDE.md with the architecture for the slice I chose: the patterns (one Durable Object per conversation, one Workflow per business process, Neon with forced row-level security for records, the company always from the signed-in user, side effects saved with api.memo before any outside call), the dependencies to avoid and why, the trade-offs I accept, the commands, and a "never" list. For each decision, give the reason in one line. Keep it under 120 lines; link to longer docs rather than growing it.
+Grow venture/product/CLAUDE.md with the architecture for the slice I chose: the patterns (one Durable Object per conversation, one Workflow per business process, Neon with forced row-level security for records, the company always from the signed-in user, side effects saved with api.memo before any outside call, and a system-of-record port: one interface in src/ports/ for the customer's own records, with adapters behind it, so no tool reads or writes that data except through the port), the dependencies to avoid and why, the trade-offs I accept, the commands, and a "never" list. For each decision, give the reason in one line. Keep it under 120 lines; link to longer docs rather than growing it.
 ```
 
 Then map it onto the four layers:
@@ -154,6 +159,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] No secrets, no real person's personal details and no customer data are committed
 - [ ] `venture/product/CLAUDE.md` records the architecture decisions with their reasons
 - [ ] `docs/architecture.md` maps the product onto the four layers, with both faces calling one core and each part marked slice or later
+- [ ] The architecture defines a system-of-record port: its operations, the adapter for the slice, and the customer systems that could replace it later
 - [ ] `scope.md` says what the MVP does and doesn't, with an evidence rule
 - [ ] One feature idea was refused because the scope's evidence rule was not met, with the reason in the decision log
 - [ ] `spec.md` has at least eight failure cases, written before any product code

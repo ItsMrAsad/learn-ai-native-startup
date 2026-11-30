@@ -47,6 +47,7 @@ This worker is your product. Customers will trust it with their records and, thr
 In `venture/product/`:
 
 - The worker on Pi Durable, with the tools from `spec.md` (for Ledger Desk: `list_transactions`, `suggest_category`, `ask_owner`, `post_entries` and `request_approval`), its instructions kept as a versioned file, and structured outputs validated before use. Define each tool **once** in `venture/product/src/tools/` (name, description for the model, input schema, read-only or destructive annotation, the role it needs, and its code), so step 21 can expose the very same definitions over MCP without rewriting them.
+- The **system-of-record port** from step 17 in `venture/product/src/ports/` (for Ledger Desk, `LedgerPort`: list accounts, list transactions, post entries with an idempotency key, attach a document, close a period), with two adapters: `native-neon` (your own records in Neon) and `fake` (in memory, for tests). The tools call only the port. A **contract test suite** in `test/contract/` that every adapter must pass, so a later adapter (step 44) can't quietly behave differently. Which adapter a company uses comes from its settings, never from tool input.
 - One Durable Object per conversation, named `company:<companyId>:conversation:<conversationId>`, with the company taken from the caller (a fixed test company until step 20).
 - The worker's record in Neon (dev branch): assignments, steps, approvals and outcomes, with forced row-level security.
 - An approval that waits for the named reviewer through a signed, expiring link, with no code running while it waits, and handles approve, reject and expiry.
@@ -101,6 +102,12 @@ Read venture/product/spec.md and book lesson 33.6. Write failing tests in ventur
 Read book lesson 33.3 and the installed Pi Durable README. Build the worker in the steps the lesson shows, running the tests after each: the worker in a Durable Object named company:<companyId>:conversation:<conversationId>; the tools from spec.md, read-only ones first, each defined once in venture/product/src/tools/ (description, schema, annotation, role and code) so the MCP server can reuse them in step 21; post_entries saving its idempotency key with api.memo() before any outside call; the worker's record in Neon on the dev branch with forced row-level security. Use a fixed test company for now. Never change a test to make it pass; stop and tell me instead.
 ```
 
+Then put the customer's records behind the port:
+
+```text
+Read the system-of-record port in venture/product/CLAUDE.md and docs/architecture.md. Create the port in src/ports/ with its operations and types, a native-neon adapter (forced row-level security, as before) and an in-memory fake adapter. Write the contract tests in test/contract/ once and run them against both adapters. Change every tool so it calls the port only, never Neon directly, and choose the adapter per company from its settings. Show me the diff of one tool before and after.
+```
+
 **4. Build the approval.**
 
 ```text
@@ -125,6 +132,8 @@ Explain the worker we built as if to a non-technical co-founder: what happens, s
 
 ## Testing targets
 
+- The contract tests pass on both the native-neon and fake adapters, and no tool imports the database directly
+
 - Every failure case in the spec has a passing test, including the crash after a side effect
 - Fifty jobs priced and compared with step 13
 
@@ -140,6 +149,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The approval waits through a signed, expiring link, with tests for approve, reject and expiry
 - [ ] You checked the five mistakes of 33.8 yourself, not Claude, and `NOTES.md` records what you found
 - [ ] `cost-report.md` prices fifty jobs and compares them with step 13
+- [ ] Tools reach the customer's records only through the system-of-record port, with native-neon and fake adapters passing one contract test suite
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
 - [ ] Tagged `step-18-done` and pushed
 

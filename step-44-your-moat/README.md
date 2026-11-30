@@ -4,13 +4,18 @@ If a well-funded rival copied your product today, would your users stay? That is
 
 > 🚀 **For your venture:** a generic AI bookkeeper can categorize a coffee. Ledger Desk knows that a supplier's credit note in one format reverses last month's invoice, that a market stall's cash takings need a different close, and that one bank's feed duplicates refunds. Two hundred such cases, each from a real close, are what a copycat doesn't have.
 
-**Time:** about 10 hours.
+**Time:** about 13 hours.
 
 ## Learn first
 
 - [*The Founder's Playbook*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup), the Scale stage: turning domain expertise and institutional knowledge into AI context, compounding the data users generate, and creating workflow lock-in.
 - [36.6 From reasoning to code](https://agentfactory.panaversity.org/affordable-self-improving-ai-workers/the-self-improvement-platform/from-reasoning-to-code/). Expertise that becomes code is expertise a rival must rebuild.
 - [16.3 Writing a skill with the expert](https://agentfactory.panaversity.org/building-ai-workers/skills-and-plugins/writing-a-skill-with-the-expert/). Growing the skills of steps 4 and 38.
+
+**Official docs:**
+
+- [QuickBooks Online: get started](https://developer.intuit.com/app/developer/qbo/docs/get-started) and [sandbox companies](https://developer.intuit.com/app/developer/qbo/docs/develop/sandboxes). The API and test companies for your first external adapter.
+- [Xero: getting started](https://developer.xero.com/documentation/getting-started-guide/). A second accounting system to adapt to, with its own demo company.
 
 ## Why this step matters
 
@@ -26,6 +31,7 @@ Mistaking features for a moat. Anything you can describe in a feature list, a fu
 - Put the expert's knowledge into the product as skills and approved procedures
 - Feed users' accept and reject signals into learning
 - Audit your customers' integrations and switching cost
+- Serve your system-of-record port from a customer's own system, such as QuickBooks, with an adapter that passes the contract tests
 - Build one integration customers build on
 - Write a moat narrative that answers the copycat question
 
@@ -35,7 +41,8 @@ Mistaking features for a moat. Anything you can describe in a feature list, a fu
 - The expert's knowledge in the product: the skills of steps 4 and 38 grown with what the edge cases taught, and approved procedures the worker reads, each with its source.
 - Accept and reject signals: every correction a reviewer makes recorded with its reason, feeding the experience records of step 42.
 - `venture/docs/integration-audit.md`: what each customer has built on you (reports they rely on, processes that start from your events, people trained on your screens), what they depend on, and their switching cost, from your usage data and conversations.
-- One deep integration: a webhook, export or API that customers build on (for Ledger Desk, a webhook that tells a customer's accountant when a month is ready to sign), with documentation and tests.
+- **Your first external adapter**: the system-of-record port from step 18 served by the system your customers already use (for Ledger Desk, QuickBooks Online first, then Xero), built against the vendor's sandbox. Each company connects its own account with OAuth (tokens encrypted and refreshed, never in tool input); the adapter declares what the vendor can't do, respects its rate limits, retries safely without posting twice, and re-reads before acting, because the accountant may change records there directly. It passes the same contract tests as `native-neon`, and a company's adapter is switched in its settings with no tool changed. Customers keep their books where they are; your worker does the work in them.
+- One deep integration on your step 29 public API: a webhook, export or endpoint that customers build on (for Ledger Desk, a webhook that tells a customer's accountant when a month is ready to sign), with documentation and tests.
 - `venture/docs/moat.md`: one page answering, with evidence, "if a well-funded rival copied the product today, would your users stay?"
 
 ## Key concepts
@@ -52,8 +59,9 @@ Mistaking features for a moat. Anything you can describe in a feature list, a fu
 3. The expert's knowledge, in the product
 4. Signals from every review
 5. What customers build on you
-6. One integration to build on
-7. The moat narrative
+6. Your first external adapter
+7. One integration to build on
+8. The moat narrative
 
 ## Prerequisites
 
@@ -89,6 +97,12 @@ For every edge case the worker failed, propose the smallest addition to our skil
 From usage data and my notes on customer conversations (anonymized), draft venture/docs/integration-audit.md: what each customer segment has built on us, what they depend on, and their switching cost. Then help me spec one integration customers would build on, and build it with tests first: documented, versioned, signed where it sends events, and scoped to the customer's company.
 ```
 
+Then build your first external adapter:
+
+```text
+Read the vendor's developer docs for [QuickBooks Online, or the system most of my customers use] and my port in src/ports/ and test/contract/. In the vendor's sandbox, build an adapter for the port: OAuth per company (tokens encrypted, refreshed, never logged), its rate limits, safe retries that never post twice, a declared list of what it can't do, and a re-read before every write. Run the contract tests against it, and list every test it fails and why. Don't touch any tool. Then switch one made-up company to it in its settings and run a close end to end.
+```
+
 **5. The narrative.**
 
 ```text
@@ -105,6 +119,8 @@ Be the well-funded rival who has just copied our product. Tell me your plan to w
 
 ## Testing targets
 
+- The external adapter passes the same contract tests as `native-neon` in the vendor's sandbox, with any gaps declared
+
 - At least twenty edge cases in CI, with the worker's and a plain model's results compared
 - The integration's tests pass
 
@@ -120,6 +136,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `integration-audit.md` and one integration customers build on, documented and tested
 - [ ] `moat.md` answers the playbook's question with evidence: if a well-funded rival copied the product today, would your users stay?
 - [ ] Tenant isolation: the integration sends each company only its own events, signed, with a test
+- [ ] An external system-of-record adapter (for Ledger Desk, QuickBooks Online) passing the contract tests in the vendor's sandbox, switched per company with no tool changed
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
 - [ ] Tagged `step-44-done` and pushed
 

@@ -57,6 +57,9 @@ Use it to check your own readiness: for each skill, can you point to the work in
 | --- | --- |
 | Audit and pay down technical debt, with checks that block | 28 |
 | Run a worker platform: control plane, model routing by data class, role contracts in code | 29 |
+| Open a public API on the same tool layer: company API keys, an OpenAPI description, signed webhooks | 29, 44 |
+| Put the customer's records behind a system-of-record port, and serve it from the customer's own system with an adapter that passes the contract tests | 17, 18, 44 |
+| Choose a model by cost per successful job, putting an open-weight model on trial against a frontier model | 16, 29 |
 | Prove tenant isolation in every store, and delete a customer's data with proof | 30 |
 | Search by meaning with pgvector under row-level security, citing or abstaining | 31 |
 | Treat security and compliance as product work | 32 |
