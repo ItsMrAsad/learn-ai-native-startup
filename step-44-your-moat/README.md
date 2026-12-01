@@ -46,7 +46,7 @@ Mistaking features for a moat. Anything you can describe in a feature list, a fu
   - **What you mirror, and what you read live.** Write down the rule in `docs/architecture.md`: the vendor's records are the truth and are read live before any write; you keep in Neon only what your product needs to work and prove itself (your audit log of every action, the embeddings that step 31's search by meaning uses, with a source ID and a "last synced" time, and the golden-set fixtures). Refresh the mirror from the vendor's change notifications (webhooks or a change feed) plus a nightly check, and mark anything older than your limit as stale rather than answer from it.
   - **Going live takes more than a sandbox.** Intuit and Xero review an app before it gets production access or a marketplace listing, and the review can take weeks, so start it as soon as the adapter passes in the sandbox. Run the contract tests against the vendor's sandbox nightly or by hand, not on every push, because they need the network and count against its rate limits; the fake adapter keeps CI fast.
 - One deep integration on your step 29 public API: a webhook, export or endpoint that customers build on (for Ledger Desk, a webhook that tells a customer's accountant when a month is ready to sign), with documentation and tests.
-- `venture/docs/moat.md`: one page answering, with evidence, "if a well-funded rival copied the product today, would your users stay?", ending with your **pivot triggers** from the [Piggyback Protocol Pivot](../docs/piggyback-protocol-pivot.md#when-to-pivot): the evidence (validation across vendors, domain coverage, scale, incumbent pressure) that would move you from depending on a vendor's platform to your own channel and records, and where each stands today.
+- `venture/docs/moat.md`: one page answering, with evidence, "if a well-funded rival copied the product today, would your users stay?", ending with your **pivot triggers** from the [Piggyback Protocol Pivot](../docs/piggyback-protocol-pivot.md#when-to-pivot-and-whether-to): the evidence (validation across vendors, domain coverage, scale, incumbent pressure) that would move you from depending on a vendor's platform to your own channel and records, each as a measure with a threshold you set (for example direct-channel CAC against marketplace CAC, the share of revenue that depends on one incumbent, the cost of each adapter), where each stands today, and whether you pivot at all: staying the expert-in-the-middle is a valid answer.
 
 ## Key concepts
 
@@ -139,11 +139,11 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] An edge-case suite of at least twenty real scenarios, synthetic data only, run in CI, with a process for adding new ones
 - [ ] The expert's knowledge added as skills or procedures for each failed case, approved by the expert
 - [ ] `integration-audit.md` and one integration customers build on, documented and tested
-- [ ] `moat.md` answers the playbook's question with evidence: if a well-funded rival copied the product today, would your users stay? It ends with your pivot triggers and where each stands
+- [ ] `moat.md` answers the playbook's question with evidence: if a well-funded rival copied the product today, would your users stay? It ends with your pivot triggers as measures with your own thresholds, where each stands, and your decision whether to pivot at all
 - [ ] Tenant isolation: the integration sends each company only its own events, signed, with a test
 - [ ] An external DSoR adapter (for Ledger Desk, QuickBooks Online) passing the contract tests in the vendor's sandbox, switched per company with no tool changed
 - [ ] Tenant isolation: each company's vendor tokens stored under its own key and the cross-tenant suite passing against the external adapter
-- [ ] The mirror rule written in `docs/architecture.md`, and the vendor's production review started (or a date set to start it)
+- [ ] The mirror rule written in `docs/architecture.md`, and the vendor's production review and, where it runs one, its marketplace listing started (or a date set to start them)
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
 - [ ] Tagged `step-44-done` and pushed
 

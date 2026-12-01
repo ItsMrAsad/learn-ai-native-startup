@@ -1,6 +1,6 @@
 # The Universal AI Application: What It Is and How It Is Built
 
-This academy's main focus is building a **Universal AI Application**. This guide explains what that means, why it matters now, what you keep, how the architecture fits together, and which steps build each part. Read it before step 16, and come back to it whenever a step asks you to change the core or add a channel.
+This academy answers [three questions](../README.md#three-questions-one-academy): **What to build** (a Universal AI Application), **how to build it** (durable AI Workers, MCP Apps and the three governed systems of record) and **how to enter a market incumbents own** (the PPP strategy, the Piggyback Protocol Pivot). This guide answers the first two. This academy's main focus is building a **Universal AI Application**. This guide explains what that means, why it matters now, what you keep, how the architecture fits together, and which steps build each part. Read it before step 16, and come back to it whenever a step asks you to change the core or add a channel.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../assets/diagram-universal-ai-app-concept-dark.png">

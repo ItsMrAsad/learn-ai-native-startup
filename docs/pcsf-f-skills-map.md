@@ -2,6 +2,8 @@
 
 This academy, a structured venture-building academy for the AI Worker economy, prepares you for **Panaversity Certified Startup Founders Fundamentals (PCSF-F)**, a new Panaversity certification. It does not prepare you for any Claude certification. The exam's format, questions and passing mark are Panaversity's to define, and this page doesn't describe them. What it does is map the skills the academy practises, grouped into the seven proposed areas of PCSF-F (one per milestone), to the steps that practise each.
 
+The certification tests the academy's [three questions](../README.md#three-questions-one-academy): **What to build** (a Universal AI Application), **how to build it** (durable AI Workers, MCP Apps and the three governed systems of record) and **how to enter a market incumbents own** (the PPP strategy, the Piggyback Protocol Pivot), with entrepreneurship running through all three.
+
 Use it to check your own readiness: for each skill, can you point to the work in your fork that shows it?
 
 ## Area 1. Working with AI, skills and MCP as a founder (the Founder's Toolkit)
@@ -93,6 +95,7 @@ Use it to check your own readiness: for each skill, can you point to the work in
 | Build a financial model, and choose between bootstrapping and raising | 48 |
 | Tell the company's story from evidence | 49 |
 | Defend the whole company | 50 |
+| Answer the three questions for your own company, what you built, how and how you entered your market, with evidence | 50 |
 | Show with evidence that the product passes the five tests of a Universal AI Application | 50 |
 
 ---

@@ -7,7 +7,7 @@
 </picture>
 
 > [!IMPORTANT]
-> **The main focus: building a Universal AI Application.** This is not merely a program for building an AI-native startup. It teaches founders how to build companies that can participate in the emerging ecosystem of universal AI applications while retaining ownership of their business logic, knowledge, infrastructure and customer relationships. A **[Universal AI Application](#what-is-a-universal-ai-application)** is a product whose capabilities work wherever its customers work with AI: inside AI apps such as Claude and ChatGPT, and on its own. **The promise:** you build one product, a shared core you own with [two faces](#the-architecture-one-product-two-faces-one-core-you-own): a standalone AI Worker that does the work for your customers ([step 18](step-18-build-the-durable-worker/)), and MCP connectors and interactive apps that bring it inside Claude and ChatGPT ([steps 21 to 23](step-21-your-product-as-an-mcp-connector/), [33](step-33-every-client-every-release/) and [37 to 39](step-37-generative-ui/)). Under both faces sit [three governed records you own](#the-three-records-you-own-ksor-ssor-and-dsor): the **KSoR** knows, the **SSoR** tracks and the **DSoR** acts. **The AI apps become doors to your product, not landlords of it.**
+> **The main focus: building a Universal AI Application.** This is not merely a program for building an AI-native startup. It teaches founders how to build companies that can participate in the emerging ecosystem of universal AI applications while retaining ownership of their business logic, knowledge, infrastructure and customer relationships. A **[Universal AI Application](#what-is-a-universal-ai-application)** is a product whose capabilities work wherever its customers work with AI: inside AI apps such as Claude and ChatGPT, and on its own. **The promise:** you build one product, a shared core you own with [two faces](#the-architecture-one-product-two-faces-one-core-you-own): a standalone AI Worker that does the work for your customers ([step 18](step-18-build-the-durable-worker/)), and MCP connectors and interactive apps that bring it inside Claude and ChatGPT ([steps 21 to 23](step-21-your-product-as-an-mcp-connector/), [33](step-33-every-client-every-release/) and [37 to 39](step-37-generative-ui/)). Under both faces sit [three governed records you own](#the-three-records-you-own-ksor-ssor-and-dsor): the **KSoR** knows, the **SSoR** tracks and the **DSoR** acts. **The AI apps become doors to your product, not landlords of it.** The academy answers [three questions](#three-questions-one-academy): what to build, how to build it, and how to enter a market incumbents own.
 
 **A structured venture-building academy for the AI Worker economy, built on one idea: one human and AI can build a startup.** Your AI, [**Claude Code** or **Codex**](#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert), plays three roles: your **co-founder**, who challenges your thinking; your **developer**, who builds, tests and deploys; and your **domain expert**, who teaches you the field. You bring the judgment, the trust and the relationships, and you decide, approve and commit. Taken to its limit, this is the [one-person unicorn](docs/one-person-unicorn.md).
 
@@ -15,6 +15,70 @@ It is not merely an AI bootcamp that teaches tools: it is where you start a comp
 
 > [!IMPORTANT]
 > **📘 Built on Anthropic's [*The Founder's Playbook: Building an AI-Native Startup*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup).** The playbook is the academy's strategy: its four stages are our four stages, its exit criteria are our gates, and its warnings are the traps each step helps you avoid. Read it once before step 7, and reread each stage's section as you reach it. [docs/playbook-map.md](docs/playbook-map.md) shows where each part of it is practised.
+
+## Three questions, one academy
+
+> [!IMPORTANT]
+> **Every AI-native founder must answer three questions. This academy answers all three, and makes you prove each answer with your own company.**
+>
+> 1. **What should an AI-native startup build?** A **Universal AI Application**.
+> 2. **How should it build it?** With **durable AI Workers**, **MCP Apps** and the **three governed systems of record**: the KSoR knows, the SSoR tracks, the DSoR acts.
+> 3. **How does a new AI-native startup enter an established market dominated by incumbents?** **The PPP strategy**: the **Piggyback Protocol Pivot**.
+>
+> **The academy combines product architecture, engineering methodology, entrepreneurship and competitive market-entry strategy** in one program, carried through the four gated stages of the Founder's Playbook.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-three-questions-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/diagram-three-questions-light.png">
+  <img src="assets/diagram-three-questions-light.png" alt="Three questions every AI-native founder must answer, and the academy's answer to each. Question 1, what to build: a Universal AI Application, one product whose capabilities work inside Claude, ChatGPT and other AI apps and on its own, on a core you own (steps 17, 21 to 23, 37 to 39 and 50). Question 2, how to build it: durable AI Workers that do the work, MCP Apps that bring it into the chat, and three governed records you own, KSoR knows, SSoR tracks, DSoR acts (steps 8, 18, 19, 22, 31 and 44). Question 3, how to enter a market incumbents own: the PPP strategy, the Piggyback Protocol Pivot: reach customers through the platforms they already use, put one governed contract over the incumbents' systems with an expert AI Worker on top, and pivot to your own channel and records when the evidence says so (steps 7, 10, 40 and 44). Together they combine product architecture, engineering methodology, entrepreneurship and competitive market-entry strategy, carried through the Founder's Playbook's four stages, Idea, MVP, Launch and Scale." width="100%">
+</picture>
+
+Most programs answer one of these questions. A course on AI tools teaches you to build, but not what is worth building. A startup program teaches you to find a market, but not how to engineer a product that is safe to trust with a customer's money. Almost none teach how a two-person company gets past incumbents that already own the customers. A founder needs all three answers, and they depend on each other: the product you build decides how you can enter the market, and the way you enter decides what your product must connect to. That is why this academy teaches them together, on one venture.
+
+### 1. What to build: a Universal AI Application
+
+**The answer.** One product whose capabilities work wherever your customers work with AI, inside Claude, ChatGPT and other AI apps and on its own, while you keep ownership of the business logic, the knowledge, the infrastructure and the customer relationships. It has [two faces on one core you own](#the-architecture-one-product-two-faces-one-core-you-own): MCP connectors and apps for the AI apps, and a standalone AI Worker that does the work with nobody watching.
+
+**Why this answer.** Customers increasingly do their work by talking to an AI app. A classic SaaS app misses where the work now happens; a prompt or custom assistant inside one host owns almost nothing and can be copied overnight. A Universal AI Application is in both places and owns what makes the business valuable. **The AI apps become doors to your product, not landlords of it.**
+
+**What you prove.** By Demo Day your product passes [five tests](#what-is-a-universal-ai-application): it works where customers work, it works on its own, both faces share one core, you own it, and it is safe in every channel.
+
+**Where you build it.** Steps 17 (architecture), 21 to 23 (the MCP connector, its first app and long work in the chat), 33 (every client, every release), 37 to 39 (generative UI, Skills over MCP, plugins and directories) and 50 (Demo Day). In depth: [The Universal AI Application guide](docs/universal-ai-application.md).
+
+### 2. How to build it: durable AI Workers, MCP Apps and three governed records
+
+**The answer.** Three parts, built on [the Agent Factory stack](#tech-stack) and the book's architecture:
+
+- **Durable AI Workers** do the work: a worker that survives crashes, waits days for a person without paying for it, never repeats an action blindly, and hands fixed business processes to durable Workflows (steps 18 and 19), then improves under your control (steps 42 and 43).
+- **MCP Apps** bring the work into the chat: your product as a signed-in MCP connector with its own interactive screens, long work started and followed from the conversation, and generative UI that shows the screen a customer asks for (steps 21 to 23 and 37).
+- **Three governed systems of record** make it trustworthy: the **KSoR** knows (your expert's approved knowledge, cited or abstained, steps 8, 31 and 44), the **SSoR** tracks (an append-only case file for every matter, step 19), and the **DSoR** acts (the governed door to the customer's records, which checks identity, authority and rules and keeps the evidence, steps 17, 18 and 44). [The three records you own](#the-three-records-you-own-ksor-ssor-and-dsor) explains how they keep one authority per fact.
+
+**Why this answer.** A demo that answers questions is easy. A product a business trusts with its books, its customers or its money is not: it must survive failure, act only with authority, never post twice, cite its rules and show its evidence. That is engineering methodology, not prompting, and it is what separates a company from a prototype.
+
+**What you prove.** Failure tests written before code, a cross-tenant suite in every step from 20 on, door tests named after the DSoR specification's requirements, evals across Claude and ChatGPT on every release, and a worker that keeps working when you step away for a week (step 45).
+
+### 3. How to enter a market incumbents own: the PPP strategy
+
+**The answer: the PPP strategy.** The [Piggyback Protocol Pivot (PPP) strategy](docs/piggyback-protocol-pivot.md) is the academy's answer to the third question:
+
+- **Piggyback.** Reach customers through the platforms they already use, instead of asking them to come to you: the AI apps' directories, and the incumbents' own marketplaces, such as the QuickBooks, Xero or Shopify app stores.
+- **Protocol.** Put one governed contract over the incumbents' fragmented systems, your DSoR port with an adapter per vendor, with an **expert-in-the-middle** on top: an AI Worker that does the professional work inside the systems customers already trust.
+- **Pivot.** Move to your own direct channel and, where customers want them, your own records, but only when your measured triggers say it pays. Staying the expert-in-the-middle for good is a valid answer.
+
+**Why this answer.** A new company meets four obstacles at once in a mature market: customers are expensive to win, the domain is unfamiliar, every incumbent's system is different, and nobody trusts a newcomer with their records. Asking customers to abandon the software they run hits all four. PPP turns them around: start where customers already are, learn the domain from real work, earn trust with results, and grow your independence on evidence.
+
+**What you prove.** An entry route chosen with evidence (piggyback first or native first, step 7), confirmed at the Idea gate (step 15), the incumbents' APIs and marketplaces mapped (step 10), a marketplace tested as a channel with its cost per customer measured (step 40), and your first external adapter with pivot triggers you can measure (step 44).
+
+### Together: one venture, four disciplines
+
+| Discipline | The question it answers | Where it lives |
+| --- | --- | --- |
+| **Product architecture** | What to build | [The Universal AI Application](docs/universal-ai-application.md); steps 17, 21 to 23, 37 to 39 |
+| **Engineering methodology** | How to build it | [The three records](#the-three-records-you-own-ksor-ssor-and-dsor) and [the stack](#tech-stack); steps 8, 16 to 19, 24, 29 to 34, 42 to 44 |
+| **Entrepreneurship** | Whether anyone wants it, and how it pays | [The Founder's Playbook](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup)'s four gated stages; [*Sell the work, not the software*](#required-entrepreneurial-reading) |
+| **Competitive market-entry strategy** | How to get past the incumbents | [The PPP strategy](docs/piggyback-protocol-pivot.md); steps 7, 10, 15, 40, 44 |
+
+At Demo Day (step 50) you answer all three questions for your own company, with evidence.
 
 ## Why a venture-building academy
 
@@ -195,7 +259,7 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 | 5 | [`step-05-the-cloud-in-an-afternoon/`](step-05-the-cloud-in-an-afternoon/) | A Worker, a Durable Object and a Neon table only its own company can read; then clean up | Ch 19 | Ready to build |
 | 6 | [`step-06-measure-an-ai-worker/`](step-06-measure-an-ai-worker/) | A golden set, a judge, the cost of a call and a cheaper model compared. **Defence 1** | Ch 21, 24, 29, 32 | Ready to build |
 | **Stage 1: Idea** | | | | |
-| 7 | [`step-07-choose-your-vertical/`](step-07-choose-your-vertical/) | One body of work, screened with eight tests; work or software; the company repo |  | Ready to build |
+| 7 | [`step-07-choose-your-vertical/`](step-07-choose-your-vertical/) | One body of work, screened with eight tests; work or software; an entry route, piggyback first or native first; the company repo |  | Ready to build |
 | 8 | [`step-08-the-founding-pair/`](step-08-the-founding-pair/) | Expert and builder: who owns what, and the expert's judgment as approved rules in your knowledge record (KSoR, with ksor) | Ch 16, 35 | Ready to build |
 | 9 | [`step-09-a-problem-you-can-test/`](step-09-a-problem-you-can-test/) | Who has it, how often, how badly, what they do now; Claude argues against it |  | Ready to build |
 | 10 | [`step-10-market-and-competitors/`](step-10-market-and-competitors/) | Competitors by tier, the strongest case for each, a market size you can defend, trends |  | Ready to build |
@@ -235,7 +299,7 @@ Before the stages comes **the Founder's Toolkit** (steps 1 to 6): your workspace
 | **Stage 4: Scale** | | | | |
 | 42 | [`step-42-the-worker-that-learns/`](step-42-the-worker-that-learns/) | Experience records, memory that survives a change of model, dreaming, an evaluation gate, new procedures proposed to the KSoR as drafts | Ch 19, 24, 31, 36 | Ready to build |
 | 43 | [`step-43-releases-and-typed-tools/`](step-43-releases-and-typed-tools/) | Releases with a canary and a rollback, a learning budget, a repeated job turned into code | Ch 29, 36, 37 | Ready to build |
-| 44 | [`step-44-your-moat/`](step-44-your-moat/) | An edge-case suite as a map of your moat, the expert's knowledge in the product, one deep integration, your first external DSoR adapter (for example QuickBooks) | Ch 16, 36 | Ready to build |
+| 44 | [`step-44-your-moat/`](step-44-your-moat/) | An edge-case suite as a map of your moat, the expert's knowledge in the product, one deep integration, your first external DSoR adapter (for example QuickBooks) and its marketplace review, your pivot triggers | Ch 16, 36 | Ready to build |
 | 45 | [`step-45-the-company-runs-on-workers/`](step-45-the-company-runs-on-workers/) | A bottleneck map, your own operations handed to AI Workers, and a week you are away | Ch 34, 35 | Ready to build |
 | 46 | [`step-46-enterprise-ready/`](step-46-enterprise-ready/) | Documentation, support with response times, service levels you can enforce, a sandbox tenant | Ch 18, 19 | Ready to build |
 | 47 | [`step-47-build-go-to-market/`](step-47-build-go-to-market/) | Segments, messages for each audience, a sales playbook and a pipeline that runs on schedule |  | Ready to build |

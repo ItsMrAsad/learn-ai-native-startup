@@ -1,6 +1,6 @@
-# The Piggyback Protocol Pivot: Your Entry Strategy
+# The PPP Strategy: The Piggyback Protocol Pivot
 
-How a new AI-native company gets into a mature market that incumbents already own. The **Piggyback Protocol Pivot (PPP)** is this academy's market-entry strategy. It answers a question the [Universal AI Application guide](universal-ai-application.md) leaves open: **in what order** you reach your customers and own the relationship.
+How a new AI-native company gets into a mature market that incumbents already own. The **Piggyback Protocol Pivot (PPP)** is this academy's market-entry strategy, and its answer to the third of the [three questions every AI-native founder must answer](../README.md#three-questions-one-academy): after what to build (a Universal AI Application) and how to build it (durable AI Workers, MCP Apps and the three governed systems of record), **how does a new AI-native startup enter an established market dominated by incumbents?** It answers a question the [Universal AI Application guide](universal-ai-application.md) leaves open: **in what order** you reach your customers and own the relationship.
 
 ## The problem it solves
 
@@ -30,7 +30,7 @@ PPP is a choice of route, not a rule. Record your route in `venture/docs/vertica
 - **Piggyback first.** Your buyers' work already lives in a few incumbent systems that have stable APIs and busy marketplaces. Plan to work inside those systems: your worker does the work in the customer's own system, and you list where they shop for add-ons. Expect each vendor's app review to take weeks, so start it early.
 - **Native first.** No incumbent dominates, the work lives in spreadsheets, email or paper, or the incumbents' APIs can't do the job. Build your own records first (the native Neon adapter) and add adapters as customers ask.
 
-**Ledger Desk** builds native first in the MVP, because a sandbox and a vendor review shouldn't block the first pilot, and pilots can start from an export. It then piggybacks on QuickBooks Online and Xero in step 44, so customers keep their books where they are. A founder whose buyers all run one system can choose piggyback first and build that vendor's adapter as the first adapter in step 18, keeping every door test.
+**Ledger Desk** builds native first in the MVP, because a sandbox and a vendor review shouldn't block the first pilot, and pilots start from an import of what the shop's current system exports (step 26). It then piggybacks on QuickBooks Online and Xero in step 44, so customers keep their books where they are. A founder whose buyers all run one system can choose piggyback first and build that vendor's adapter as the first adapter in step 18, keeping every door test.
 
 ## Choosing a market for PPP
 
@@ -43,7 +43,9 @@ Four questions, asked in step 7 alongside the eight tests:
 
 Four yeses make piggyback first attractive. Mostly noes point to native first.
 
-## When to pivot
+## When to pivot, and whether to
+
+**The pivot is optional.** Its goal is independence and bargaining power, not replacing the incumbents. Many ventures will do best staying the expert-in-the-middle for good: doing the work inside the systems customers already run, while owning the core, the knowledge, the records of the work and a direct relationship with each customer. Building your own native platform (a full accounting ledger, say) brings maintenance, regulation and support you may never need. Pivot only when your own numbers say it pays.
 
 Pivot on data, not emotion. Write your triggers down in step 44 (`venture/docs/moat.md`) and check them at each review:
 
@@ -52,7 +54,26 @@ Pivot on data, not emotion. Write your triggers down in step 44 (`venture/docs/m
 - **Scale.** Enough customers that direct acquisition through your own channel pays back (step 40's CAC by channel).
 - **Pressure.** An incumbent copies your feature, changes its API terms or restricts its marketplace.
 
+Turn each trigger into a measure with a threshold you set for your venture (there are no universal targets), and record where it stands today:
+
+| Decision factor | Example measure |
+| --- | --- |
+| Customer acquisition | Direct-channel CAC compared with marketplace CAC (step 40) |
+| Platform dependency | Share of revenue that depends on one incumbent |
+| Domain expertise | Pass rate on held-out edge cases from real work (step 44) |
+| Integration cost | Monthly cost to maintain each vendor adapter |
+| Native demand | Customers who have asked, in writing, for your own records |
+| Financial viability | Contribution per customer after migration and infrastructure costs (step 35) |
+
 The pivot keeps the customer's choice. Some customers will want your native records; many will want to stay in the system they know. Because your tools call the port, not a vendor, both stay supported.
+
+## What the worker may learn, and what it may not
+
+The expert-in-the-middle grows more valuable as it learns, and that learning is part of your moat. But working inside a customer's system does not make what it sees there yours to reuse.
+
+- **A customer's records stay that customer's.** Their transactions, names, amounts and documents are confidential to their company. They live under that company's walls (step 30) and are deleted with it.
+- **Only general professional knowledge is shared.** A pattern seen across many customers (an edge case, a better procedure) can become shared knowledge only as a **draft** in your KSoR, written without any customer's details, and approved by your expert (step 42). Lessons stay inside the company they came from unless they are approved as shared.
+- **Your contract says so.** Tell customers what the worker learns from their work and what never leaves their company, in your terms and in your [privacy rules](privacy-and-evidence.md), and keep to it.
 
 ## Risks to manage
 
