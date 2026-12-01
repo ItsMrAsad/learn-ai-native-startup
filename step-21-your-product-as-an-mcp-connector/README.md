@@ -10,6 +10,8 @@ Your customers already work inside AI apps such as Claude and ChatGPT. In this s
 
 ## Learn first
 
+This step begins the academy's MCP and skills track (steps 21, 22, 23, 37, 38 and 39), which practises the first part of Part III of the book, [Chapters 12 to 20](https://agentfactory.panaversity.org/building-ai-workers/overview/): MCP and skills, in depth, as a distribution strategy.
+
 - [Chapter 17. Building connectors](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/overview/), all of it, above all [17.1 MCP in one picture](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/mcp-in-one-picture/), [17.2 A tool is its description](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/a-tool-is-its-description/), [17.4 Stateless servers](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/stateless-servers/) and [17.7 What if a record tells the AI what to do?](https://agentfactory.panaversity.org/building-ai-workers/connectors-and-mcp/untrusted-output/).
 - [Chapter 18. Securing connectors](https://agentfactory.panaversity.org/building-ai-workers/securing-connectors/overview/). OAuth sign-in for MCP with Better Auth, one company per request, and proving companies stay apart.
 - [Two ways customers use your product](https://agentfactory.panaversity.org/from-skills-to-income/two-ways-customers-use-your-product/) and [How it works on Claude and on OpenAI](https://agentfactory.panaversity.org/from-skills-to-income/how-it-works-on-claude-and-openai/). Why a connector is a sales channel, not only a feature.

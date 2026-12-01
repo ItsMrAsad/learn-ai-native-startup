@@ -46,7 +46,7 @@ A cross-company leak is the one mistake a multi-tenant startup can't apologize i
 In `venture/product/`:
 
 - Better Auth in the Worker, its tables in Neon, with email sign-in and the organization plugin: companies, members, roles **owner**, **reviewer** and **viewer**, and invitations.
-- A tenant module: one function that resolves the user, the company and the role from the session once per request, re-checks membership in the database, and sets the company on the database transaction. No tool, route or prompt takes a company ID as input.
+- A tenant module: one function that resolves the user, the company and the role from the session once per request, re-checks membership in the database, and sets the company on the database transaction. No tool, route or prompt takes a company ID as input. It is also the first check of your governed door (DSoR, step 18): from now on the door takes who is asking, for which company and in which role from this module, never from the agent or the command.
 - A role check in code before each tool and each Workflow start: a viewer can read, a reviewer can approve, an owner can invite and change settings.
 - The channels: the approval links from step 18 now require the named reviewer to be signed in to the right company, and a small API (`/api/v1/...`) for the slice.
 - The first cross-tenant tests, with two made-up companies.
@@ -125,6 +125,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] This step's work is committed in `venture/`, with your notes in `step-20-the-customer-door/NOTES.md`
 - [ ] No secrets, no real person's personal details and no customer data are committed
 - [ ] Better Auth with the organization plugin, with roles owner, reviewer and viewer and invitations
+- [ ] The governed door (DSoR) takes the person, company and role only from the tenant module, with a test that a command naming another company is refused
 - [ ] One tenant module resolves the company from the session; no route, tool or prompt takes a company ID
 - [ ] Every tool and process start checks the role in code
 - [ ] Tenant isolation: a document or request that names another company is refused, and a test proves it; a member of one company can't reach another's work through any route
