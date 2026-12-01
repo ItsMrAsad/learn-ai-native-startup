@@ -43,7 +43,7 @@ Letting Claude write the expert's rules. A model can produce twenty plausible ru
 - **How you decide.** Who decides what alone, what needs both, and how a disagreement is settled.
 - **Time and commitment.** The hours each gives, and what happens if that changes. (Equity and legal agreements are for a lawyer; note that you will need one.)
 
-`venture/ksor/`, your venture's **approved knowledge record**, created with `npx @panaversity/ksor@latest init ksor` (use npm, pnpm or bun, whichever you have): twenty rules of the work in `knowledge/rules/`, one Markdown document each, in the expert's words, each with a real (anonymized) example and a source (a standard, a law, a professional body's guidance, or the expert's experience, said so). Each document names its owner (the expert, by role, never by personal details), its audience and, once the expert has read it, the expert's approval. Until then it stays a draft, and `ksor build` reports it as not admitted to any machine surface, so it can never reach your AI Worker. `venture/ksor/instance.md` says what the record covers.
+`venture/ksor/`, your venture's **approved knowledge record**, created with `npx @panaversity/ksor@latest init ksor` (use npm, pnpm or bun, whichever you have): twenty rules of the work in `knowledge/rules/`, one Markdown document each, in the expert's words, each with a real (anonymized) example and a source (a standard, a law, a professional body's guidance, or the expert's experience, said so). Each document names its owner (the expert, by role, never by personal details), its audience and, once the expert has read it, the expert's approval. Until then it stays a draft, and `ksor build` reports it as not admitted to any machine surface, so it can never reach your AI Worker. `venture/ksor/instance.md` says what the record covers, and `venture/ksor/.ksor/governance.yaml` names the expert, by role (for example `human:expert`), as the owner and the only approval authority for `knowledge/rules/`, so `ksor build` refuses an approval from anyone else.
 
 `venture/docs/review-contract.md`, version 1: what a reviewer checks in the worker's output, which checks must pass, what they sign, and what happens when they reject it. The expert signs it (a solo founder's committed expert signs it).
 
@@ -91,7 +91,7 @@ Help us draft venture/docs/founders.md with the three sections in this step's RE
 **3. Capture the expert's rules.** In a session with the expert, go through the work one case at a time. For each decision they make, ask: what do you do, why, can you show me an example, and where does the rule come from? Take rough notes yourself.
 
 ```text
-If venture/ksor/ doesn't exist yet, create it with npx @panaversity/ksor@latest init ksor and read its AGENTS.md. Here are rough notes from a session with our expert: [paste]. Draft one document per rule in venture/ksor/knowledge/rules/, in the expert's words, with an anonymized example and its source, owned by the expert's role and left as drafts (no approval). Mark any rule that is only implied by the notes, and any example that could identify a real person or company. Don't add rules that aren't in the notes, and never write an approval yourself. Run ksor build and show me how many documents were admitted. List the questions the expert should answer to reach twenty.
+If venture/ksor/ doesn't exist yet, create it with npx @panaversity/ksor@latest init ksor and read its AGENTS.md. In .ksor/governance.yaml, make the expert's role (human:expert, no personal details) the owner and the only approval authority for knowledge/rules/. Here are rough notes from a session with our expert: [paste]. Draft one document per rule in venture/ksor/knowledge/rules/, in the expert's words, with an anonymized example and its source, owned by the expert's role and left as drafts (no approval). Mark any rule that is only implied by the notes, and any example that could identify a real person or company. Don't add rules that aren't in the notes, and never write an approval yourself. Run ksor build and show me how many documents were admitted. List the questions the expert should answer to reach twenty.
 ```
 
 Take the drafts back to the expert. They correct, add and approve each rule; only then is its approval recorded (by the expert, or by you on their written say-so, noted in `NOTES.md`). Run `ksor build` again and watch the admitted count rise to twenty.
@@ -119,7 +119,7 @@ Act as a neutral third co-founder for my partner and me. Ask each of us what we 
 ## Testing targets
 
 - Twenty rules, each with an example and a source, approved by the expert
-- `ksor build` admits all twenty, and admits nothing still in draft
+- `ksor build` admits all twenty, admits nothing still in draft, and refuses an approval from anyone but the expert's role
 - A review contract the expert has signed (a signature line with a date and role, no personal details)
 
 ## Submission checklist

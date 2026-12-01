@@ -74,7 +74,7 @@ The two faces sit on four layers you own. Your `architecture.md` fills in this d
 - **Evidence rule**: The user evidence required before something is added to the scope.
 - **Failure case**: A situation the product must handle correctly, written before the code.
 - **KSoR, SSoR and DSoR**: The book's three governed records: the approved knowledge (knows), the case files (tracks) and the governed door (acts).
-- **Governed door (DSoR)**: The only way to the customer's own records. Every action passes identity, authority, rules, approval and evidence, through one port with swappable adapters behind it (your own database, QuickBooks, Xero, a CRM), chosen per company.
+- **Governed door (DSoR)**: The only way to the customer's own records. Every action passes identity, authority, rules, approval and evidence, through one port with swappable adapters behind it (your own database, QuickBooks, Xero, a CRM; the DSoR specification calls them connectors), chosen per company.
 - **Ownership line**: The boundary in the architecture between what the host AI apps own (the chat, the model) and what you own (everything from the faces down).
 - **Session log**: A record of each AI session: the goal, what changed, what was decided.
 

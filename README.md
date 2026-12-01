@@ -135,9 +135,9 @@ A Universal AI Application is only as trustworthy as the records under it. This 
 
 | Record | Its verb | What it holds | What you use | Built in |
 | --- | --- | --- | --- | --- |
-| **KSoR**, the approved knowledge | knows | Your expert's rules, procedures, thresholds and definitions. Drafts never reach the worker, and every answer cites the document and version, or abstains | [ksor](https://github.com/panaversity/ksor), open source, from step 8 | Steps 8, 18, 31, 42, 44 |
+| **KSoR**, the approved knowledge | knows | Your expert's rules, procedures, thresholds and definitions. Drafts never reach the worker, and every answer cites the document and version, or abstains | [ksor](https://github.com/panaversity/ksor), open source, from step 8 | Steps 8, 18, 31, 33, 42, 44 |
 | **SSoR**, the case files | tracks | One append-only case file per matter: what happened, what was believed and why, with an origin on every claim and each decision recorded before its action | The [SSoR design](https://github.com/panaversity/ssor) (an idea, with no code yet), built small in your own database | Steps 19, 32, 42 |
-| **DSoR**, the governed door | acts | The only way to the customer's own records: identity, authority, rules and approval checked on every action, nothing done twice, evidence kept | The [DSoR specification](https://github.com/panaversity/dsor) (v1.4, with no reference code yet), behind a port with adapters for your Neon ledger, QuickBooks or Xero | Steps 17, 18, 20, 44 |
+| **DSoR**, the governed door | acts | The only way to the customer's own records: identity, authority, rules and approval checked on every action, nothing done twice, evidence kept | The [DSoR specification](https://github.com/panaversity/dsor) (v1.4, with no reference code yet), behind a port with adapters for your Neon ledger, QuickBooks or Xero | Steps 17, 18, 20, 32, 44 |
 
 One rule keeps them apart: **every fact has exactly one authority.** The KSoR says what the rule is, the DSoR says what is true now and what may be done, and the case file records the story with its evidence. A claim is not a fact, and memory only points to where to look. The [guide](docs/universal-ai-application.md#in-the-books-words-six-layers-three-records) maps each layer to its steps.
 
@@ -156,13 +156,13 @@ One rule keeps them apart: **every fact has exactly one authority.** The KSoR sa
 
 ## How long it takes
 
-About **445 hours of work**, plus the time real people take: interviews wait for their calendars, a pilot runs for weeks, and a channel needs a month of experiments. At ten hours a week, plan on about **a year**; at twenty, about **six to eight months**. Each step states its own time.
+About **450 hours of work**, plus the time real people take: interviews wait for their calendars, a pilot runs for weeks, and a channel needs a month of experiments. At ten hours a week, plan on about **a year**; at twenty, about **six to eight months**. Each step states its own time.
 
 | Part | Steps | Work | Waiting on people |
 | --- | --- | --- | --- |
 | The Founder's Toolkit | 1 to 6 | About 30 hours (less if you test out in Step 00) | An hour with your expert |
 | Idea | 7 to 15 | About 56 hours | Two to six weeks of interviews, five prototype sessions |
-| MVP | 16 to 27 | About 118 hours | A pilot of three to eight weeks |
+| MVP | 16 to 27 | About 121 hours | A pilot of three to eight weeks |
 | Launch | 28 to 41 | About 145 hours | Four to six weeks of channel experiments, directory review |
 | Scale | 42 to 50 | About 96 hours | A week away, Demo Day |
 
