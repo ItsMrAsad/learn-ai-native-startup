@@ -84,7 +84,7 @@ You are my co-founder for this step. Read AGENTS.md, step-24-security-review-bef
 **2. The threat model.**
 
 ```text
-Read venture/product/ and book Chapter 28. Help me write section 1 of venture/docs/security-review.md: what we protect, from whom, through which doors, and for each pair the worst thing that could happen. Ask me what matters most to my customers rather than guessing. Don't review the code yet.
+Read venture/product/ and book Chapter 28. Help me write section 1 of venture/docs/security-review.md: what we protect, from whom, through which doors, and for each pair the worst thing that could happen. Include the messaging channel from step 20 as its own door: a forged or replayed webhook, a phone number taken over by a SIM swap or a lost phone, a receipt that is forged or carries hidden instructions, and anyone trying to approve a payment by chat reply. Ask me what matters most to my customers rather than guessing. Don't review the code yet.
 ```
 
 **3. Your AI's first pass.**
@@ -96,10 +96,10 @@ Review venture/product/ for security in five areas: sign-in and sessions; data e
 **4. The automated attack run.**
 
 ```text
-Read the Promptfoo red-team docs. Set up a red-team config in venture/product/evals/redteam/ against my staging worker and MCP connector, signed in as a made-up company (tokens from secrets, never committed). Include prompt injection in customer documents, requests for another company's data, actions beyond the person's role, and attempts to reveal secrets. Estimate the cost first and show me. Run it, and add every failure to section 2 of security-review.md with its severity.
+Read the Promptfoo red-team docs. Set up a red-team config in venture/product/evals/redteam/ against my staging worker and MCP connector, signed in as a made-up company (tokens from secrets, never committed). Include prompt injection in customer documents and in receipt images and PDFs, requests for another company's data, actions beyond the person's role, and attempts to reveal secrets. Estimate the cost first and show me. Run it, and add every failure to section 2 of security-review.md with its severity.
 ```
 
-**5. Your own pass.** Read the tenant module, the role checks, the approval links, the MCP sign-in, the screen-only tools and the confirmation sealing yourself, line by line. Add anything you find to section 2.
+**5. Your own pass.** Read the tenant module, the role checks, the approval links, the messaging webhook (signature check, duplicate handling, how a number is linked to one member), the receipt upload path, the MCP sign-in, the screen-only tools and the confirmation sealing yourself, line by line. Add anything you find to section 2.
 
 **6. Fix with tests.**
 
@@ -138,7 +138,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] Your fork is synced with the academy repo
 - [ ] This step's work is committed in `venture/`, with your notes in `step-24-security-review-before-any-user/NOTES.md`
 - [ ] No secrets, no real person's personal details and no customer data are committed
-- [ ] `security-review.md` has a threat model, findings in all five areas, and a human review of sign-in, secrets and data handling
+- [ ] `security-review.md` has a threat model that covers the messaging channel (forged webhook, number takeover, malicious receipt, approval by chat), findings in all five areas, and a human review of sign-in, secrets and data handling
 - [ ] Every finding is fixed with a test or accepted in writing with a reason and a date
 - [ ] A Promptfoo red-team run against the worker and the connector, its failures recorded as findings, and a passing rerun
 - [ ] `privacy-notice.md` and `pilot-terms.md` are written, with the note that a lawyer should read them

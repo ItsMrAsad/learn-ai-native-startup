@@ -87,7 +87,7 @@ A learner's fork adds one `venture/` folder that evolves across the steps (`CLAU
 
 ### The steps
 
-The default venture is **Ledger Desk** (working name): bookkeeping and the monthly close for small businesses and retailers. Each step README has a `> 🚀 **For your venture:**` blockquote after the summary, with a Ledger Desk example.
+The default venture is **Ledger Desk** (working name): bookkeeping and the monthly close for small businesses and retailers. Ledger Desk has a **conversational interface** (Zia, 1 December 2026: running a company becomes as easy as talking to the worker on WhatsApp or similar apps): a WhatsApp channel in step 20 (Cloud API, number linked to one verified member by a one-time code, company and role from the link, approvals only by signed link, opt-in, 24-hour window and templates, Meta business verification); owners tell it an expense with a receipt photo and the worker records it (`record_expense`, step 18, receipts in R2 as evidence), and owners and managers ask financial questions answered from the books (`ask_books`, step 21: typed queries computed in code, cited, as-of dated, role-gated; charts in step 37). Each step README has a `> 🚀 **For your venture:**` blockquote after the summary, with a Ledger Desk example.
 
 0. `step-00-readiness-check`: founder checks and seven toolkit tests (not graded)
 

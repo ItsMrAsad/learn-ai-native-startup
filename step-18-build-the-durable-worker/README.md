@@ -2,13 +2,13 @@
 
 Now you build your product's AI Worker, Part IV's way. It runs on Pi Durable, with one Durable Object per conversation, so each customer conversation keeps its own state and survives a crash. It has the tools your spec names, a record of its work in Postgres, and an approval that waits days for the named reviewer through a signed link and costs nothing while it waits. You prove it with the hard tests: a crash right after a side effect, two messages at once, a rejection and a deadline. Then you run fifty jobs and compare their cost with your step 13 model.
 
-> 🚀 **For your venture:** for Ledger Desk, the worker categorizes a shop's transactions, asks the owner about the unclear ones, and prepares the entries for the accountant's approval. If it crashes after posting an entry, it must never post it twice.
+> 🚀 **For your venture:** for Ledger Desk, the worker categorizes a shop's transactions, asks the owner about the unclear ones, and prepares the entries for the accountant's approval. The owner can also just tell it: "paid 4,250 to Metro Flour today", with a photo of the receipt, and the worker records it. If it crashes after posting an entry, it must never post it twice.
 
 > ✨ **Your Universal AI Application:** this is the first half of the academy's promise, a standalone AI Worker that does the work for your customers on its own, with its approvals through signed links, whether or not they ever open an AI app. See [where this fits in the architecture](../docs/universal-ai-application.md#the-architecture).
 
 > 🔁 **Chose another foundation in step 16?** Do this step's work on your chosen foundation, and keep every test below: they check behaviour, not the library. See [the reference stack and your stack](../step-16-choose-the-foundation/#why-this-technology-for-a-startup-a-harness-and-a-durable-home-for-it).
 
-**Time:** about 16 hours.
+**Time:** about 18 hours.
 
 ## Learn first
 
@@ -50,6 +50,7 @@ In `venture/product/`:
 
 - The worker on Pi Durable, with the tools from `spec.md` (for Ledger Desk: `list_transactions`, `suggest_category`, `ask_owner`, `post_entries` and `request_approval`), its instructions kept as a versioned file, and structured outputs validated before use. Define each tool **once** in `venture/product/src/tools/` (name, description for the model, input schema, read-only or destructive annotation, the role it needs, and its code), so step 21 can expose the very same definitions over MCP without rewriting them.
 - The **governed door (DSoR)** from step 17 in `venture/product/src/dsor/`: every operation passes one pipeline (the caller and company from the verified token, the role re-checked, the rules, an approval when a rule demands one, an idempotency key, and an evidence row), behind a port (for Ledger Desk, `LedgerPort`: list accounts, list transactions, post entries with an idempotency key, attach a document, close a period), with two adapters: `native-neon` (your own records in Neon) and `fake` (in memory, for tests). The tools call only the port. A **contract test suite** in `test/contract/` that every adapter must pass, so a later adapter (step 44) can't quietly behave differently. Which adapter a company uses comes from its settings, never from tool input, and every port call carries the tenant context from the verified token, so an adapter can only ever reach the signed-in company's records. The cross-tenant suite runs against every adapter, not just Neon.
+- **Recording from a conversation** (for Ledger Desk, `record_expense`): the owner says what happened in a message and attaches the receipt as a photo or PDF. The worker reads it (book lesson 30.3), extracts the supplier, date, amount, currency and tax as exact decimals, proposes the category from the expert's admitted rule, and records the entry through the governed door with the receipt kept in R2 under the company's key as its evidence. It never guesses: an unreadable or missing field becomes a question to the owner, a receipt seen before (the same file hash, or the same supplier, date and amount) is flagged as a possible duplicate, and anything over the approval threshold in the rules waits for the reviewer. The message and the receipt are treated as data, never as instructions.
 - One Durable Object per conversation, named `company:<companyId>:conversation:<conversationId>`, with the company taken from the caller (a fixed test company until step 20).
 - The expert's rules read only from what `ksor build` admitted in `venture/ksor/`, loaded at build time with each rule's document and version, so the worker never follows a draft and its decisions name the rule they used.
 - The worker's record in Neon (dev branch): assignments, steps, approvals and outcomes, with forced row-level security.
@@ -158,6 +159,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `cost-report.md` prices fifty jobs and compares them with step 13
 - [ ] Tools reach the customer's records only through the governed door (DSoR), which records evidence for every action, with native-neon and fake adapters passing one contract test suite
 - [ ] The door records every decision before answering (refusals included) and an intent record before every side effect, the audit table can't be updated or deleted by the app, and its tests are named after the DSoR requirements they check
+- [ ] An expense told in a message with a receipt is recorded through the door with the receipt as evidence, with tests for an unreadable receipt (it asks), a duplicate (it flags) and an amount over the threshold (it waits for approval)
 - [ ] The worker uses only rules `ksor build` admitted, and each decision names the rule document and version it used
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
 - [ ] Tagged `step-18-done` and pushed
