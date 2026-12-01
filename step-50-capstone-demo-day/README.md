@@ -110,6 +110,8 @@ Rehearse Demo Day with me. Play a panel of a customer, an investor and a Panaver
 
 **7. Improve, check and commit.** Paste the [end-of-step prompt](../docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step) and let Claude improve the work in rounds. Then, in GitHub Desktop, read the whole diff (no secrets, no personal details, no customer data), commit it as `step-50: <what you did>`, tag it `step-50-done` in **History**, and click **Push origin**. Make sure the defence link is at the top of `NOTES.md` before you tag.
 
+> 🔀 **Next: your own company.** Built Ledger Desk? Your graded work is done, and the second half of the academy's structured way to your own AI-native startup starts here. Make a [Domain Switch Fork](../docs/domain-switch-fork.md) of this finished work and rewrite it into the domain you choose or the client problem you are solving: you keep the core and its tests, rewrite the domain layer with Claude Code or Codex, and redo the evidence with real people.
+
 ## Testing targets
 
 - The full test suite, the cross-tenant suite and the edge-case suite pass on the tagged commit
