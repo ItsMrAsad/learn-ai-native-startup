@@ -86,7 +86,7 @@ Use it to check your own readiness: for each skill, can you point to the work in
 | --- | --- |
 | Build memory, dreaming and an evaluation gate, with lessons kept inside each company | 42 |
 | Release learning safely with canaries and rollbacks, and turn reasoning into code | 43 |
-| Build and test a moat | 44 |
+| Build and test a moat, with pivot triggers from the Piggyback Protocol Pivot | 44 |
 | Run the company's own operations on AI Workers, and test a week away | 45 |
 | Prepare for enterprise customers | 46 |
 | Build a go-to-market function | 47 |

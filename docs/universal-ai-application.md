@@ -99,6 +99,7 @@ The top row is not code you write. It is where your customers already are.
 
 - **AI apps** (Claude, ChatGPT, any other app that speaks MCP, and Claude apps that install plugins). The host owns the chat and the model. Your product arrives as a connector, with screens.
 - **Your own channels**: signed approval links, email, your own site and API, and schedules that start work with nobody watching.
+- **Incumbents' marketplaces**, where your customers' existing systems sell add-ons (for example the QuickBooks, Xero or Shopify app stores). Reaching customers there first and becoming independent later is the [Piggyback Protocol Pivot](piggyback-protocol-pivot.md), the entry strategy this academy teaches.
 
 A new AI app that adopts MCP is a new door to the same product. You add a listing, not a rewrite.
 
