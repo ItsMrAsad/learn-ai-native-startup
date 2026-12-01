@@ -7,7 +7,7 @@
 </picture>
 
 > [!IMPORTANT]
-> **The main focus: building a Universal AI Application.** This is not merely a program for building an AI-native startup. It teaches founders how to build companies that can participate in the emerging ecosystem of universal AI applications while retaining ownership of their business logic, knowledge, infrastructure and customer relationships. A **[Universal AI Application](#what-is-a-universal-ai-application)** is a product whose capabilities work wherever its customers work with AI: inside AI apps such as Claude and ChatGPT, and on its own. **The promise:** you build one product, a shared core you own with [two faces](#the-architecture-one-product-two-faces-one-core-you-own): a standalone AI Worker that does the work for your customers ([step 18](step-18-build-the-durable-worker/)), and MCP connectors and interactive apps that bring it inside Claude and ChatGPT ([steps 21 to 23](step-21-your-product-as-an-mcp-connector/), [33](step-33-every-client-every-release/) and [37 to 39](step-37-generative-ui/)). Under both faces sit [three governed records you own](#the-three-records-you-own-ksor-ssor-and-dsor): the **KSoR** knows, the **SSoR** tracks and the **DSoR** acts. **The AI apps become doors to your product, not landlords of it.** The academy answers [three questions](#three-questions-one-academy): what to build, how to build it, and how to enter a market incumbents own.
+> **The main focus: building a Universal AI Application.** This is not merely a program for building an AI-native startup. It teaches founders how to build companies that can participate in the emerging ecosystem of universal AI applications while retaining ownership of their business logic, knowledge, infrastructure and customer relationships. A **[Universal AI Application](#what-is-a-universal-ai-application)** is a product whose capabilities work wherever its customers work with AI: inside AI apps such as Claude and ChatGPT, and on its own. **The promise:** you build one product, a shared core you own with [two faces](#the-architecture-one-product-two-faces-one-core-you-own): a standalone AI Worker that does the work for your customers ([step 18](step-18-build-the-durable-worker/)), and MCP connectors and interactive apps that bring it inside Claude and ChatGPT ([steps 21 to 23](step-21-your-product-as-an-mcp-connector/), [33](step-33-every-client-every-release/) and [37 to 39](step-37-generative-ui/)). Under both faces sit [three governed records you own](#the-three-records-you-own-ksor-ssor-and-dsor): the **KSoR** knows, the **SSoR** tracks and the **DSoR** acts. **The AI apps become doors to your product, not landlords of it.** The academy answers [three questions](#three-questions-one-academy): what to build, how to build it, and how to enter a market incumbents own. Together they are a roadmap for AI-native startups in 2027 and beyond.
 
 **A structured venture-building academy for the AI Worker economy, built on one idea: one human and AI can build a startup.** Your AI, [**Claude Code** or **Codex**](#one-human-and-ai-claude-code-or-codex-as-your-co-founder-developer-and-domain-expert), plays three roles: your **co-founder**, who challenges your thinking; your **developer**, who builds, tests and deploys; and your **domain expert**, who teaches you the field. You bring the judgment, the trust and the relationships, and you decide, approve and commit. Taken to its limit, this is the [one-person unicorn](docs/one-person-unicorn.md).
 
@@ -25,7 +25,7 @@ It is not merely an AI bootcamp that teaches tools: it is where you start a comp
 > 2. **How should it build it?** With **durable AI Workers**, **MCP Apps** and the **three governed systems of record**: the KSoR knows, the SSoR tracks, the DSoR acts.
 > 3. **How does a new AI-native startup enter an established market dominated by incumbents?** **The PPP strategy**: the **Piggyback Protocol Pivot**.
 >
-> **The academy combines product architecture, engineering methodology, entrepreneurship and competitive market-entry strategy** in one program, carried through the four gated stages of the Founder's Playbook.
+> **The academy combines product architecture, engineering methodology, entrepreneurship and competitive market-entry strategy** in one program, carried through the four gated stages of the Founder's Playbook. **Together, the three answers are a roadmap for AI-native startups in 2027 and beyond.**
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/diagram-three-questions-dark.png">
@@ -69,7 +69,9 @@ Most programs answer one of these questions. A course on AI tools teaches you to
 
 **What you prove.** An entry route chosen with evidence (piggyback first or native first, step 7), confirmed at the Idea gate (step 15), the incumbents' APIs and marketplaces mapped (step 10), a marketplace tested as a channel with its cost per customer measured (step 40), and your first external adapter with pivot triggers you can measure (step 44).
 
-### Together: one venture, four disciplines
+### Together: a roadmap for AI-native startups, 2027 and beyond
+
+The three answers are not three separate courses. They are one roadmap for founding an AI-native startup in 2027 and the years after: build a Universal AI Application, build it with durable AI Workers, MCP Apps and three governed records, and enter your market with the PPP strategy. The academy combines the four disciplines that roadmap needs, on one venture:
 
 | Discipline | The question it answers | Where it lives |
 | --- | --- | --- |
@@ -78,7 +80,7 @@ Most programs answer one of these questions. A course on AI tools teaches you to
 | **Entrepreneurship** | Whether anyone wants it, and how it pays | [The Founder's Playbook](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup)'s four gated stages; [*Sell the work, not the software*](#required-entrepreneurial-reading) |
 | **Competitive market-entry strategy** | How to get past the incumbents | [The PPP strategy](docs/piggyback-protocol-pivot.md); steps 7, 10, 15, 40, 44 |
 
-At Demo Day (step 50) you answer all three questions for your own company, with evidence.
+At Demo Day (step 50) you answer all three questions for your own company, with evidence: your own roadmap, proven.
 
 ## Why a venture-building academy
 
