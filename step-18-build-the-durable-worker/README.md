@@ -21,6 +21,8 @@ Now you build your product's AI Worker, Part IV's way. It runs on Pi Durable, wi
 
 - [Pi harness on Cloudflare](https://developers.cloudflare.com/agents/harnesses/pi/). The harness you build on.
 - [Durable Objects](https://developers.cloudflare.com/durable-objects/). One object per conversation.
+- [DSoR: start here](https://github.com/panaversity/dsor/blob/main/docs/learn/start-here.md) and [its learning path](https://github.com/panaversity/dsor/blob/main/docs/learn/learning-path.md). Fifteen minutes on what the governed door is for, then the five stages you build part of in this step.
+- [DSoR: the command pipeline](https://github.com/panaversity/dsor/blob/main/specs/dsor/03-execution.md#21-command-pipeline). The order every command passes through, and why the decision and the intent are written before anything happens.
 
 ## Why this step matters
 
@@ -47,8 +49,9 @@ This worker is your product. Customers will trust it with their records and, thr
 In `venture/product/`:
 
 - The worker on Pi Durable, with the tools from `spec.md` (for Ledger Desk: `list_transactions`, `suggest_category`, `ask_owner`, `post_entries` and `request_approval`), its instructions kept as a versioned file, and structured outputs validated before use. Define each tool **once** in `venture/product/src/tools/` (name, description for the model, input schema, read-only or destructive annotation, the role it needs, and its code), so step 21 can expose the very same definitions over MCP without rewriting them.
-- The **system-of-record port** from step 17 in `venture/product/src/ports/` (for Ledger Desk, `LedgerPort`: list accounts, list transactions, post entries with an idempotency key, attach a document, close a period), with two adapters: `native-neon` (your own records in Neon) and `fake` (in memory, for tests). The tools call only the port. A **contract test suite** in `test/contract/` that every adapter must pass, so a later adapter (step 44) can't quietly behave differently. Which adapter a company uses comes from its settings, never from tool input, and every port call carries the tenant context from the verified token, so an adapter can only ever reach the signed-in company's records. The cross-tenant suite runs against every adapter, not just Neon.
+- The **governed door (DSoR)** from step 17 in `venture/product/src/dsor/`: every operation passes one pipeline (the caller and company from the verified token, the role re-checked, the rules, an approval when a rule demands one, an idempotency key, and an evidence row), behind a port (for Ledger Desk, `LedgerPort`: list accounts, list transactions, post entries with an idempotency key, attach a document, close a period), with two adapters: `native-neon` (your own records in Neon) and `fake` (in memory, for tests). The tools call only the port. A **contract test suite** in `test/contract/` that every adapter must pass, so a later adapter (step 44) can't quietly behave differently. Which adapter a company uses comes from its settings, never from tool input, and every port call carries the tenant context from the verified token, so an adapter can only ever reach the signed-in company's records. The cross-tenant suite runs against every adapter, not just Neon.
 - One Durable Object per conversation, named `company:<companyId>:conversation:<conversationId>`, with the company taken from the caller (a fixed test company until step 20).
+- The expert's rules read only from what `ksor build` admitted in `venture/ksor/`, loaded at build time with each rule's document and version, so the worker never follows a draft and its decisions name the rule they used.
 - The worker's record in Neon (dev branch): assignments, steps, approvals and outcomes, with forced row-level security.
 - An approval that waits for the named reviewer through a signed, expiring link, with no code running while it waits, and handles approve, reject and expiry.
 - The hard tests, from recorded model answers: a crash right after `post_entries`, two messages at once in one conversation, a rejection, a deadline passed.
@@ -61,6 +64,7 @@ In `venture/product/`:
 - **Idempotency key**: A key saved with `api.memo()` before an outside call, so a repeated call is recognized.
 - **Signed link**: A link that proves who may approve, and expires.
 - **Hibernation**: The object sleeps while it waits, and costs nothing.
+- **Governed door (DSoR)**: The one path to the customer's records, which checks every action and keeps its evidence.
 
 ## Outline
 
@@ -102,10 +106,10 @@ Read venture/product/spec.md and book lesson 33.6. Write failing tests in ventur
 Read book lesson 33.3 and the installed Pi Durable README. Build the worker in the steps the lesson shows, running the tests after each: the worker in a Durable Object named company:<companyId>:conversation:<conversationId>; the tools from spec.md, read-only ones first, each defined once in venture/product/src/tools/ (description, schema, annotation, role and code) so the MCP server can reuse them in step 21; post_entries saving its idempotency key with api.memo() before any outside call; the worker's record in Neon on the dev branch with forced row-level security. Use a fixed test company for now. Never change a test to make it pass; stop and tell me instead.
 ```
 
-Then put the customer's records behind the port:
+Then put the customer's records behind the governed door:
 
 ```text
-Read the system-of-record port in venture/product/CLAUDE.md and docs/architecture.md. Create the port in src/ports/ with its operations and types, a native-neon adapter (forced row-level security, as before) and an in-memory fake adapter. Write the contract tests in test/contract/ once and run them against both adapters. Change every tool so it calls the port only, never Neon directly, and choose the adapter per company from its settings. Every port call takes the tenant context from the verified token, never a company ID from tool input, and the cross-tenant tests run against both adapters. Show me the diff of one tool before and after.
+Read the governed door (DSoR) in venture/product/CLAUDE.md and docs/architecture.md, and section 21 of the DSoR specification (the command pipeline). Create the door in src/dsor/: record the decision before answering, a refusal included; write an intent record before any side effect; report OUTCOME_UNKNOWN, never success or failure, when the outcome can't be known; keep money as exact decimals with a currency; name each door test after the DSoR requirement it checks. Each operation runs identity, authority (re-checked in the database), the rules, an approval when needed, the idempotency key and an evidence row, then calls the port, with its operations and types, a native-neon adapter (forced row-level security, as before) and an in-memory fake adapter. Write the contract tests in test/contract/ once and run them against both adapters. Change every tool so it calls the port only, never Neon directly, and choose the adapter per company from its settings. Every port call takes the tenant context from the verified token, never a company ID from tool input, and the cross-tenant tests run against both adapters. Show me the diff of one tool before and after.
 ```
 
 **4. Build the approval.**
@@ -150,7 +154,9 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] The approval waits through a signed, expiring link, with tests for approve, reject and expiry
 - [ ] You checked the five mistakes of 33.8 yourself, not Claude, and `NOTES.md` records what you found
 - [ ] `cost-report.md` prices fifty jobs and compares them with step 13
-- [ ] Tools reach the customer's records only through the system-of-record port, with native-neon and fake adapters passing one contract test suite
+- [ ] Tools reach the customer's records only through the governed door (DSoR), which records evidence for every action, with native-neon and fake adapters passing one contract test suite
+- [ ] The door records every decision before answering (refusals included) and an intent record before every side effect, the audit table can't be updated or deleted by the app, and its tests are named after the DSoR requirements they check
+- [ ] The worker uses only rules `ksor build` admitted, and each decision names the rule document and version it used
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
 - [ ] Tagged `step-18-done` and pushed
 

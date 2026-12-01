@@ -34,7 +34,7 @@ Use it to check your own readiness: for each skill, can you point to the work in
 | --- | --- |
 | Choose a foundation (the open stack, the OpenAI Agents SDK or Claude Managed Agents) with numbers | 16 |
 | Define a complete slice, architecture and scope, and enforce the scope | 17 |
-| Design a Universal AI Application: map the product onto the four layers, with both faces on one core you own | 17, 21, 39 |
+| Design a Universal AI Application: map the product onto the four layers and the book's six, with both faces on one core you own | 17, 21, 39 |
 | Build a durable worker that never repeats a side effect and waits for people for free | 18 |
 | Run business processes as Workflows, with web events, schedules and an outbox | 19 |
 | Build multi-tenant sign-in with companies and roles, the company always from the signed-in user | 20 |
@@ -58,7 +58,9 @@ Use it to check your own readiness: for each skill, can you point to the work in
 | Audit and pay down technical debt, with checks that block | 28 |
 | Run a worker platform: control plane, model routing by data class, role contracts in code | 29 |
 | Open a public API on the same tool layer: company API keys, an OpenAPI description, signed webhooks | 29, 44 |
-| Put the customer's records behind a system-of-record port, and serve it from the customer's own system with an adapter that passes the contract tests | 17, 18, 44 |
+| Keep the expert's knowledge in an approved knowledge record (KSoR) with ksor, so only approved rules reach the worker, cited by document and version | 8, 18, 31, 44 |
+| Keep one case file (SSoR) per matter that the worker resumes from and an auditor replays | 19, 32 |
+| Put the customer's records behind a governed door (DSoR) that checks every action and keeps its evidence, and serve it from the customer's own system with an adapter that passes the contract tests | 17, 18, 44 |
 | Choose a model by cost per successful job, putting an open-weight model on trial against a frontier model | 16, 29 |
 | Prove tenant isolation in every store, and delete a customer's data with proof | 30 |
 | Search by meaning with pgvector under row-level security, citing or abstaining | 31 |

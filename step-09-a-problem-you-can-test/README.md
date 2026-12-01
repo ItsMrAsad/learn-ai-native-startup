@@ -77,7 +77,7 @@ Here is my problem statement: [paste]. Create venture/docs/problem.md with it as
 **4. Find the riskiest assumptions.**
 
 ```text
-List every assumption my idea depends on, from the problem statement, venture/docs/vertical-decision.md and expert-rules.md. Then help me pick the three that would end the idea if false. For each, write what would have to be true, the interview question that would test it (about the last time it happened, never about the future), and what I will do if it is false. Add them to problem.md.
+List every assumption my idea depends on, from the problem statement, venture/docs/vertical-decision.md and the expert's rules in venture/ksor/knowledge/rules/. Then help me pick the three that would end the idea if false. For each, write what would have to be true, the interview question that would test it (about the last time it happened, never about the future), and what I will do if it is false. Add them to problem.md.
 ```
 
 **5. Hear the case against.**

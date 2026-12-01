@@ -44,6 +44,7 @@ In `venture/product/`:
 - An `experience` table: per finished assignment, the inputs, the worker's output, what a person accepted or corrected, cost and correlation ID, under row-level security.
 - A `memory` table with pgvector: each lesson with its text, embedding, scope (one company, or shared across companies only after explicit approval), provenance (the experience it came from), version and status; search that filters by company before similarity, always.
 - A `Dream` Workflow, scheduled weekly per company, on the cheapest model that passes a qualifying eval, that reads that company's recent experience and writes candidate lessons, each with its evidence, to a candidates table. It never writes memory.
+- A way of working that recurs across case files (step 19) may be proposed as a **draft** document in your KSoR (`venture/ksor/`), with the matters it came from as evidence. Only the expert's approval admits it; the worker never approves its own procedure.
 - An evaluation gate in Promptfoo: each candidate run on held-out cases from that company's golden set, code checks first, then a model-graded check by a judge model different from the one that proposed it, with a pass bar written in advance.
 - Tests, including that a lesson from company A never reaches company B's memory or search results.
 
