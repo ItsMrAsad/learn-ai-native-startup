@@ -47,7 +47,8 @@ The Panaversity AI Method, local first, with a human in the loop: a fork cloned 
 
 | Area | Choice |
 | --- | --- |
-| Language | TypeScript (strict mode), Node 24, Vitest |
+| Language | TypeScript (strict mode), Node 24, Vitest. The default everywhere: the work is harness engineering, not model engineering |
+| Schemas and validation | Zod 4: one schema for every tool input, output, structured result and API body, giving the TypeScript type, the runtime check and the JSON Schema |
 | Harness and runtime | Pi Durable in Cloudflare Durable Objects, one object per conversation (Part IV, Chapter 33), pinned to `agents` 0.34.x and `@earendil-works/pi-durable` 1.6.x as Chapter 32 pins them |
 | Business processes | Cloudflare Workflows, with Queues and Cron Triggers (Chapter 34) |
 | Model access | Any model through Cloudflare AI Gateway, Claude by default, routed by activity and data class (Chapters 32 and 35) |
