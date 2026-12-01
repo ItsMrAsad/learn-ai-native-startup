@@ -16,6 +16,8 @@ It is not merely an AI bootcamp that teaches tools: it is where you start a comp
 > [!IMPORTANT]
 > **📘 Built on Anthropic's [*The Founder's Playbook: Building an AI-Native Startup*](https://claude.com/resources/guides/the-founders-playbook-building-an-ai-native-startup).** The playbook is the academy's strategy: its four stages are our four stages, its exit criteria are our gates, and its warnings are the traps each step helps you avoid. Read it once before step 7, and reread each stage's section as you reach it. [docs/playbook-map.md](docs/playbook-map.md) shows where each part of it is practised.
 
+> 🏁 **Joining today?** Fork this repo, then follow [Your first day](#your-first-day-from-fork-to-your-first-step): six short steps from fork to your first committed step, and [the rhythm](#the-rhythm-of-every-step) you repeat in every step after it.
+
 ## Three questions, one academy
 
 > [!IMPORTANT]
@@ -369,6 +371,38 @@ The **Universal AI Application stack**: the Agent Factory Stack (TypeScript, Clo
 ## Getting started
 
 Start with **Step 00: Are You Ready? Readiness Check**. It tells you whether to do the Founder's Toolkit or skip it. You need a computer you can install software on and a Claude plan that includes Claude Code or a ChatGPT plan that includes Codex; the toolkit walks you through everything else (GitHub Desktop, Node.js, Cloudflare and Neon with spending notifications set first, Stripe in test mode, and a model key with a spending limit). Unlike the other bootcamps, this one will cost some money once real users arrive: a domain, model calls and, at launch, probably a paid Cloudflare plan. [docs/costs.md](docs/costs.md) lists what you pay for and the limits to set first.
+
+### Your first day: from fork to your first step
+
+Everything in this academy happens in **your own copy of this repo**. You never work in this repository itself, and nothing you write here is lost when the academy is updated. Your first day, in order:
+
+1. **Create the accounts you need on day one.** A [GitHub](https://github.com/signup) account, and a Claude plan that includes Claude Code or a ChatGPT plan that includes Codex. Cloud, database, model and payment accounts come later, in the steps that use them, each with a spending limit set first.
+2. **Fork this repo.** Click **Fork** at the top of this page and choose your own account. If your company's strategy should stay private, make a private copy instead and add the grader as a collaborator ([SUBMITTING.md, section 1](SUBMITTING.md#1-fork-the-repository)). A founding pair makes **one** fork between them.
+3. **Clone your fork** in [GitHub Desktop](https://desktop.github.com/download/): **File → Clone Repository**, pick `<your-username>/learn-ai-native-startup`, and choose **For my own purposes** ([section 2](SUBMITTING.md#2-clone-your-fork)).
+4. **Open the folder in Claude Code or Codex.** Claude Code is the **Code** tab of the Claude desktop app; Codex is the Codex app. Either one reads the repo's `AGENTS.md` (Claude Code through `CLAUDE.md`), which tells it never to commit or push and never to write a real person's or customer's details into a file.
+5. **Do Step 00, the readiness check.** It takes an hour or two, isn't graded, and ends with your fork set up, your four founder checks answered and a decision: start at step 1 (the Founder's Toolkit) or test out and start at step 7.
+6. **Commit, tag and push your first step yourself** in GitHub Desktop (`step-00-done`). From here on, every step ends the same way.
+
+Then work through the steps **in order**, one at a time, following the [roadmap](#roadmap). Each step builds on the last: your company lives in one `venture/` folder that grows from step 1 to step 50, and each step's tag is the snapshot the grader reads.
+
+### The rhythm of every step
+
+Every step from 1 to 50 follows the same routine, so after the first few it becomes habit:
+
+| | What you do | Where |
+| --- | --- | --- |
+| 1 | **Sync your fork** to pick up academy updates: **Sync fork → Update branch** on GitHub, then **Fetch origin** and **Pull origin** | GitHub and GitHub Desktop |
+| 2 | **Read the step's README**: the summary, the 🚀 note for your venture, and **Learn first** (the book lessons and docs it needs) | GitHub or your editor |
+| 3 | **Start a new session for the step** and write your "Done when" sentence at the top of the step's `NOTES.md` | Claude Code or Codex |
+| 4 | **Paste the step's prompts in order.** Each asks Claude Code or Codex to plan or explain before it changes anything; you read the plan, answer its questions and approve | Claude Code or Codex |
+| 5 | **Do the work only you can do**: talk to real people, decide, sign off. A step that needs real conversations can't be finished by AI alone | Outside the screen |
+| 6 | **Talk it through with your co-founder**: argue the step's main decision with it, one question at a time, and record what you decide in `venture/docs/decision-log.md` | Claude Code or Codex |
+| 7 | **Improve, check and commit**: paste the [end-of-step prompt](docs/panaversity-ai-method.md#a-prompt-for-the-end-of-each-step), run the step's tests, go through its **Submission checklist**, then read the whole diff and commit | Claude Code or Codex, then GitHub Desktop |
+| 8 | **Tag and push**: tag the last commit `step-NN-done` in **History** (right-click, **Create Tag…**) and click **Push origin** | GitHub Desktop |
+
+At the end of each milestone (steps 6, 15, 24, 27, 34, 41 and 50) you also record a short project defence ([SUBMITTING.md, section 10](SUBMITTING.md#10-defend-your-project)). When you are ready to be graded, submit your fork once through the form ([section 8](SUBMITTING.md#8-submit-your-work)).
+
+> 🛠️ **Joining as an FDE?** Fork and work the same way. For your venture, take a real problem you could solve for a client (with client data kept out of the repo, and a private copy if the client asks), or build the default venture, Ledger Desk, and use the table in [For Forward Deployed Engineers](#for-forward-deployed-engineers) to see which steps matter most for your work.
 
 ### How we work: local first, human in the loop
 

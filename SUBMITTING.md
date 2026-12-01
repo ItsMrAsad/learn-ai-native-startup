@@ -54,6 +54,7 @@ To avoid merge conflicts, don't edit the academy's own files (`README.md`, `AGEN
 
 - Start with the readiness check in [`step-00-readiness-check/`](step-00-readiness-check/). It isn't graded, and it tells you whether to do the Founder's Toolkit (steps 1 to 6) or start at step 7.
 - **One company, one codebase.** Unlike the other Panaversity bootcamps, you don't copy your code into each step's folder. Your company's documents, evidence and product live in one `venture/` folder that grows step by step, and each step's `step-NN-done` tag is the snapshot the grader checks out. Each step folder holds that step's `NOTES.md`, screenshots and defence link.
+- Follow [the rhythm of every step](README.md#the-rhythm-of-every-step): sync, read, a new session, the prompts, the real-world work, talk it through, improve and check, then commit, tag and push.
 - Commit often, with clear messages, in GitHub Desktop. Claude doesn't commit for you, so every commit is one you have read.
 - **Waiting on people.** While you wait for interviews (step 12) or pilot cycles (step 26), you may start the next step's work, but you may not tag a gate step (15, 27, 41 or 50) until its evidence is in.
 
