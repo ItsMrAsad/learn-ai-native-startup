@@ -158,13 +158,14 @@ On accounts you control: Neon Postgres with pgvector for records, memory and sea
 
 This is the academy's **reference stack** for a Universal AI Application: one language (TypeScript), one codebase, one Cloudflare Worker, and open standards at every door. It is a recommended default, not a rule. You may swap any part for a reason you write down in `venture/docs/decision-log.md`, and graders grade what your product does, never which library you chose.
 
-### Five rules behind the choices
+### Six rules behind the choices
 
 1. **Open standards at every door.** Use only standard MCP and MCP Apps features, so the same server works in Claude, ChatGPT and the next AI app. Where a host has its own extras, keep a standard fallback.
 2. **One language, one deploy.** Both faces, the core and the screens are TypeScript in one Worker, so a rule is written once and a fix reaches every channel. TypeScript is the default because a Universal AI Application puts existing models to work, which is harness engineering, not model engineering; Python is for training models, which the academy doesn't do ([why](https://agentfactory.panaversity.org/building-ai-workers/overview/#why-typescript-is-the-default-language)).
 3. **Records in Postgres, under row-level security.** Customer records, memory, search, usage and the audit log live in one database you control, where the database itself keeps companies apart.
 4. **Every model through one gateway.** No part of the product is locked to one model provider, though a switch is proven by the evals, not assumed.
 5. **Measured before it is trusted.** Vitest proves the code; Promptfoo measures the AI's behaviour. Checks by code come first and a model judge only where code can't decide, and the golden sets stay plain files you own.
+6. **Architecture is the control.** Your co-founder writes most of the code, at a speed no one person can read line by line, so you govern the shape of the product instead. Write down the few boundaries every change must stay inside, such as "only the DSoR door writes to a customer's system" and "no tool takes a company ID as input", in `ARCHITECTURE.md`, and add a check that fails any change that crosses one. You own those rules: your co-founder may propose a change to a rule, but never in the same change as the code the rule governs ([why](https://agentfactory.panaversity.org/building-ai-workers/code-review/architecture-is-the-control/)).
 
 ### The stack, layer by layer
 
