@@ -151,6 +151,7 @@ Step 00 isn't graded, but every later step builds on it.
 - [ ] Your fork is cloned and opened in Claude Code or Codex, which never commits or pushes
 - [ ] `NOTES.md` answers the four founder checks: weekly hours, monthly budget, venture, and partner or expert (roles only, no personal details)
 - [ ] `NOTES.md` records each toolkit test you took and says whether you start at step 1 or step 7
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-00-done` and pushed
 
 ## References

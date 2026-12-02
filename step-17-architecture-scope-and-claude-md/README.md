@@ -169,6 +169,7 @@ Submit through your **fork**, following [SUBMITTING.md](../SUBMITTING.md). ⛔ D
 - [ ] `spec.md` has at least eight failure cases, written before any product code
 - [ ] `data-permission.md` lists the data the slice touches, with pilot customers' written permission (redacted) or the pending requests
 - [ ] `NOTES.md` starts with your "Done when" sentence, and records what you did, your Gilsdorf grades with their evidence, and what you would do differently
+- [ ] **[Reflection](../docs/take-charge-of-your-own-learning.md#after-each-step-reflect):** `NOTES.md` ends with three lines in your own words: what you learned, what was hard and how you got past it, and what you will learn next on your own
 - [ ] Tagged `step-17-done` and pushed
 
 ## References

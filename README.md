@@ -105,6 +105,16 @@ Courses on AI tools teach you to build. A venture-building academy makes you bui
 - **A structured way to your own startup.** You learn every stage on one guided venture, Ledger Desk, then rewrite your finished company into your own domain or a client's problem with a [Domain Switch Fork](docs/domain-switch-fork.md). The structure carries over: the same stages, gates, tests and governed core, now in your market.
 - **Everything else a founder needs.** Choosing a vertical, working as a founding pair, getting paid, being found in the Claude and ChatGPT directories, running in production and building a go-to-market function are taught in the academy itself, with official documentation where the book does not cover them.
 
+## Desired outcomes
+
+The book and all four Panaversity programs share four [desired outcomes](docs/desired-outcomes.md), modelled on Singapore's [Desired Outcomes of Education](https://www.moe.gov.sg/education-in-sg/desired-outcomes). You should finish as **a self-directed learner**, **a confident AI-native professional**, **a builder who contributes** and **a responsible steward of AI**. In this academy, that means you can: found and run an AI-native company with real customers, as one person or a founding pair, with AI as the workforce. [Desired outcomes](docs/desired-outcomes.md) shows how this academy builds each one, and where this academy sits among the others.
+
+## Take charge of your own learning
+
+The first desired outcome is the one the others rest on: becoming a **self-directed learner**, someone who takes responsibility for their own learning, and who is curious, reflective and persevering in the lifelong pursuit of learning, driven by passion and purpose. AI tools change every few months, so the skill that lasts is teaching yourself the next one.
+
+In every step you set your own goal, make the AI explain its work instead of just doing it, find answers yourself when you are stuck, and end with three reflection lines in `NOTES.md`: what you learned, what was hard and how you got past it, and what you will learn next on your own. **[Take charge of your own learning](docs/take-charge-of-your-own-learning.md)** shows how, with a prompt for each. Hold yourself to one rule: if you can't explain what you submit, you haven't learned it yet.
+
 ## Who it is for
 
 - **Anyone who wants to found an AI-native startup.** You don't need to have done another Panaversity bootcamp or to read the book first: this academy teaches everything it uses. If you have never written code, the first milestone, **the Founder's Toolkit**, teaches you to direct Claude Code from a spec and tests, run a small AI Worker, deploy to the cloud and measure what a worker costs. Be ready for it to take longer than its estimate: Claude writes the code, but you must understand enough to check it, including background work, database transactions, sign-in and security. Founding with a partner who builds, and retaking Step 00's build tests before step 16, is the safer route.
