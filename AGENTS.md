@@ -82,7 +82,7 @@ The startup is multi-tenant from its first pilot, with Better Auth companies and
 ├── LICENSE                   # MIT
 ├── .gitignore
 ├── assets/                   # hero, Panaversity AI Method diagrams and step diagrams (two faces, long work in the chat, generative UI, distribution), light and dark PNGs from assets/src/*.svg
-├── docs/                     # panaversity-ai-method.md, desired-outcomes.md (the four shared outcomes and this program's stage), take-charge-of-your-own-learning.md (how to be a self-directed learner, linked from the README, the method page and every step's Reflection item), privacy-and-evidence.md, costs.md, quratulain-zero-cost-ai-workflow.md (the Quratulain Zero-Cost AI Workflow, the same in all four programs apart from its last section, "In this bootcamp" or "In this academy"; change them together), playbook-map.md, pcsf-f-skills-map.md, founding-across-borders.md, one-person-unicorn.md, universal-ai-application.md, piggyback-protocol-pivot.md
+├── docs/                     # panaversity-ai-method.md, desired-outcomes.md (the four shared outcomes and this program's stage), take-charge-of-your-own-learning.md (how to be a self-directed learner, linked from the README, the method page and every step's Reflection item), privacy-and-evidence.md, costs.md, quratulain-zero-cost-ai-workflow.md (the Quratulain Zero-Cost AI Workflow, written for this program only: it covers how to reach zero cost here and never mentions the other Panaversity programs), playbook-map.md, pcsf-f-skills-map.md, founding-across-borders.md, one-person-unicorn.md, universal-ai-application.md, piggyback-protocol-pivot.md
 └── step-NN-<name>/README.md  # one folder per step
 ```
 

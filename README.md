@@ -439,7 +439,7 @@ This academy follows the **Panaversity AI Method** ([How the Panaversity team wo
 - [The Panaversity AI Method](docs/panaversity-ai-method.md): how you work in every step
 - [Privacy and evidence](docs/privacy-and-evidence.md): the rules for real people's data, and proving your evidence is real
 - [Costs](docs/costs.md): what you pay for, the limits to set first, and cleanup
-- [The Quratulain Zero-Cost AI Workflow](docs/quratulain-zero-cost-ai-workflow.md): how to build for $0 with Codex on ChatGPT's free plan and a free AI API, using the habits of the first learner to complete a Panaversity bootcamp for $0
+- [The Quratulain Zero-Cost AI Workflow](docs/quratulain-zero-cost-ai-workflow.md): how to build for $0 with Codex on ChatGPT's free plan and a free AI API
 - [The Universal AI Application](docs/universal-ai-application.md): what it is, why it matters now, what you own, the architecture layer by layer, one request traced through it and the steps that build each part
 - [The Domain Switch Fork](docs/domain-switch-fork.md): after step 50, turn your finished Ledger Desk into your own company or a client's solution: what you keep, rewrite and redo, the domains you can choose and the types of problem you can solve
 - [The Piggyback Protocol Pivot](docs/piggyback-protocol-pivot.md): the entry strategy, piggyback on incumbents' platforms, standardize behind one contract, pivot to independence on evidence
