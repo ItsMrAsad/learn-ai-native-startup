@@ -91,7 +91,7 @@ One page to come back to each week. Each class's full section says what to do; t
 | [13. Your product as an MCP connector](#class-13-your-product-as-an-mcp-connector) | 21 | `step-21-done` | — |
 | [14. Your first MCP App, and long work in the chat](#class-14-your-first-mcp-app-and-long-work-in-the-chat) | 22, 23 | `step-22-done`, `step-23-done` | — |
 | [15. A security review before any user](#class-15-a-security-review-before-any-user) | 24 | `step-24-done` | AI-free challenge, **defence** |
-| [16. Measure before launch, then first users](#class-16-measure-before-launch-then-first-users) | 25, 26 | `step-25-done`, `step-26-done` | client role-play |
+| [16. Measure before launch, then first users](#class-16-measure-before-launch-then-first-users) | 25, 26 | `step-25-done`, `step-26-done` | client role-play, two meetings or more |
 | [17. The PMF verdict](#class-17-the-pmf-verdict) | 27 | `step-27-done` | **MVP gate**, AI-free challenge, **defence** |
 | [18. Pay down the debt, and the worker platform](#class-18-pay-down-the-debt-and-the-worker-platform) | 28, 29 | `step-28-done`, `step-29-done` | two meetings or more |
 | [19. Tenant walls, deletion, and search by meaning](#class-19-tenant-walls-deletion-and-search-by-meaning) | 30, 31 | `step-30-done`, `step-31-done` | — |
@@ -99,11 +99,11 @@ One page to come back to each week. Each class's full section says what to do; t
 | [21. Production ready](#class-21-production-ready) | 34 | `step-34-done` | AI-free challenge, **defence** |
 | [22. Know your numbers, and get paid](#class-22-know-your-numbers-and-get-paid) | 35, 36 | `step-35-done`, `step-36-done` | client role-play |
 | [23. Generative UI, and Skills over MCP](#class-23-generative-ui-and-skills-over-mcp) | 37, 38 | `step-37-done`, `step-38-done` | — |
-| [24. Plugins and the directories, and a repeatable channel](#class-24-plugins-and-the-directories-and-a-repeatable-channel) | 39, 40 | `step-39-done`, `step-40-done` | client role-play |
+| [24. Plugins and the directories, and a repeatable channel](#class-24-plugins-and-the-directories-and-a-repeatable-channel) | 39, 40 | `step-39-done`, `step-40-done` | client role-play, two meetings or more |
 | [25. The founder operating system, and the Launch gate](#class-25-the-founder-operating-system-and-the-launch-gate) | 41 | `step-41-done` | **Launch gate**, AI-free challenge, **defence** |
 | [26. The worker that learns](#class-26-the-worker-that-learns) | 42, 43 | `step-42-done`, `step-43-done` | — |
 | [27. Your moat](#class-27-your-moat) | 44 | `step-44-done` | — |
-| [28. The company runs on workers, and enterprise ready](#class-28-the-company-runs-on-workers-and-enterprise-ready) | 45, 46 | `step-45-done`, `step-46-done` | client role-play |
+| [28. The company runs on workers, and enterprise ready](#class-28-the-company-runs-on-workers-and-enterprise-ready) | 45, 46 | `step-45-done`, `step-46-done` | client role-play, two meetings or more |
 | [29. Build go-to-market, and the financial model](#class-29-build-go-to-market-and-the-financial-model) | 47, 48 | `step-47-done`, `step-48-done` | — |
 | [30. The company story, and Demo Day](#class-30-the-company-story-and-demo-day) | 49, 50 | `step-49-done`, `step-50-done` | **Scale gate**, AI-free challenge, **defence**, two meetings or more |
 | [31. Get ready for PCSF-F](#class-31-get-ready-for-pcsf-f) | 51, 52, 53 | `step-51-done`, `step-52-done`, `step-53-done` | two meetings or more |
@@ -1131,6 +1131,8 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 **Description:** Before your first user arrives, you decide what success would look like, so you can't fool yourself afterwards. For Ledger Desk, "activated" might mean a shop's first month closed and signed, and a false positive is twenty sign-ups that never connect a bank feed. You write the targets, add usage rows with one correlation ID per job, and ready the Sean Ellis survey. Then real customers use your product. You deploy to production on your own accounts and run a pilot with at least two shops, so the walls between tenants are tested for real, each with a named sponsor and a contract of success. You rehearse that contract conversation in class, then hold it for real. The pilot runs for weeks, at home: you read each week's feedback before your AI does, and log each iteration cycle. What you learn to check: the targets are committed before the first user's numbers exist.
 
+**How many meetings:** Plan two meetings, at least. The first covers step 25 and step 26 up to the contract of success, rehearsed in the room and then agreed with each sponsor. The second, after your first two or three iteration cycles (two to four weeks later), reads the weekly reports together, checks both pilot companies against your step 25 targets, and plans the remaining cycles. The pilot itself runs at home, three to eight weeks in all.
+
 **Main decisions in this class:** step 25, the targets that would show real fit, and what a false positive looks like (before the build); step 26, each pilot's contract of success (before the build).
 
 **In class:** Step 25 instructions 1 to 3: start the session, write the targets and the false positives (your decision, committed before any user arrives), then usage rows and correlation IDs; step 26 instructions 1 to 3: deploy to production, and the contract of success, after the sponsor rehearsal (role-play).
@@ -1407,6 +1409,8 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 
 **Description:** Customers find tools for their AI apps in the apps' own directories. An accountant searching for "month-end close" finds Ledger Desk, adds it, signs in and is asked to pay before their first close: the door is free, the work is paid for on your server. You prepare four related but different deliverables, a plugin, a Claude connector listing, a ChatGPT app submission and direct install by URL, and take one customer through end to end. Then the Launch stage asks for growth that comes through a channel. You rehearse a first sales conversation with a classmate, choose one channel from what your interviews and pilot told you, and run it as experiments over the following weeks, with your AI running the outreach on a schedule. What you learn to check: one channel, measured, before five channels at once.
 
+**How many meetings:** Plan two meetings, at least. The first covers step 39 and starts step 40: your channel decision written in the room and the first experiment launched. The second, after two or three weeks of experiments, reads your funnel and the cost of acquiring a customer together and decides what to run next. The experiments finish at home, four to six weeks in all.
+
 **Main decisions in this class:** step 39, which directories you submit to, and what stays free (before the build); step 40, the one channel (before the build).
 
 **In class:** Step 39 instructions 1 and 2: start the session, which directories and what stays free (your decision, written first), and build the plugin; step 40 instructions 1 to 3: choose the channel (your decision, written after the sales role-play) and plan three experiments.
@@ -1542,6 +1546,8 @@ Every class uses Claude Code or Codex (or the free route). A defence mark means 
 **Deliverables:** `venture/docs/operations/bottleneck-map.md`, two internal workers on your platform (for example support triage and renewal tracking) with role contracts and escalation paths, and `venture/docs/operations/week-away.md`, tagged `step-45-done` once the week is logged; `venture/docs/enterprise/gap-analysis.md`, product documentation in `venture/docs/product/`, `venture/docs/enterprise/support-playbook.md` and `service-levels.md`, SSO and a sandbox tenant in `venture/product/`, tagged `step-46-done`.
 
 **Description:** The Scale stage's exit test is a company that keeps working without its founder in the loop. You find everything that still runs through you and hand at least two of your own operations to AI Workers on your own platform, for Ledger Desk support triage and renewal tracking, each with a role contract and an escalation path. Then you test it for real: a week away, and a log of what stalled. Your company proves its own product by depending on it. In the second half, larger customers buy differently: an accounting firm with forty clients asks for SSO, a 99.5 percent service level, a named support contact, documentation and a sandbox. You rehearse their procurement call with a classmate, then build what three target accounts would need. What you learn to check: a worker that hands everything back to you isn't running the company.
+
+**How many meetings:** Plan two meetings. The first covers step 45 up to the bottleneck map and your internal workers, and fixes the dates of the week away with your pilot customers. The second, after the week away, reads your stall log together and starts step 46's enterprise gaps with the procurement role-play.
 
 **Main decisions in this class:** step 45, which two operations you hand to workers (after the evidence); step 46, which enterprise gaps you close first (after the evidence).
 
