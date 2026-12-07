@@ -51,7 +51,7 @@ The Panaversity AI Method, local first, with a human in the loop: a fork cloned 
 | --- | --- |
 | Language | TypeScript (strict mode), Node 24, Vitest. The default everywhere: the work is harness engineering, not model engineering |
 | Schemas and validation | Zod 4: one schema for every tool input, output, structured result and API body, giving the TypeScript type, the runtime check and the JSON Schema |
-| Harness and runtime | Pi Durable in Cloudflare Durable Objects, one object per conversation (Part IV, Chapter 33), pinned to `agents` 0.34.x and `@earendil-works/pi-durable` 1.6.x as Chapter 32 pins them |
+| Harness and runtime | Pi Durable in Cloudflare Durable Objects, one object per conversation (Part IV, Chapter 33), pinned to `agents` 0.35.x with `@earendil-works/pi-durable` and `@earendil-works/pi-ai` 1.8.x, the latest pairing (checked 7 December 2026: `agents` 0.35.0 is the first release that supports Pi 1.8; 0.34.x supports Pi 1.6 only). Pi 1.8's SQLite storage migrates to a new schema when it opens, one way, so never move a worker with stored conversations between Pi versions except on a dev branch first. Pi's own docs are the installed package README and its spec (`docs/spec.md` in Pi's repo) |
 | Business processes | Cloudflare Workflows, with Queues and Cron Triggers (Chapter 34) |
 | Model access | Any model through Cloudflare AI Gateway, Claude by default, routed by activity and data class (Chapters 32 and 35) |
 | Records, memory, usage | Neon serverless Postgres, shared tables with forced row-level security, the company set per transaction; pgvector for memory (book Chapters 19, 35 and 36) |

@@ -422,12 +422,12 @@ What is model Q's expected cost per successful job, to the nearest cent? *Choose
 - **C.** `CLAUDE.md` asks for the checks; a permission rule blocks deploy; a hook holds the procedure
 - **D.** A permission rule runs the checks; `CLAUDE.md` forbids deploy; a skill holds the procedure
 
-**47.** A founder's `venture/product/CLAUDE.md` pins `@earendil-works/pi-durable` to 1.6.x. Codex proposes moving to the next major version, because a blog post shows a neater API for approvals.
+**47.** A founder's `venture/product/CLAUDE.md` pins `@earendil-works/pi-durable` to 1.8.x. Codex proposes moving to the next major version, because a blog post shows a neater API for approvals.
 What should the founder do? *Choose one.*
 
 - **A.** Remove the pin, so every future version arrives on its own without anyone having to do the work
 - **B.** Keep the pin until a branch with the new version passes the crash tests and golden set
-- **C.** Keep 1.6.x, but let Codex write the approvals with the blog post's newer API
+- **C.** Keep 1.8.x, but let Codex write the approvals with the blog post's newer API
 - **D.** Upgrade now, since a newer major version of a runtime is always the safer choice
 
 **48.** Exhibit: a call to the connector's `tasks/get`.
