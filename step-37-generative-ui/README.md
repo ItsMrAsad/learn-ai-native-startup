@@ -23,6 +23,10 @@ In step 22 you built one screen for one moment. Now your customers ask for thing
 - [MCP Apps SDK (`@modelcontextprotocol/ext-apps`)](https://github.com/modelcontextprotocol/ext-apps). The standard API, in Claude and ChatGPT alike.
 - [MCP extensions client support](https://modelcontextprotocol.io/extensions/client-matrix). What renders where.
 
+**Optional viewing:**
+
+- [Generative UI for any agent, anywhere: A2UI, AG-UI, MCP Apps, and more](https://www.youtube.com/watch?v=UsMDkEsR-ok) (Google Cloud Tech, a Google Cloud Next 2026 session; the speakers include Ido Salomon, a co-creator of MCP Apps). A tour of the ways an agent can put a screen in front of a user. Watch it for the MCP Apps part and for how the approaches compare. It also covers A2UI and AG-UI, which this academy leaves out on purpose: they rely on a chat front end built to render them, usually one you host yourself, while MCP Apps work inside the AI apps your customers already use, such as Claude and ChatGPT (see [the scope note in the Universal AI Application guide](../docs/universal-ai-application.md#honest-limits)). So the video changes nothing you build in this step.
+
 ## Why this step matters
 
 A fixed set of screens answers the questions you thought of. Customers will ask many more, and each one you answer in their AI app is a reason to stay. Generative UI is how an AI-native product grows its surface without you building a dashboard per request, and it is where products built around intent pull ahead of products built around navigation. It is also where it is easiest to go wrong: a model that writes the screen can show the wrong data, run page code from a record, or offer a button the person may not press. The approved-parts pattern keeps the creativity in the layout and the rules on your server.
