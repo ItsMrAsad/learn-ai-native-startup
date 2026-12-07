@@ -24,6 +24,10 @@ Now you build your product's AI Worker, Part IV's way. It runs on Pi Durable, wi
 - [DSoR: start here](https://github.com/panaversity/dsor/blob/main/docs/learn/start-here.md) and [its learning path](https://github.com/panaversity/dsor/blob/main/docs/learn/learning-path.md). Fifteen minutes on what the governed door is for, then the five stages you build part of in this step.
 - [DSoR: the command pipeline](https://github.com/panaversity/dsor/blob/main/specs/dsor/03-execution.md#21-command-pipeline). The order every command passes through, and why the decision and the intent are written before anything happens.
 
+**Optional reading (not graded):**
+
+- [How we implemented Claude Managed Agents entirely on Cloudflare Workers using Pi-Durable](https://x.com/Vercantez/status/2128930968190726203), a post by the team behind [camelRun](https://github.com/qaml-ai/run). One company's account of moving its production agents onto Pi Durable, Cloudflare Workers and Durable Objects, the same foundation as this step. Read it for three ideas: a run that crashes picks up where it stopped; the agent is its own service, like a database, so deploying your app doesn't interrupt the work in flight; and Claude Managed Agents is the right choice when you want hosted durability on Anthropic's models and don't need other models or your own copy of the code. It is a company writing about its own product, so treat its production numbers as its own claim. It changes nothing you build or test in this step.
+
 ## Why this step matters
 
 This worker is your product. Customers will trust it with their records and, through approvals, with their money. A worker that loses work on a crash, posts an entry twice, or bills you while it waits a week for a reviewer isn't a product. The hard tests are what let you promise a customer it won't happen.
