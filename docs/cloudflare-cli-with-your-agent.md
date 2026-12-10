@@ -45,6 +45,27 @@ Cloudflare also offers a global install (`npm install --global cf`). Don't use i
 - **You type a command yourself only when the agent must not see what goes into it.** In this Academy that is one case: a secret value. When a step needs a deployed secret, the agent writes the command for you, such as `npx cf workers secrets update <NAME>` for a payment or API key, and you run it in your own terminal and paste the value at its hidden prompt. A key never goes into a prompt, a chat or a file the agent reads.
 - **Some steps are yours by hand.** Making your Cloudflare account, approving `cf`'s sign-in in your browser, and deleting a database in the Cloudflare dashboard. The agent can't click in a browser, and a deleted database can't be restored.
 
+## Cloudflare jobs and the `cf` command for each
+
+Use `cf` for every Cloudflare job it can do, and the dashboard only to look around. When the agent proposes a command, check it against this table. Commands that take an ID (such as `<queue-id>`) need the resource's ID, not its name; the agent can find it with the matching `list` command. Each command was checked in `cf` 1.0.0 on 10 December 2026.
+
+| Job | Command | Who runs it |
+| --- | --- | --- |
+| Create a KV namespace | `npx cf kv namespaces create` | The agent, after you approve |
+| Create a D1 database | `npx cf d1 create` | The agent, after you approve |
+| Create a queue | `npx cf queues create` | The agent, after you approve |
+| Create an R2 bucket | `npx cf r2 buckets create` | The agent, after you approve |
+| Create an AI Gateway | `npx cf ai-gateway gateways create` | The agent, after you approve |
+| Serve the Worker on a custom domain | `domains` in `cloudflare.config.ts`, applied by `npx cf deploy` | The agent, after you approve the deploy |
+| See Durable Object namespaces | `npx cf durable-objects namespaces list` | The agent |
+| See a queue's backlog, or its dead-letter queue's | `npx cf queues metrics get <queue-id>` | The agent |
+| Watch Workflow runs | `npx cf workflows instances list`, then `npx cf workflows instances get <instance-id>` | The agent |
+| Read logs and traces | `npx cf o11y telemetry query`, or `npx cf observability tail --worker <name>` for live logs | The agent |
+| Turn on a billing notification | `npx cf alerting policies create` (alert type `billing_usage_alert`) | The agent, after you approve |
+| Export a D1 database | `npx wrangler d1 export` (`cf` can't yet) | The agent, after you approve |
+
+For any other job, the agent should look the command up rather than guess: `npx cf cli search "<what you want to do>"` lists matching commands, and `npx cf docs search "<question>"` searches Cloudflare's docs. Keep those searches free of names, domains and IDs, as `cf` itself asks.
+
 ## Set it up in your agent
 
 The Academy uses Claude Code or Codex. OpenCode is there too, for the route in [The Quratulain Zero-Cost AI Workflow](quratulain-zero-cost-ai-workflow.md). The idea is the same in all three: routine commands run, risky ones ask you first, and setting a secret by hand is refused.
